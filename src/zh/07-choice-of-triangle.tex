@@ -1,0 +1,187 @@
+% ---------------------------------------------------------------------------
+%  §7 三角形的选择（The choice of a triangle）
+% ---------------------------------------------------------------------------
+\section{三角形的选择}\label{sec:7}
+
+\begin{remark}
+\label{item:7.1}
+假设 $X \preceq Y$ 是三个位点上的一个拟议限制。见证它的局部映射与任何放置都无关。因此每个放置都给出一个必要的不等式。哪个放置给出最强的不等式？
+\end{remark}
+
+\begin{definition}[归一化三角形]
+\label{item:7.2}
+这里的一个三角形是平面中三个互不相同位点的一个放置。$A, B, C$ 既表示位点，也在距离表达式中表示它们的位置。这些位置可以重合。记 $a = |BC|$、$b = |CA|$、$c = |AB|$。若三个位置的宽度 $\delta$ 为正，则把所有位置向量除以 $\delta$。所得的放置宽度为一。我们称任何宽度为一的三角形为归一化三角形。它的半周长为一，即使其顶点共线时也是如此。只有正宽度的三元组进入下面的优化。
+\end{definition}
+
+\begin{remark}
+\label{item:7.3}
+三角形的选择能否改进\atgref{命题}{0.6} 的维数界？假设 $r$ 对 $(l, m, n)$ 是容许的。由\atgref{命题}{1.39}，在 $S = \{A, B, C\}$ 上有 $D_S(r) \preceq M_{lmn}$。把三个位点放在一个归一化三角形的顶点上。对角张量的权重为 $\log r$。$M_{lmn}$ 中的三个两两对角张量分别在 $BC$、$CA$、$AB$ 上具有大小 $l$、$m$、$n$。由\atgsecref{4} 的权重公式，它们的乘积权重为 $a \log l + b \log m + c \log n$。因此积分割秩 $J$ 的单调性给出
+\[
+  \log r \le a \log l + b \log m + c \log n.
+\]
+对这个特定的张量，答案是否定的。事实上，对数形式的维数界右端分别为 $\log(mn)$、$\log(nl)$、$\log(lm)$。它们的加权平均能否给出上面的界？只有第一项不含 $\log l$。为得到 $\log l$ 的系数 $a$，第一项的权重因此必须是 $1 - a$。依次考虑 $\log m$ 与 $\log n$，得到候选权重
+\[
+  \alpha = 1 - a,
+  \qquad
+  \beta = 1 - b,
+  \qquad
+  \gamma = 1 - c.
+\]
+三角不等式与 $a + b + c = 2$ 使它们非负且和为一。由于 $\beta + \gamma = a$ 以及循环地，
+\[
+  a \log l + b \log m + c \log n
+  = \alpha \log(mn) + \beta \log(nl) + \gamma \log(lm).
+\]
+这个平均至少为 $\min\{\log(mn), \log(nl), \log(lm)\}$。这三个界中的每一个本身都可以通过让两个顶点重合得到。例如 $B = C$ 且 $|AB| = 1$ 给出 $a = 0$、$b = c = 1$，从而 $r \le mn$。
+
+对于张量之和，会发生什么变化？\atgref{命题}{5.4} 涉及各直和项权重的最大值。使一个直和项的界很小的放置，可能使另一个直和项的界很大。因此我们必须问：能把它们的最大值做得多小？
+\end{remark}
+
+\begin{proposition}
+\label{item:7.4}
+对归一化三角形，允许顶点重合时，可能的边三元组恰好是
+\[
+  a + b + c = 2,
+  \qquad
+  0 \le a, b, c \le 1.
+\]
+记 $(a_1, a_2, a_3) = (a, b, c)$ 并固定三个正实数权重 $u_i$，则 $\max_i u_i a_i$ 在这些三元组上的最小值是满足 $\sum_i \min(1, t/u_i) \ge 2$ 的最小 $t$。
+\end{proposition}
+
+\begin{proof}
+上界就是三角不等式。对 $a, b > 0$，把 $C, B, A$ 分别放在 $(0, 0)$、$(a, 0)$ 与 $(b\cos t, b\sin t)$。第三边长度为 $\sqrt{a^2 + b^2 - 2ab\cos t}$。这个连续函数把 $[0, \pi]$ 映到 $[|a - b|, a + b]$。若某边长度为零，约束迫使另两边长度为一。取两个重合顶点，使它们与第三个顶点的距离为一。这证明了可实现性。对 $t \ge 0$，条件 $\max_i u_i a_i \le t$ 把三条长度限制在 $[0, \min(1, t/u_i)]$。它们的和构成从零到右端点和的区间。因此和为二的三元组存在，当且仅当该端点和至少为二。后者关于 $t$ 连续，且在 $t \ge \max_i u_i$ 时等于三，故这样的最小 $t$ 存在。
+\end{proof}
+
+\begin{example}
+\label{item:7.5}
+假定外部\atgref{假设}{6.3} 并固定一个相容族。设 $d \ge 1$ 为整数，$S = \{A, B, C\}$，且对所有 $s \in S$ 有 $V_s = \mathbf{C}^d$。假设 $X, Y, Z \in V^{\otimes}$ 满足 $D_S(d) = X + Y + Z$，其中 $X \preceq D_{BC}(d^2)$、$Y \preceq D_{CA}(d)$、$Z \preceq D_{AB}(d)$。在顶点互不相同的归一化三角形上，乘积公式与网络公式给出 $H(X) \le 2a \log d$、$H(Y) \le b \log d$、$H(Z) \le c \log d$。由于 $H(D_S(d)) = \log d$，\atgref{命题}{5.4} 给出
+\[
+  \log d \le \max(2a, b, c) \log d + \log 3.
+\]
+对等边三角形 $a = b = c = 2/3$，右端 $\log d$ 的系数为 $4/3$。于是该不等式对每个 $d \ge 1$ 都成立。我们能否选择一个三角形使该系数小于一？取权重 $(2, 1, 1)$ 时最小值在 $(2/5, 4/5, 4/5)$ 处达到，因为 $t/2 + t + t = 2$ 给出 $t = 4/5$，且三条长度都不超过一。因此 $d \le 35$。
+
+在 $D_{BC}(d^2)$ 中，$A$ 处的维数为一。因此 $X$ 是 $A$ 处的一个向量乘以 $BC$ 处的一个 $d \times d$ 矩阵，其秩必然至多为 $d$。按列分解表明 $X \preceq D_{BC}(d)$。现在可以使用权重 $(1, 1, 1)$ 并取 $a = b = c = 2/3$。这给出 $d \le 27$。
+\end{example}
+
+\begin{definition}[附加读取者]
+\label{item:7.6}
+固定 $A, B \in \mathbf{R}^2$ 与相容族 $H$。定义增量 $g : \mathbf{R}^2 \to \mathbf{R}$ 为
+\[
+  g(C) = H(D_{\{A,B,C\}}(2)) - H(D_{\{A,B\}}(2)).
+\]
+\end{definition}
+
+\begin{remark}
+\label{item:7.7}
+固定如定义中的 $A, B, H$。对 $C \in \mathbf{R}^2$，宽度公式给出
+\[
+  g(C) = \frac{1}{2}(|AC| + |CB| - |AB|).
+\]
+由三角不等式中的等号判据，$g(C) = 0$ 当且仅当 $C \in [A, B]$。对 $A = (-1, 0)$、$B = (1, 0)$、$C = (0, h)$，它等于 $h^2/(\sqrt{1 + h^2} + 1)$。因此
+\[
+  \lim_{h \to 0} \frac{g((0, h))}{h^2} = \frac{1}{2}.
+\]
+\end{remark}
+
+\begin{remark}[达到割界]
+\label{item:7.8}
+回到\atgref{注记}{0.12} 中的混合项以及\atgref{定义}{1.37} 中的 $M_{nnn}$。为了通过删除基向量得到对角张量，我们寻找满足两条性质的三元组 $(i, j, k)$ 族。每对指标必须确定第三个指标。此外，如果一个三元组的三对都出现在保留下来的对中，则该三元组本身必须属于这个族。第二个条件排除了限制中的混合项。
+
+对 $i, j, k \in [n]$，第一次尝试是取所有满足 $i + k = 2j$ 的三元组。任意两项确定第三项，并且取同奇偶性的 $i, k$ 至少给出 $n^2/2$ 个三元组。然而对 $n \ge 5$，三元组 $(1, 3, 3)$ 不满足该方程，却通过了全部三个配对检验。事实上，它在位置 $(i, j)$、$(j, k)$、$(i, k)$ 上的三对 $(1, 3)$、$(3, 3)$、$(1, 3)$ 分别出现在 $(1, 3, 5)$、$(3, 3, 3)$、$(1, 2, 3)$ 中。
+
+困难在于没有单个因子能施加该方程。写
+\[
+  x = j - i,
+  \qquad
+  y = (k - i)/2,
+  \qquad
+  z = k - j.
+\]
+每个差都在一个因子上定义。关系 $x + z = 2y$ 恒成立，而所需的方程是 $x = y = z$。因此只需把三个差分别限制到一个集合上，使得其中每个三项等差数列都为常值。为保留指数二，我们需要这样一个大小为 $n^{1 - o(1)}$ 的集合。
+\end{remark}
+
+\begin{lemma}[Behrend]
+\label{item:7.9}
+对每个整数 $N \ge 2$，可以选取非空 $\Gamma_N \subseteq [N]$，使得对 $x, y, z \in \Gamma_N$，由 $x + z = 2y$ 可推出 $x = y = z$，并且当 $N \to \infty$ 时 $\log|\Gamma_N|/\log N \to 1$。
+\end{lemma}
+
+\begin{proof}
+对充分大的 $N$，取 $k = \lfloor \sqrt{\log N} \rfloor$ 与 $m = \lfloor N^{1/k}/2 \rfloor$。对有限多个较小的 $N$，取 $\Gamma_N = \{1\}$。按平方长度（一个介于 $0$ 与 $km^2$ 之间的整数）对 $\{0, \dots, m - 1\}^k$ 进行划分。保留最大的类。至少剩下 $m^k/(1 + km^2)$ 个向量。把保留下来的向量 $v$ 映为
+\[
+  1 + \sum_{j=1}^k v_j (2m)^{j-1}.
+\]
+由 $2m$ 进制展开的唯一性，该映射是单射；其像落在 $[N]$ 中，因为 $(2m)^k \le N$。在等差数列中，添加的 $1$ 相消。两个数字向量相加不会产生进位，因为 $2(m - 1) < 2m$。因此三个向量 $u, v, w$ 满足 $u + w = 2v$。它们都有相同的平方长度，故
+\[
+  \|u - w\|^2 = 2\|u\|^2 + 2\|w\|^2 - 4\|v\|^2 = 0.
+\]
+这证明了所需性质。对大的 $N$ 有 $N^{1/k}/4 \le m \le N^{1/k}$。因此
+\[
+  \log \frac{m^k}{1 + km^2}
+  \ge \log N - 2k - \log(2k) - 2(\log N)/k.
+\]
+最后三项之和为 $o(\log N)$。
+\end{proof}
+
+\begin{theorem}
+\label{item:7.10}
+对每个整数 $n \ge 1$，令 $r_n$ 表示在 $\mathbf{C}$ 上满足 $D_{\{A,B,C\}}(r) \preceq M_{nnn}$ 的最大正整数 $r$。则
+\[
+  \lim_{n \to \infty} \frac{\log r_n}{\log n} = 2.
+\]
+\end{theorem}
+
+\begin{proof}
+由\atgref{命题}{1.39} 与\atgref{命题}{0.6}，最大值存在。任一单点割给出界 $r_n \le n^2$。下面的构造只对充分大的 $n$ 需要。为得到极限中的反向不等式，使用\atgsecref{0} 中的求和指标 $i, j, k$。于是 $A$ 承载 $(j, k)$，$B$ 承载 $(k, i)$，$C$ 承载 $(i, j)$。取 $N = \lfloor n/3 \rfloor$ 以及由引理给出的集合 $\Gamma \subseteq [N]$。在位点 $A$ 保留满足 $k - j \in \Gamma$ 的对，在位点 $B$ 保留满足 $(k - i)/2 \in \Gamma$ 的对，在位点 $C$ 保留满足 $j - i \in \Gamma$ 的对。更确切地说，在每个位点固定满足其条件的基向量，并把所有其他基向量送到零。这定义了一个线性投影，因为条件只依赖于该位点的那对指标。该检验使用通常的整数差，与系数域无关。
+
+置 $u = j - i$、$v = k - j$。所有存活的三元组都满足 $u, v, (u + v)/2 \in \Gamma$。因此 $u = v$。反过来，每个形式为 $(i, i + u, i + 2u)$ 且 $u \in \Gamma$、$1 \le i \le n - 2u$ 的三元组都存活。
+
+令 $L$ 为满足这两个条件的对 $(i, u)$ 的集合。在每个位点，任何存活的对都确定 $L$ 中的一个元素。在 $A$ 处我们恢复 $u = k - j$ 与 $i = j - u$。在 $B$ 处我们知道 $i$ 并恢复 $u = (k - i)/2$。在 $C$ 处差 $j - i$ 与 $i$ 一起就足够。把每个出现的局部基向量映到以该 $L$ 中元素为指标的基向量，并把所有未使用的向量送到零。这三个映射恰好给出每一项对角项的一份副本。因此
+\[
+  r_n \ge |L| = \sum_{u \in \Gamma}(n - 2u) \ge n|\Gamma|/3.
+\]
+由于 $\log|\Gamma|/\log n \to 1$，这两个估计给出极限。
+\end{proof}
+
+\begin{remark}
+\label{item:7.11}
+现在可以直接给出\atgsecref{0} 中的映射。固定充分大的 $n$ 以及如前证明中的集合 $\Gamma$。令 $r$ 为通过全部三个检验的三元组的个数。把这些三元组枚举为 $(i_u, j_u, k_u)$，其中 $u \in [r]$。通过
+\[
+  P(x) = \sum_u x_u E_{j_u k_u},
+  \qquad
+  Q(y) = \sum_u y_u E_{k_u i_u}
+\]
+定义 $P, Q : \mathbf{C}^r \to M^n_n(\mathbf{C})$。通过 $R(B)_w = B_{j_w i_w}$（$w \in [r]$）定义 $R : M^n_n(\mathbf{C}) \to \mathbf{C}^r$。对 $x, y \in \mathbf{C}^r$ 与 $u, v, w \in [r]$，单项式 $x_u y_v$ 出现在 $R(P(x)Q(y))_w$ 中，恰好当
+\[
+  k_u = k_v,
+  \qquad
+  j_u = j_w,
+  \qquad
+  i_v = i_w.
+\]
+在此时，$(i_w, j_w, k_u)$ 通过全部三个检验，因为它的每一对都出现在某个存活的三元组中。因此它存活。每一对只确定一个存活的三元组，所以 $u = v = w$。反过来，$x_w y_w$ 恰好出现一次。这正是\atgref{注记}{0.12} 中失败的条件。
+\end{remark}
+
+\begin{corollary}
+\label{item:7.12}
+对如\atgref{问题}{0.4} 中的 $s$，有
+\[
+  \lim_{r \to \infty} \frac{\log s(r)}{\log r} = \frac{1}{2}.
+\]
+\end{corollary}
+
+\begin{proof}
+置 $d = s(r)$。由于 $r \le d^2$，当 $r \to \infty$ 时 $d \to \infty$。对 $d > 1$，最小性给出 $r_{d-1} < r$，从而
+\[
+  \frac{\log r_{d-1}}{\log d} < \frac{\log r}{\log d} \le 2.
+\]
+由\atgref{定理}{7.10}，下界趋于二，且 $\log(d - 1)/\log d \to 1$。取倒数即得断言。
+\end{proof}
+
+\begin{remark}
+\label{item:7.13}
+对边长分别为 $a, b, c$ 的固定归一化三角形，$r_n$ 的极限蕴含
+\[
+  \lim_{n \to \infty} \frac{(a + b + c)\log n}{\log r_n} = \frac{a + b + c}{2}.
+\]
+因此\atgref{注记}{7.3} 的界是渐近尖锐的。
+\end{remark}

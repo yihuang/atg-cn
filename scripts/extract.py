@@ -21,6 +21,7 @@ SECTIONS = {
     "04-width-cut-ranks": (30, 32),
     "05-asymptotic-spectrum": (33, 36),
     "06-transport-copying-entropy": (37, 42),
+    "07-choice-of-triangle": (43, 47),
 }
 
 

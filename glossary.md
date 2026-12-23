@@ -79,6 +79,13 @@
 | entropy | 熵 | $h(p)$ |
 | probability vector | 概率向量 | |
 | Shannon entropy | 香农熵 | |
+| normalized triangle | 归一化三角形 | |
+| half-perimeter | 半周长 | |
+| side triple | 边三元组 | |
+| increment | 增量 | $g(C)$ |
+| additional reader | 附加读取者 | |
+| arithmetic progression | 等差数列 | |
+| singleton cut | 单点割 | |
 | diagonal factorisation | 对角分解 | |
 | diagonal inclusion | 对角嵌入 | $\Delta_n$ |
 | diagonal extraction | 对角提取 | $\nabla_n$ |
