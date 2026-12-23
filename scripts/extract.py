@@ -17,6 +17,9 @@ SECTIONS = {
     "00-restriction": (4, 10),
     "01-tensors": (11, 23),
     "02-partitions": (24, 26),
+    "03-addition-by-local-maps": (27, 29),
+    "04-width-cut-ranks": (30, 32),
+    "05-asymptotic-spectrum": (33, 36),
 }
 
 

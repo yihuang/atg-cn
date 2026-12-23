@@ -15,9 +15,9 @@
 | §0 限制问题（A problem of restriction） | ✅ | ✅ |
 | §1 张量与局部映射（Tensors and local maps） | ✅ | ✅ |
 | §2 分拆能检测到什么（What a partition detects） | ✅ | ✅ |
-| §3 用局部映射相加（Addition by local maps） | ⬜ | ⬜ |
-| §4 宽度与截秩积分（Width and the integral of cut ranks） | ⬜ | ⬜ |
-| §5 渐近谱（The asymptotic spectrum） | ⬜ | ⬜ |
+| §3 用局部映射相加（Addition by local maps） | ✅ | ✅ |
+| §4 宽度与割秩积分（Width and the integral of cut ranks） | ✅ | ✅ |
+| §5 渐近谱（The asymptotic spectrum） | ✅ | ✅ |
 | §6 传输、复制与熵（Transport, copying and entropy） | ⬜ | ⬜ |
 | §7 三角形的选择（The choice of a triangle） | ⬜ | ⬜ |
 | §8 具双界的行列式（A determinant with two bounds） | ⬜ | ⬜ |

@@ -1,0 +1,127 @@
+% ---------------------------------------------------------------------------
+%  §4 宽度与割秩积分（Width and the integral of cut ranks）
+% ---------------------------------------------------------------------------
+\section{宽度与割秩积分}\label{sec:4}
+
+\begin{remark}
+对 $S$ 上的网络 $Y = \prod_{\nu=1}^m D_{I_\nu}(d_\nu)$ 与割 $A \mid (S \setminus A)$，命题 2.7 的割公式是一个乘积。取对数后，各标签的贡献分离：
+\[
+  \log r_A(Y)
+  = \sum_{\substack{1 \le \nu \le m \\ I_\nu \cap A \neq \emptyset,\ I_\nu \cap (S \setminus A) \neq \emptyset}}
+    \log d_\nu.
+\]
+假设各位点位于一条直线上。考虑在这条直线上放置一个阈值所得到的每个割。大小为 $d$ 的连线恰好当阈值位于其两个端点之间时贡献 $\log d$。因此对阈值积分即给出其长度乘以 $\log d$。
+
+当位点位于平面中时，我们能否得到欧氏长度？在平面中，我们可以对每个正交投影进行这一计算。只需确定一个归一化常数。
+\end{remark}
+
+\begin{definition}[放置与投影宽度]
+设 $S$ 为非空有限集。一个放置是映射 $x : S \to \mathbf{R}^2$，记作 $s \mapsto x_s$。对 $t \in \mathbf{R}$，令 $u_t = (\cos t, \sin t)$，$p_t(s) = u_t \cdot x_s$。对 $\emptyset \neq I \subseteq S$，在方向 $u_t$ 上的投影宽度为
+\[
+  b_I(t) = \max_{s \in I} p_t(s) - \min_{s \in I} p_t(s).
+\]
+$I$ 在 $x$ 处的归一化平均宽度为
+\[
+  \Delta_x(I) = \frac{1}{2} \int_0^{\pi} b_I(t)\,dt.
+\]
+令 $\Delta_x(\emptyset) = 0$。当 $x$ 固定时省略下标 $x$，并对有限点集采用包含映射作为放置时使用同样的记号。
+\end{definition}
+
+\begin{remark}
+有限多个连续函数的极值是连续的。平行于第一坐标轴的单位长度线段宽度为 $|\cos t|$，其在一个半周上的积分为二。这解释了因子 $1/2$。
+\end{remark}
+
+\begin{proposition}
+设 $x : S \to \mathbf{R}^2$ 为一个放置，$\emptyset \neq I \subseteq S$。若 $x(I)$ 的凸包是一个点，则 $\Delta_x(I) = 0$。若它是一个线段，则 $\Delta_x(I)$ 是该线段的长度。否则 $\Delta_x(I)$ 是凸包周长的一半。
+\end{proposition}
+
+\begin{proof}
+线性极值在取凸包后不变。对向量为 $v$ 的线段，旋转给出
+\[
+  \int_0^{\pi} |u_t \cdot v|\,dt = 2|v|.
+\]
+对凸多边形，两条极值支撑线之间的两条边界链在极值之间单调地投影，因为每条中间横截线与边界相交两次。因此绝对投影边长之和等于宽度的两倍。对边向量 $v$，$|u_t \cdot v|$ 的积分为 $2|v|$。对边求和得到
+\[
+  2\int_0^{\pi} b_I(t)\,dt = 2\sum_v |v|,
+\]
+正如所需。
+\end{proof}
+
+\begin{definition}[积分割秩与网络权重]
+固定放置 $x : S \to \mathbf{R}^2$。对 $t \in [0, \pi]$ 与 $b \in \mathbf{R}$，置 $A(t, b) = \{s \in S : u_t \cdot x_s \le b\}$。对 $S$ 上 $k$ 上的格式 $V$，定义 $J : V^{\otimes} \setminus \{0\} \to \mathbf{R}$ 为
+\[
+  J(T) = \frac{1}{2} \int_0^{\pi} \int_{\mathbf{R}}
+    \log r_{A(t,b)}(T)\,db\,dt,
+\]
+其中对 $T \neq 0$ 约定 $r_{\emptyset}(T) = r_S(T) = 1$。称 $J$ 为积分割秩。对网络 $Y = \prod_{\nu=1}^m D_{I_\nu}(d_\nu)$，定义其权重为
+\[
+  w(Y) = \sum_\nu \Delta(I_\nu) \log d_\nu.
+\]
+\end{definition}
+
+\begin{remark}
+对每个 $A \subseteq S$，满足 $A(t, b) = A$ 的区域由有限多个连续不等式确定。被积函数有界，因为 $S$ 只有有限多个子集；并且当 $|b| > \max_s |x_s|$ 时它为零。因此该积分存在。
+\end{remark}
+
+\begin{corollary}
+固定 $S$ 的一个放置。对 $S$ 上同一域上的非零张量 $X, Y$，若 $X \preceq Y$，则 $J(X) \le J(Y)$；并且无需限制假设就有 $J(XY) = J(X) + J(Y)$。对每个网络 $Y$，有 $J(Y) = w(Y)$。
+\end{corollary}
+
+\begin{proof}
+由命题 2.7，对每个割，秩的对数在限制下单调，且在乘积上可加。积分保持这两个性质。对固定 $t$，$I_\nu$ 上的标签横跨 $A(t, b)$ 恰好当
+\[
+  \min_{s \in I_\nu} p_t(s) \le b < \max_{s \in I_\nu} p_t(s).
+\]
+因此其贡献对 $b$ 的积分为 $b_{I_\nu}(t) \log d_\nu$。再对 $t$ 积分并对有限多个标签求和，即得权重公式。
+\end{proof}
+
+\begin{definition}[欧氏空间中的宽度]
+固定整数 $k \ge 1$。令 $G$ 为 $\mathbf{R}^k$ 中具有密度 $(2\pi)^{-k/2}\exp(-|x|^2/2)$ 的随机向量。对有限非空 $I \subset \mathbf{R}^k$，用线段归一化定义其高斯宽度为
+\[
+  W(I) = \sqrt{\pi/2}\,
+  \mathbf{E}\left(\max_{x \in I} G \cdot x - \min_{x \in I} G \cdot x\right).
+\]
+\end{definition}
+
+\begin{remark}
+对两个点，其差是中心正态变量的绝对值，该变量的标准差等于它们之间的距离。由于
+\[
+  \mathbf{E}|G_1|
+  = 2(2\pi)^{-1/2} \int_0^{\infty} t e^{-t^2/2}\,dt
+  = \sqrt{2/\pi},
+\]
+归一化给出长度。正交不变性以及对未使用坐标的积分表明，$W$ 在等距包含到更大的空间时保持不变。
+\end{remark}
+
+\begin{proposition}
+设 $I, J$ 为 $\mathbf{R}^k$ 的非空有限子集，并令 $I + J = \{x + y : x \in I,\ y \in J\}$。则 $W(I + J) = W(I) + W(J)$，且 $I \subseteq J$ 蕴含 $W(I) \le W(J)$。当 $k = 2$ 时，有 $W(I) = \Delta(I)$。
+\end{proposition}
+
+\begin{proof}
+在平面中写 $G = R u_t$。极坐标密度分解为 $r e^{-r^2/2}\,dr\,dt/(2\pi)$，因此 $t$ 服从均匀分布且与 $R$ 独立。分部积分给出
+\[
+  \mathbf{E}R = \int_0^{\infty} e^{-r^2/2}\,dr = \sqrt{\pi/2}.
+\]
+由于宽度是 $\pi$-周期的，它在 $[0, \pi]$ 上积分的总乘子为 $(\pi/2)/\pi = 1/2$。其余断言成立，因为投影极值在相应方向上单调，并且
+\[
+  \max_{x \in I,\ y \in J} G \cdot (x + y)
+  = \max_{x \in I} G \cdot x + \max_{y \in J} G \cdot y,
+\]
+最小值也有同样的恒等式。
+\end{proof}
+
+\begin{remark}
+把 $J$ 中的角度积分换成 $\sqrt{\pi/2}$ 乘以关于 $G$ 的期望，并使用阈值 $G \cdot x \le b$，就得到同样的横跨公式，只需以 $W$ 代替 $\Delta$。这一推广只针对积分后的割。§6 的存在性断言将在平面中使用。
+\end{remark}
+
+\begin{example}[平均化的障碍]
+对单个割上的正秩 $p, q$，不等式 $p + q \le 2\max(p, q)$ 把秩之和的对数界住为较大的对数加一。积分是否保持这样的界？困难在于较大的直和项可以随割而变。
+
+在一条直线上把三个位点放在 $0, 1, 2$，并固定整数 $d > 1$。令 $U, V$ 为两个相继区间上大小为 $d$ 的连线，未使用的位点用 $1$ 填充。每个非平凡阈值割恰好分离一条连线的两个端点。因此它在两个直和项上的秩分别为 $d$ 与 $1$。由命题 2.7，每个这样的割上直和的秩为 $d + 1$。三个位点所成集合的宽度为二。因此
+\[
+  J(U) = J(V) = \log d,
+  \qquad
+  J(U \oplus V) = 2\log(d + 1).
+\]
+若用 $\max(J(U), J(V)) + \Delta(S)$ 来估计 $J(U \oplus V)$，就会把最后一个量界在 $\log d + 2$ 以内。当 $d > 1$ 时它超过该界，因为 $(d + 1)^2 > 4d$。在每一个区间上，较大的割秩都属于不同的直和项。因此，即使在直线上，对对数积分也会失去直和估计。
+\end{example}

@@ -44,6 +44,31 @@
 | column space | 列空间 | |
 | crossing label | 横跨标签 | |
 | assignment | 指派 | |
+| addition table | 加法表 | |
+| sumset | 和集 | |
+| coefficient extraction | 系数提取 | 引理 3.3 |
+| evaluation | 求值 | |
+| node | 节点 | |
+| local multiplier | 局部乘子 | |
+| scalar weight | 标量权重 | |
+| indicator | 指示量 | |
+| placement | 放置 | $x : S \to \mathbf{R}^2$ |
+| projected width | 投影宽度 | $b_I(t)$ |
+| normalized mean width | 归一化平均宽度 | $\Delta_x(I)$ |
+| convex hull | 凸包 | |
+| integrated cut rank | 积分割秩 | $J(T)$ |
+| network weight | 网络权重 | $w(Y)$ |
+| Gaussian width | 高斯宽度 | $W(I)$ |
+| threshold | 阈值 | |
+| supporting line | 支撑线 | |
+| transverse line | 横截线 | |
+| asymptotic spectrum | 渐近谱 | |
+| spectral point | 谱点 | |
+| asymptotic restriction | 渐近限制 | $X \lesssim Y$ |
+| external hypothesis | 外部假设 | |
+| strict comparison | 严格比较 | 假设 5.8 |
+| degeneration | 退化 | 引理 5.10 |
+| local weight | 局部权重 | |
 | diagonal factorisation | 对角分解 | |
 | diagonal inclusion | 对角嵌入 | $\Delta_n$ |
 | diagonal extraction | 对角提取 | $\nabla_n$ |
