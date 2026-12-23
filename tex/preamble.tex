@@ -19,6 +19,11 @@
 \usepackage{tikz}
 \usepackage{fancyhdr}
 \usepackage{tocloft}
+\usepackage[hidelinks,unicode,bookmarks=true,pdfencoding=auto]{hyperref}
+\hypersetup{
+  pdftitle={算术张量几何：限制、距离与可除性},
+  pdfauthor={@perelman020306}
+}
 
 % ---- 字体 ------------------------------------------------------------------
 % 正文中文用宋体（与 Computer Modern 衬线体搭配），西文与数学保持 Latin Modern / CM。
@@ -32,26 +37,32 @@
 
 % ---- 行距与缩进 ------------------------------------------------------------
 % 原版基线间距 14.5pt（11pt 字号），段首缩进约 14.7pt
-\linespread{1.0706}
-\setlength{\parindent}{14.76pt}
+\linespread{1.22}
+\setlength{\parindent}{21.9pt}
 \setlength{\parskip}{0pt}
 
 % ---- 颜色 ------------------------------------------------------------------
 \definecolor{coverbg}{HTML}{10243B}
 \definecolor{covercream}{HTML}{FFF9EB}
 \definecolor{covergold}{HTML}{EBC886}
-\definecolor{chaptergold}{HTML}{89572A}
+\definecolor{chaptergold}{HTML}{895724}
+
+% ---- 字距（用于章号与页眉书名，对应原版 small caps 的舒展感）-----------------
+\ExplSyntaxOn
+\NewDocumentCommand{\atgtrack}{m}
+  { \tl_map_inline:nn {#1} { ##1 \kern 0.12em } \unskip }
+\ExplSyntaxOff
 
 % ---- 页眉页脚 --------------------------------------------------------------
 \pagestyle{fancy}
 \fancyhf{}
-\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\headrulewidth}{0.3pt}
 \renewcommand{\footrulewidth}{0pt}
 % 偶数页（左页）：页码在左，书名在右
 \fancyhead[LE]{\thepage}
-\fancyhead[RE]{\raisebox{1.6pt}{\small 算术张量几何}}
+\fancyhead[RE]{\raisebox{1.7pt}{\fontsize{10}{12}\selectfont\atgtrack{算术张量几何}}}
 % 奇数页（右页）：节标题在左（小号斜体），页码在右
-\fancyhead[LO]{\small\itshape\rightmark}
+\fancyhead[LO]{\fontsize{10}{12}\selectfont\rightmark}
 \fancyhead[RO]{\thepage}
 
 \fancypagestyle{plain}{%
@@ -73,23 +84,23 @@
 % ---- 定理类环境（amsthm） --------------------------------------------------
 % 编号格式 section.number，如 0.1、0.2 ...
 \newtheoremstyle{atgdefinition}%
-  {9.7pt}% 上方间距
-  {9.7pt}% 下方间距
+  {10pt}% 上方间距
+  {10pt}% 下方间距
   {\normalfont}% 正文字体
   {0pt}% 首行缩进
   {\bfseries}% 标题字体
-  {.}% 标题后标点
-  {5pt plus 1pt minus 1pt}% 标题后间距
-  {\thmnumber{#2}\hspace{1.15em}\thmname{#1}\thmnote{ \normalfont(#3)}}
+  {}% 标题后标点（中文标题后不加西文句点）
+  {0.9em}% 标题后间距
+  {\thmnumber{#2}\hspace{1.15em}\thmname{#1}\thmnote{（#3）}}
 \newtheoremstyle{atgplain}%
-  {9.7pt}%
-  {9.7pt}%
-  {\normalfont\itshape}% 命题正文：与原版一致用斜体
+  {10pt}%
+  {10pt}%
+  {\normalfont}% 命题正文：中文不用倾斜（宋体倾斜不合中文排版惯例）
   {0pt}%
   {\bfseries}%
-  {.}%
-  {5pt plus 1pt minus 1pt}%
-  {\thmnumber{#2}\hspace{1.15em}\thmname{#1}\thmnote{ \normalfont(#3)}}
+  {}%
+  {0.9em}%
+  {\thmnumber{#2}\hspace{1.15em}\thmname{#1}\thmnote{（#3）}}
 
 % 共享计数器，按节重置
 \theoremstyle{atgdefinition}
@@ -111,8 +122,8 @@
 \renewcommand{\proofname}{证明}
 
 % ---- 目录样式（tocloft） ---------------------------------------------------
-\renewcommand{\cftchapfont}{\bfseries}
-\renewcommand{\cftchappagefont}{\bfseries}
+\renewcommand{\cftchapfont}{\bfseries\color{chaptergold}}
+\renewcommand{\cftchappagefont}{\bfseries\color{chaptergold}}
 \renewcommand{\cftchapleader}{\hfill}
 \setlength{\cftbeforechapskip}{6.9pt}
 \setlength{\cftbeforesecskip}{0pt}
@@ -138,7 +149,7 @@
 
 % 章首页的节列表条目：\atgsectionentry{0}{限制问题}{sec:0}
 \newcommand{\atgsectionentry}[3]{%
-  \makebox[329.3bp][l]{\makebox[27.3bp][l]{\S#1}#2\hfill\pageref{#3}}\par
+  \leavevmode\makebox[329.3bp][l]{\makebox[27.3bp][l]{\S#1}\hyperref[#3]{#2}\hfill\pageref{#3}}\par
 }
 
 % 章首页：\atgchapter{第一章}{张量几何}{节列表}
@@ -150,19 +161,20 @@
     % 章号（小号，居中）
     \node[anchor=base, inner sep=0]
       at ([xshift=244.8bp, yshift=-134.4bp]current page.north west)
-      {\fontsize{12}{14.5}\selectfont 第一章};
+      {\fontsize{11.96}{14.5}\selectfont\textcolor{chaptergold}{\atgtrack{#1}}};
     % 章标题（\Huge 大小，居中）
     \node[anchor=base, inner sep=0]
       at ([xshift=244.8bp, yshift=-181.85bp]current page.north west)
-      {\fontsize{24.88}{29.2}\selectfont #2};
+      {\fontsize{24.88}{29.2}\selectfont\textcolor{coverbg}{#2}};
     % 小号 Tr 三角网格
     \node[anchor=north west, inner sep=0]
       at ([xshift=195bp, yshift=-282bp]current page.north west)
       {\includegraphics[width=105bp]{assets/chapter-lattice.pdf}};
     % 节列表
-    \node[anchor=north west, inner sep=0, align=left]
+    \node[anchor=north west, inner sep=0]
       at ([xshift=83.2bp, yshift=-467.2bp]current page.north west)
-      {\fontsize{10.95}{17.56}\selectfont #3};
+      {\linespread{1}\fontsize{10.95}{17.56}\selectfont
+       \begin{minipage}[t]{340bp}\setlength{\parindent}{0pt}#3\end{minipage}};
   \end{tikzpicture}%
   \clearpage
 }
