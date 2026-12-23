@@ -37,8 +37,8 @@
 
 % ---- 行距与缩进 ------------------------------------------------------------
 % 原版基线间距 14.5pt（11pt 字号），段首缩进约 14.7pt
-\linespread{1.0706}
-\setlength{\parindent}{14.76pt}
+\linespread{1.22}
+\setlength{\parindent}{21.9pt}
 \setlength{\parskip}{0pt}
 
 % ---- 颜色 ------------------------------------------------------------------
@@ -50,7 +50,7 @@
 % ---- 页眉页脚 --------------------------------------------------------------
 \pagestyle{fancy}
 \fancyhf{}
-\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\headrulewidth}{0.3pt}
 \renewcommand{\footrulewidth}{0pt}
 % 偶数页（左页）：页码在左，书名在右
 \fancyhead[LE]{\thepage}
@@ -78,23 +78,23 @@
 % ---- 定理类环境（amsthm） --------------------------------------------------
 % 编号格式 section.number，如 0.1、0.2 ...
 \newtheoremstyle{atgdefinition}%
-  {9.7pt}% 上方间距
-  {9.7pt}% 下方间距
+  {10pt}% 上方间距
+  {10pt}% 下方间距
   {\normalfont}% 正文字体
   {0pt}% 首行缩进
   {\bfseries}% 标题字体
-  {.}% 标题后标点
-  {5pt plus 1pt minus 1pt}% 标题后间距
-  {\thmnumber{#2}\hspace{1.15em}\thmname{#1}\thmnote{ \normalfont(#3)}}
+  {}% 标题后标点（中文标题后不加西文句点）
+  {0.9em}% 标题后间距
+  {\thmnumber{#2}\hspace{1.15em}\thmname{#1}\thmnote{（#3）}}
 \newtheoremstyle{atgplain}%
-  {9.7pt}%
-  {9.7pt}%
-  {\normalfont\itshape}% 命题正文：与原版一致用斜体
+  {10pt}%
+  {10pt}%
+  {\normalfont}% 命题正文：中文不用倾斜（宋体倾斜不合中文排版惯例）
   {0pt}%
   {\bfseries}%
-  {.}%
-  {5pt plus 1pt minus 1pt}%
-  {\thmnumber{#2}\hspace{1.15em}\thmname{#1}\thmnote{ \normalfont(#3)}}
+  {}%
+  {0.9em}%
+  {\thmnumber{#2}\hspace{1.15em}\thmname{#1}\thmnote{（#3）}}
 
 % 共享计数器，按节重置
 \theoremstyle{atgdefinition}

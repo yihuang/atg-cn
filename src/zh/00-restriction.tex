@@ -4,12 +4,12 @@
 \section{限制问题}\label{sec:0}
 
 \begin{observation}[对角分解]
-设 $k$ 为域。对正整数 $a, b$，记 $M^a_b(k)$ 为 $k$ 上 $a$ 行 $b$ 列矩阵构成的空间。先取 $k = \mathbf{C}$ 并固定正整数 $n$。定义逐坐标乘法为
+设 $k$ 为域。对正整数 $a, b$，记 $M^a_b(k)$ 为 $k$ 上 $a$ 行 $b$ 列矩阵构成的空间。先取 $k = \mathbf{C}$ 并固定正整数 $n$。定义逐坐标乘法为：
 \[
   \mu_n : \mathbf{C}^n \times \mathbf{C}^n \longrightarrow \mathbf{C}^n,
   \qquad (x, y) \longmapsto (x_1 y_1, \dots, x_n y_n).
 \]
-定义对角嵌入与对角提取分别为
+定义对角嵌入与对角提取分别为：
 \[
   \Delta_n : \mathbf{C}^n \longrightarrow M^n_n(\mathbf{C}),
   \qquad
@@ -24,7 +24,7 @@
   \qquad
   (\nabla_n(B))_i = B_{ii},
 \]
-其中 $x \in \mathbf{C}^n$，$B \in M^n_n(\mathbf{C})$，$1 \le i, j \le n$。这两个映射都是线性的。双线性映射 $\mu_n$ 可经由矩阵乘法分解，因为
+其中 $x \in \mathbf{C}^n$，$B \in M^n_n(\mathbf{C})$，$1 \le i, j \le n$。这两个映射都是线性的。双线性映射 $\mu_n$ 可经由矩阵乘法分解：
 \[
   \mu_n(x, y) = \nabla_n\bigl(\Delta_n(x)\Delta_n(y)\bigr)
   \qquad (x, y \in \mathbf{C}^n).
@@ -39,7 +39,7 @@
 \end{remark}
 
 \begin{example}[$3 \times 3$ 矩阵中的四个坐标]
-对 $x, y \in \mathbf{C}^4$，按照下面的公式定义 $P, Q : \mathbf{C}^4 \to M^3_3(\mathbf{C})$。矩阵乘法给出
+对 $x, y \in \mathbf{C}^4$，按照下面的公式定义 $P, Q : \mathbf{C}^4 \to M^3_3(\mathbf{C})$。矩阵乘法给出：
 \[
   \underbrace{
   \begin{pmatrix}
@@ -90,7 +90,7 @@
     M^m_n(\mathbf{C}) \times M^n_l(\mathbf{C}) & \xrightarrow[\ \mathrm{mult}\ ]{} & M^m_l(\mathbf{C})
   \end{array}
 \]
-乘积映射 $P \times Q$ 把 $(x, y)$ 映为 $(P(x), Q(y))$。所需的分解为
+乘积映射 $P \times Q$ 把 $(x, y)$ 映为 $(P(x), Q(y))$。所需的分解为：
 \[
   \mu_r = R \circ \mathrm{mult} \circ (P \times Q).
 \]
@@ -141,7 +141,7 @@
 \end{proof}
 
 \begin{remark}
-对 $d \ge 1$，记 $r_d$ 为对 $(d, d, d)$ 容许的最大整数。例 0.3 给出 $s(4) \le 3$。由于 $r_1 = 1$ 且 $r_2 < 4$，我们有 $s(4) = 3$。一般地，
+对 $d \ge 1$，记 $r_d$ 为对 $(d, d, d)$ 容许的最大整数。例 0.3 给出 $s(4) \le 3$。由于 $r_1 = 1$ 且 $r_2 < 4$，我们有 $s(4) = 3$。一般地：
 \[
   s(r) = \min\{ d \in \mathbf{Z} : d \ge 1,\ r \le r_d \}.
 \]

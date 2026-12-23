@@ -4,7 +4,7 @@
 \section{张量与局部映射}\label{sec:1}
 
 \begin{definition}[格式]
-设 $k$ 为域，$S$ 为非空有限集。记 $V_k$ 为 $k$ 上有限维向量空间（包括零空间）的类。$S$ 上 $k$ 上的一个格式，或 $S$ 上的一个 $k$-格式，是一个映射
+设 $k$ 为域，$S$ 为非空有限集。记 $V_k$ 为 $k$ 上有限维向量空间（包括零空间）的类。$S$ 上 $k$ 上的一个格式，或 $S$ 上的一个 $k$-格式，是一个映射：
 \[
   V : S \longrightarrow V_k.
 \]
@@ -16,7 +16,7 @@
 \[
   V^{\times} := \prod_{s \in S} V_s.
 \]
-对 $v \in V^{\times}$、$a \in S$ 与 $x \in V_a$，定义 $v[a:x] \in V^{\times}$ 为
+对 $v \in V^{\times}$、$a \in S$ 与 $x \in V_a$，定义 $v[a:x] \in V^{\times}$ 为：
 \[
   (v[a:x])_s =
   \begin{cases}
@@ -43,7 +43,7 @@
 \end{remark}
 
 \begin{definition}[张量积]
-设 $V$ 为 $S$ 上的 $k$-格式。$V$ 在 $k$ 上的一个张量积是一个对 $(E, \tau)$，由 $k$-向量空间 $E$ 与多线性映射 $\tau : V^{\times} \to E$ 组成，具有如下性质。对每个 $k$-向量空间 $W$ 与每个多线性映射 $f : V^{\times} \to W$，存在唯一的线性映射 $\widetilde{f} : E \to W$，满足
+设 $V$ 为 $S$ 上的 $k$-格式。$V$ 在 $k$ 上的一个张量积是一个对 $(E, \tau)$，由 $k$-向量空间 $E$ 与多线性映射 $\tau : V^{\times} \to E$ 组成，具有如下性质。对每个 $k$-向量空间 $W$ 与每个多线性映射 $f : V^{\times} \to W$，存在唯一的线性映射 $\widetilde{f} : E \to W$，满足：
 \[
   \widetilde{f}(\tau(v)) = f(v)
   \qquad (v \in V^{\times}).
@@ -139,7 +139,7 @@
 \[
   A = (A_s)_{s \in S} \in \prod_{s \in S} \operatorname{Hom}_k(V_s, W_s).
 \]
-定义映射 $A_s$ 的笛卡尔积为
+定义映射 $A_s$ 的笛卡尔积为：
 \[
   A^{\times} : V^{\times} \longrightarrow W^{\times},
   \qquad
@@ -249,7 +249,7 @@ $V^{\otimes}$ 上的恒等映射使 $1_V$ 对应的方块交换。由于在每�
 \end{definition}
 
 \begin{definition}[张量的乘积]
-设 $V, W$ 为 $S$ 上的 $k$-格式。在 $S \times \{1, 2\}$ 中，把 $V_s$ 指派给 $(s, 1)$，把 $W_s$ 指派给 $(s, 2)$。按第二个坐标分组得到 $V^{\otimes} \otimes_k W^{\otimes}$，而按第一个坐标分组得到 $(V \otimes W)^{\otimes}$。由命题 1.11，从前一种分组到后一种分组的过渡给出典范线性同构
+设 $V, W$ 为 $S$ 上的 $k$-格式。在 $S \times \{1, 2\}$ 中，把 $V_s$ 指派给 $(s, 1)$，把 $W_s$ 指派给 $(s, 2)$。按第二个坐标分组得到 $V^{\otimes} \otimes_k W^{\otimes}$，而按第一个坐标分组得到 $(V \otimes W)^{\otimes}$。由命题 1.11，从前一种分组到后一种分组的过渡给出典范线性同构：
 \[
   \rho_{V,W} : V^{\otimes} \otimes_k W^{\otimes}
   \longrightarrow (V \otimes W)^{\otimes},
@@ -468,7 +468,8 @@ $V^{\otimes}$ 上的恒等映射使 $1_V$ 对应的方块交换。由于在每�
   F_A(E_{jk}) = \bigl((X_u)_{jk}\bigr)_{u \in [r]},
   \qquad
   F_B(E_{ki}) = \bigl((Y_v)_{ki}\bigr)_{v \in [r]},
-  \qquad
+\]
+\[
   F_C(E_{ij}) = \bigl((Z_w)_{ij}\bigr)_{w \in [r]}.
 \]
 反过来，这些等式从任何这样的映射三元组 $F = (F_A, F_B, F_C)$ 逐元素地恢复三个族。对 $u, v, w \in [r]$，$F^{\otimes}(M_{lmn})$ 中 $e_u \otimes e_v \otimes e_w$ 的系数是注记 0.11 中的三重和，因此等于 $\operatorname{tr}(X_u Y_v Z_w)$。而 $D_S(r)$ 的相应系数为 $\delta_{uvw}$。因此两个张量的相等恰好就是命题 0.10 中的方程组。
