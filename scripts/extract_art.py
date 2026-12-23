@@ -23,12 +23,31 @@ CLIPS = {
 
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
-    src = pymupdf.open(PDF)
     for name, (pno, x0, y0, x1, y1) in CLIPS.items():
         rect = pymupdf.Rect(x0, y0, x1, y1)
+        # 只保留裁剪区域内的矢量网格：先删除裁剪区外的文字。
+        # show_pdf_page(clip=...) 只是设置视觉裁剪，原页面的文字对象和字体
+        # 仍会留在内容流中，导致成品 PDF 文本层混入原版英文且体积膨胀。
+        src = pymupdf.open(PDF)
+        page = src[pno]
+        r = page.rect
+        outside = [
+            pymupdf.Rect(r.x0, r.y0, r.x1, y0),
+            pymupdf.Rect(r.x0, y1, r.x1, r.y1),
+            pymupdf.Rect(r.x0, y0, x0, y1),
+            pymupdf.Rect(x1, y0, r.x1, y1),
+        ]
+        for clip_rect in outside:
+            if clip_rect.width > 0 and clip_rect.height > 0:
+                page.add_redact_annot(clip_rect)
+        page.apply_redactions(
+            images=pymupdf.PDF_REDACT_IMAGE_NONE,
+            graphics=pymupdf.PDF_REDACT_LINE_ART_NONE,
+            text=pymupdf.PDF_REDACT_TEXT_REMOVE,
+        )
         doc = pymupdf.open()
-        page = doc.new_page(width=rect.width, height=rect.height)
-        page.show_pdf_page(page.rect, src, pno, clip=rect)
+        out_page = doc.new_page(width=rect.width, height=rect.height)
+        out_page.show_pdf_page(out_page.rect, src, pno, clip=rect)
         target = OUT / f"{name}.pdf"
         doc.save(target)
         print(f"  提取 {name}: p.{pno + 1} clip={tuple(rect)} -> {target.relative_to(ROOT)}")
