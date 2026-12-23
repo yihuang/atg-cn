@@ -6,7 +6,32 @@
 | --- | --- | --- |
 | Arithmetic Tensor Geometry | 算术张量几何 | 书名 |
 | tensor geometry | 张量几何 | |
-| restriction | 限制 | |
+| format | 格式 | $S$ 上的 $k$-格式 |
+| site | 位点 | |
+| local space | 局部空间 | |
+| Cartesian product | 笛卡尔积 | $V^{\times}$ |
+| coordinate replacement | 坐标替换 | $v[a:x]$ |
+| multilinear | 多线性的 | |
+| tensor product | 张量积 | |
+| tensor space | 张量空间 | $V^{\otimes}$ |
+| simple tensor | 简单张量 | |
+| leg | 腿 | $s$ 处的因子 |
+| coordinate form | 坐标形式 | |
+| local map | 局部映射 | |
+| induced map | 诱导映射 | $A^{\otimes}$ |
+| restriction | 限制 | $X \preceq Y$ |
+| preorder | 预序 | |
+| quotient | 商（空间） | |
+| direct sum | 直和 | |
+| mixed index | 混合指标 | |
+| unit tensor | 单位张量 | $1_S$ |
+| diagonal tensor | 对角张量 | $D_I(d)$ |
+| shared label | 共享标签 | |
+| wire | 连线 | 有两个读取者的共享标签 |
+| network | 网络 | |
+| matrix multiplication tensor | 矩阵乘法张量 | $M_{lmn}$ |
+| tensor rank | 张量秩 | |
+| tree | 树 | |
 | diagonal factorisation | 对角分解 | |
 | diagonal inclusion | 对角嵌入 | $\Delta_n$ |
 | diagonal extraction | 对角提取 | $\nabla_n$ |

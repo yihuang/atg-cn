@@ -15,6 +15,7 @@ OUT = ROOT / "src" / "en"
 # 各节对应的 PDF 页码 (1-indexed, 含首尾)，依据目录与章节起始页整理。
 SECTIONS = {
     "00-restriction": (4, 10),
+    "01-tensors": (11, 23),
 }
 
 

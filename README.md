@@ -13,7 +13,7 @@
 | --- | --- | --- |
 | 封面 / 目录 / 章首页版式 | — | ✅ |
 | §0 限制问题（A problem of restriction） | ✅ | ✅ |
-| §1 张量与局部映射（Tensors and local maps） | ⬜ | ⬜ |
+| §1 张量与局部映射（Tensors and local maps） | ✅ | ✅ |
 | §2 分拆能检测到什么（What a partition detects） | ⬜ | ⬜ |
 | §3 用局部映射相加（Addition by local maps） | ⬜ | ⬜ |
 | §4 宽度与截秩积分（Width and the integral of cut ranks） | ⬜ | ⬜ |
