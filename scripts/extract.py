@@ -25,6 +25,16 @@ SECTIONS = {
     "08-determinant-two-bounds": (49, 52),
     "09-planar-inequality": (53, 56),
     "10-modular-comparison": (57, 60),
+    "11-trace-polynomial": (61, 64),
+    "12-slice-rank": (65, 68),
+    "13-heights": (69, 74),
+    "14-logarithms-regulators": (76, 82),
+    "15-radicals": (83, 85),
+    "16-prime-sums": (86, 89),
+    "17-periods": (90, 94),
+    "exercises": (95, 102),
+    "solutions": (103, 112),
+    "sources": (113, 114),
 }
 
 

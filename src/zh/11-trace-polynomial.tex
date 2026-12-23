@@ -1,0 +1,143 @@
+% ---------------------------------------------------------------------------
+%  §11 迹与多项式参数化（Trace and polynomial parametrization）
+% ---------------------------------------------------------------------------
+\section{迹与多项式参数化}\label{sec:11}
+
+\begin{remark}
+\label{item:11.1}
+设 $K$ 为 $\mathbf{Q}$ 的有限扩张。$K$ 上的一个阵列在不同的嵌入下看作 $\mathbf{C}$ 中的阵列时，其大小可能非常不同。为使用对整阵列的估计，我们寻找一种操作，把这些像合并为一个有理阵列，并保持适当的整除性。
+\end{remark}
+
+\begin{definition}[迹与范数]
+\label{item:11.2}
+数域是 $\mathbf{Q}$ 的有限扩张 $K$。记 $d = [K:\mathbf{Q}]$ 为其在 $\mathbf{Q}$ 上的维数，记 $\Sigma_K$ 为固定 $\mathbf{Q}$ 的域嵌入 $K \to \mathbf{C}$ 的集合。对 $x \in K$，令 $m_x : K \to K$ 为乘以 $x$ 的映射，看作有理线性算子。定义
+\[
+  \operatorname{Tr}_{K/\mathbf{Q}} x = \operatorname{tr}(m_x),
+  \qquad
+  N_{K/\mathbf{Q}} x = \det(m_x).
+\]
+整数环 $\mathcal{O}_K$ 由满足 $\mathbf{Z}$ 上首一多项式的元素组成。我们逐坐标地把嵌入与迹应用于阵列。
+\end{definition}
+
+\begin{proposition}
+\label{item:11.3}
+对数域 $K$ 的每个元素 $x$，
+\[
+  \operatorname{Tr}_{K/\mathbf{Q}} x
+  = \sum_{\sigma \in \Sigma_K} \sigma(x),
+  \qquad
+  N_{K/\mathbf{Q}} x
+  = \prod_{\sigma \in \Sigma_K} \sigma(x).
+\]
+若 $x \in \mathcal{O}_K$，这两个数都是整数。
+\end{proposition}
+
+\begin{proof}
+由本原元定理，写 $K = \mathbf{Q}[t]/(f)$，其中 $f$ 是次数为 $d$ 的不可约多项式。每个嵌入由它的 $d$ 个互不相同复根之一确定。在这些根处求值，通过插值给出同构 $\mathbf{C}[t]/(f) \to \mathbf{C}^d$。等价地，映射
+\[
+  K \otimes_{\mathbf{Q}} \mathbf{C} \longrightarrow \mathbf{C}^d,
+  \qquad
+  y \otimes z \longmapsto (\sigma(y)z)_\sigma
+\]
+是同构。该规则是有理双线性的，因此定义了张量积上的唯一线性映射。对第二个因子上的数乘，它是复线性的。在这些坐标下，$m_x$ 延拓到 $\mathbf{C}$ 后是对角矩阵，对角元为 $\sigma(x)$。标量延拓保持其有理矩阵的迹与行列式。
+
+对整的 $x$，每个共轭都满足同一个首一方程。由通常的有限模整性判据，代数整数的和与积都是整的。由于这两个表达式是有理数，有理根定理把它们放入 $\mathbf{Z}$。
+\end{proof}
+
+\begin{remark}
+\label{item:11.4}
+对数域 $K$ 与整数 $q \ge 0$，由线性性有
+\[
+  \operatorname{Tr}_{K/\mathbf{Q}}(2^q \mathcal{O}_K)
+  \subseteq 2^q\mathbf{Z}.
+\]
+对二次域，因子二有一个更具体的来源。
+\end{remark}
+
+\begin{remark}[两种误差的来源]
+\label{item:11.5}
+假设一个张量在一个嵌入下的像逼近一个指定的对角张量，而它在第二个嵌入下的像具有一个短表达式。这两个逼近涉及不同的复张量。迹可以把它们放进同一个方程。为使这一点有信息量，迹必须具有已知的除数。在下面以及\atgsecref{12} 中涉及平面上确界 $P$ 的估计里，我们假定外部\atgref{假设}{6.3}。
+\end{remark}
+
+\begin{theorem}
+\label{item:11.6}
+假定外部\atgref{假设}{6.3} 与外部\atgref{假设}{9.7} 成立。设 $d > 1$ 为无平方因子整数。固定有限非空集 $S \subset \mathbf{R}^2$、$S$ 上的复格式 $W$，以及在其定义基下的网络 $Y \in W^{\otimes}$，并置 $Y_n = Y^{\otimes n}$。对每个 $n$，取在诱导基下为整的张量 $A_n, B_n, V_n \in (W^{\otimes n})^{\otimes}$。置
+\[
+  T_n^{\pm} = A_n \pm \sqrt{d}\,B_n.
+\]
+若这些张量满足
+\[
+  \|Y_n - T_n^+\|_F + \|V_n - T_n^-\|_F = o(\|Y_n\|_F),
+\]
+则
+\[
+  \liminf_{n \to \infty} \frac{P(V_n)}{n} \ge w(Y).
+\]
+\end{theorem}
+
+\begin{proof}
+等式 $T_n^+ + T_n^- = 2A_n$ 给出
+\[
+  Y_n = -V_n + 2A_n + (Y_n - T_n^+) + (V_n - T_n^-).
+\]
+这里逼近元是 $-V_n$，可整除项是 $2A_n$，最后两项之和的范数由三角不等式为 $o(\|Y_n\|_F)$。\atgref{推论}{9.9} 以 $q = 1$、$b = 0$ 适用。最后，由于把一个局部因子取负是可逆的，有 $P(-V_n) = P(V_n)$。
+\end{proof}
+
+\begin{remark}[为何需要一致性]
+\label{item:11.7}
+假设逼近元的一个短表达式使用了必须替换为二进有理数的实参数。小扰动可能增大矩阵的秩。因此，仅由原始点处的相消得到的界可能会消失。我们要求该界在整个参数化过程中都成立。
+\end{remark}
+
+\begin{definition}[一致多项式证书]
+\label{item:11.8}
+固定有限非空集 $S \subset \mathbf{R}^2$ 上的复格式 $V$，具有基 $B$ 与坐标集 $I$。设 $T \in V^{\otimes}$，$u \in \mathbf{R}$。$T$ 的一个界为 $u$ 的多项式证书由整数 $s \ge 1$、映射 $\Phi : \mathbf{C}^s \to V^{\otimes}$ 与点 $z \in \mathbf{C}^s$ 组成，使得
+\[
+  \Phi(z) = T,
+  \qquad
+  P(\Phi(t)) \le u \quad (t \in \mathbf{C}^s),
+\]
+并且每个坐标函数 $t \mapsto c_B(\Phi(t))_i$ 都是具有整数系数的多项式。我们把 $\Phi$ 与这个由 $|I|$ 个多项式组成的阵列等同起来。
+\end{definition}
+
+\begin{example}
+\label{item:11.9}
+假设 $T \in V^{\otimes}$ 是有限非空集 $S \subset \mathbf{R}^2$ 上网络 $Y \in W^{\otimes}$ 的一个限制。对每个 $s \in S$，令 $A_s$ 为大小为 $\dim V_s \times \dim W_s$ 的独立变量矩阵。映射 $\Phi : A \mapsto A^{\otimes}(Y)$ 的坐标为
+\[
+  \Phi(A)_i = \sum_j Y_j \prod_{s \in S}(A_s)_{i_s j_s}.
+\]
+它们是矩阵元素的整系数多项式。每个取值都给出 $Y$ 的一个限制，因此其 $P$ 至多为 $w(Y)$，而见证矩阵给出 $T$。如果没有元素，就添加一个哑变量。
+\end{example}
+
+\begin{proposition}[舍入]
+\label{item:11.10}
+固定正整数 $N, s$。设 $\Phi$ 为 $s$ 个变量的 $N$ 个整系数多项式的阵列。对 $z \in \mathbf{C}^s$，置 $\|z\|_\infty = \max_i |z_i|$。假设总次数至多为 $D \ge 1$，且每个坐标的系数绝对值之和至多为 $B$。对满足 $\|z\|_\infty, \|t\|_\infty \le R$ 且 $R \ge 1$ 的 $z, t \in \mathbf{C}^s$，有
+\[
+  \|\Phi(z) - \Phi(t)\|_F
+  \le \sqrt{N}\,B\,D\,R^{D-1}\|z - t\|_\infty.
+\]
+对 $t \in (2^{-h}\mathbf{Z})^s$ 且 $h \ge 0$ 为整数，$\Phi(t)$ 的每个坐标都属于 $2^{-hD}\mathbf{Z}$。
+\end{proposition}
+
+\begin{proof}
+对每个次数为 $j$ 的单项式，逐个替换因子。这 $j$ 个差各自被 $R^{j-1}\|z - t\|_\infty$ 界住。乘上系数求和并取欧氏范数。逐项清除分母即得第二个断言。
+\end{proof}
+
+\begin{remark}
+\label{item:11.11}
+对复参数，可以分别对实部与虚部舍入，得到高斯二进数。于是\atgsecref{9} 的实二进定理还需要一次额外的归约。例如，把共轭阵列相加得到它们实部的两倍，并具有所断言的实分母。
+\end{remark}
+
+\begin{remark}[多个嵌入]
+\label{item:11.12}
+固定数域 $K$ 与在其定义基下的网络 $Y$。设 $T$ 为同形状的阵列，其元素属于 $K$，并选取 $\xi \in K$，使得 $\xi T_i \in 2^q\mathcal{O}_K$，其中 $q \ge 1$ 为整数。固定一个嵌入 $\iota$ 以及其他嵌入的集合 $E$。置 $U_\sigma = \sigma(\xi T)$，并对 $\sigma \in E$ 选取逼近元 $V_\sigma$。则
+\[
+  Y = -\sum_{\sigma \in E} V_\sigma
+    + \operatorname{Tr}_{K/\mathbf{Q}}(\xi T) + L,
+\]
+\[
+  L = Y - U_\iota
+    + \sum_{\sigma \in E}(V_\sigma - U_\sigma)
+    - \sum_{\sigma \notin E \cup \{\iota\}} U_\sigma.
+\]
+迹提供整除性。另外两项要求是逼近元的二进和以及总误差小。一个充分的策略是：如果 $\iota(T)$ 已经逼近 $Y$，就在 $\iota$ 处选择接近一的 $\xi$，而在被省略的嵌入处选择小的 $\xi$。在被选中的嵌入处，如果逼近相应地准确，它可能很大。具有预先指定同时界的存在性是一个独立的逼近问题 [AT, §16]。
+\end{remark}

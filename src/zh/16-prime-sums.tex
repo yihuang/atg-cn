@@ -1,0 +1,162 @@
+% ---------------------------------------------------------------------------
+%  §16 素数和与剩余类（Prime sums and residue classes）
+% ---------------------------------------------------------------------------
+\section{素数和与剩余类}\label{sec:16}
+
+\begin{remark}
+\label{item:16.1}
+剩余类计算可以给出精确的秩，却不说相关素数以多高的频率出现。为把这些问题分开，我们首先回顾所涉及的解析陈述，然后计算多出一个 $q$ 进制数字对秩的贡献。
+
+设 $s$ 为复数。对正整数 $n$，置 $n^{-s} = \exp(-s\ln n)$。对 $\Re s > 1$，置 $\zeta(s) = \sum_{n \ge 1} n^{-s}$。对一个有限素数集，由唯一分解，其几何级数之积恰好对素因子落在该集合中的整数求 $n^{-s}$ 之和。因此 $\Re s > 1$ 时的绝对收敛给出
+\[
+  \zeta(s) = \prod_p (1 - p^{-s})^{-1}.
+\]
+\end{remark}
+
+\begin{definition}[Dedekind zeta 函数]
+\label{item:16.2}
+对数域 $K$ 与非零理想 $\mathfrak{a} \subseteq \mathcal{O}_K$，置 $N\mathfrak{a} = |\mathcal{O}_K/\mathfrak{a}|$。Dedekind zeta 函数在 $\Re s > 1$ 上由
+\[
+  \zeta_K(s) = \sum_{0 \neq \mathfrak{a} \subseteq \mathcal{O}_K}
+    (N\mathfrak{a})^{-s}
+\]
+给出，其中求和取遍整理想。对 $K = \mathbf{Q}$，理想为 $n\mathbf{Z}$（$n \ge 1$）且 $N(n\mathbf{Z}) = n$，给出前述级数。
+\end{definition}
+
+\begin{remark}
+\label{item:16.3}
+我们使用该半平面内绝对收敛以及到 $\mathbf{C}$ 的亚纯延拓的经典定理。由恒等定理，该延拓唯一。经典函数方程给出带状区域 $0 < \Re s < 1$ 中零点的对称性 $s \mapsto 1 - s$。
+\end{remark}
+
+\begin{conjecture}[广义 Riemann 假设]
+\label{item:16.4}
+对每个数域 $K$，$\zeta_K$ 的亚纯延拓的每个满足 $0 < \Re s < 1$ 的零点 $s$ 都满足 $\Re s = 1/2$。
+\end{conjecture}
+
+\begin{remark}[有限秩计算]
+\label{item:16.5}
+假设已指定模 $q^m$ 的一个留数列表，其中 $q$ 为素数且 $m \ge 1$。当我们再记录一个元素 $y$ 的一位时，会出现多少个不同的加细？如果其他元素已经确定这一位，那么只有一个。否则可能多达 $q$ 个。为把该计数表达为秩，我们将给每个不同的列表关联一个基向量。
+\end{remark}
+
+\begin{definition}[对数秩的增量]
+\label{item:16.6}
+设 $\Omega, B, C$ 为有限非空集。对 $f : \Omega \to B$，记 $k^{\Omega}$ 与 $k^{B}$ 为固定域 $k$ 上相应的坐标空间，其基由显示的集合编号。对两位点格式 $V = (k^{\Omega}, k^{B})$，定义
+\[
+  T_f = \sum_{x \in \Omega} e_x \otimes e_{f(x)} \in V^{\otimes}.
+\]
+对 $g : \Omega \to C$，通过 $(f, g)(x) = (f(x), g(x))$ 定义 $(f, g) : \Omega \to B \times C$，并定义
+\[
+  I(g \mid f) = \log\operatorname{rank} T_{(f,g)}
+    - \log\operatorname{rank} T_f.
+\]
+\end{definition}
+
+\begin{remark}
+\label{item:16.7}
+对有限非空集之间的映射 $f : \Omega \to B$ 与 $g : \Omega \to C$，在 $x \in \Omega$ 处用 $e_x^*$ 缩并 $T_f$ 得到 $e_{f(x)}$，因此展平的像恰好是由以 $f(\Omega)$ 为指标的基向量张成的空间。互不相同的基向量在任何域上都线性无关。因此
+\[
+  2^{I(g \mid f)}
+  = \frac{|(f, g)(\Omega)|}{|f(\Omega)|}
+  = \frac{1}{|f(\Omega)|}\sum_{b \in f(\Omega)}|g(f^{-1}(b))|.
+\]
+故 $I(g \mid f)$ 是纤维上不同 $g$ 值个数平均值的对数，其中对不同 $f$ 值取均匀权重。
+\end{remark}
+
+\begin{proposition}
+\label{item:16.8}
+固定素数 $q$ 与正整数 $m$。置
+\[
+  \Omega = \{0, \dots, q^m - 1\} \times \{0, \dots, q - 1\}^2,
+\]
+并令 $u, v, b$ 依次为 $\Omega$ 上的三个坐标投影。通过 $y = u + q^m v$、$c_1 = v$ 与 $c_2 = (v - b) \bmod q$ 定义 $y, c_1, c_2 : \Omega \to \{0, \dots, q^{m+1} - 1\}$，其中取最小非负剩余。则
+\[
+  I(y \mid (u, c_1)) = 0,
+  \qquad
+  I(y \mid (u, c_2)) = \log q.
+\]
+\end{proposition}
+
+\begin{proof}
+在 $(u, c_1)$ 的每个纤维上，函数 $y = u + q^m c_1$ 为常值。固定 $(u, c_2)$ 的像中的 $(s, t)$。它的纤维由点 $(s, j, (j - t) \bmod q)$（$0 \le j < q$）组成。它们在 $y$ 下的像 $s + q^m j$ 两两不同。两个断言由纤维公式得到。
+\end{proof}
+
+\begin{remark}
+\label{item:16.9}
+保留前一个命题的记号，并假设 $m = q^j$ 对某个整数 $j \ge 0$。在 $\mathbf{F}_q$ 中，由 Fermat 小定理，映射 $x \mapsto x^q$ 固定每个元素。当 $m$ 是 $q$ 的幂时迭代它给出 $b^m \equiv b \pmod q$。因此
+\[
+  y = u + q^m(v - b^m) + (qb)^m
+\]
+在保留 $v - b^m \equiv c_2 \pmod q$ 的同时展示了一个 $m$ 次幂。在精确值构成的阵列中，像中的每个整数标记一个不同的基向量。把系数模 $q$ 约化会保留 $e_0$ 与 $e_q$ 之间的区别，而把整数指标本身约化则会把它们等同。
+\end{remark}
+
+\begin{remark}[所需的解析估计]
+\label{item:16.10}
+在前面的计算中，一个新的数字至多贡献 $\log q$。因此 $m$ 个这样的贡献至多给出 $m\log q$。如果允许再多 $\lfloor\sqrt{\log m}\rfloor$ 个数字，竞争的下界必须大多少？
+
+设 $q$ 为固定素数，$X, t > 0$，$E$ 为某个 $[a, b]$（$0 < a < b$）中的有限个区间的并。定义
+\[
+  S(X, t; E)
+  = \sum_{\substack{p\text{ 为素数}\\ t^p/X \in E}}
+    \frac{p - 1}{p^2}\log p.
+\]
+对数长度 $\int_E dx/(x\ln 2)$ 在伸缩下不变，并且在 $(1, q]$ 上等于 $\log q$。固定一个无界的正整数集 $J$。对每个 $m \in J$，选取 $X_m > 0$、如上所述的区间并 $E_m$ 与非空集 $D_m \subset (0, \infty)$。假设存在常数 $c, \xi > 0$，使得对每个这样的 $m$ 与每个 $t \in D_m$，
+\[
+  mS(X_m, t; E_m) \ge m\log q + c m^\xi.
+\]
+记 $S = S(X_m, t; E_m)$。对 $A = \lfloor\sqrt{\log m}\rfloor$ 以及任何满足 $0 < |y| < q^{m+A}$ 的整数 $y$，可得
+\[
+  mS - \log|y| > c m^\xi - A\log q \to \infty.
+\]
+这里下界关于 $t$ 与 $y$ 一致地趋于无穷，因为 $\sqrt{\log m} = o(m^\xi)$。这个一致估计是 [RH] 中所述论证的一个输入。它不能通过在该带状区域内展开 Euler 乘积得到。
+\end{remark}
+
+\begin{remark}
+\label{item:16.11}
+素数和将给出一个下界。为陈述它必须与什么矛盾，假设一个构造给整阵列添加输出指标，同时也复制标签。\atgref{定理}{6.10} 界住这些副本在 $\mathbf{C}$ 上的代价。我们现在把输出系数模一个素数约化时所需的进一步比较单独提取出来。
+\end{remark}
+
+\begin{definition}[归一化超出量]
+\label{item:16.12}
+固定素数 $q$、相容族 $H$ 以及 $\mathbf{F}_q$ 上非零带放置坐标阵列上的实值函数 $J_q$。这里 $J_q$ 不同于\atgsecref{4} 的函数 $J$。
+
+令 $D$ 表示元组
+\[
+  \bigl(T, T^+, n, (d_j, A_j, B_j)_{j=1}^l\bigr),
+\]
+其中 $T, T^+$ 为在指定平面放置处的整阵列，$T \neq 0$，$T^+ \bmod q \neq 0$，$n \ge 1$、$l \ge 0$ 且 $d_j \ge 1$ 为整数，而 $A_j, B_j$ 为有限平面集合且 $A_j \neq \emptyset$。置
+\[
+  B(D) = \sum_{j=1}^l
+    \bigl(\Delta(A_j \cup B_j) - \Delta(A_j)\bigr)\log d_j,
+\]
+\[
+  e(D) = \frac{J_q(T^+ \bmod q) - H(T) - B(D)}{n}.
+\]
+我们称 $e(D)$ 为归一化超出量。$T^+$ 中的上标是第二个阵列的名称。该定义不对两个阵列之间施加任何复制关系。在预期应用中，$n$ 计数额外的输出指标，而 $B(D)$ 对辅助副本求和\atgref{定理}{6.10} 的上界。
+\end{definition}
+
+\begin{lemma}
+\label{item:16.13}
+固定如\atgref{定义}{16.12} 中的 $q, H, J_q$。对每个整数 $m \ge 2$，令 $\mathcal{A}_m$ 为该定义中的元组的非空集合。置
+\[
+  A_m = \lfloor\sqrt{\log m}\rfloor.
+\]
+若
+\[
+  \limsup_{m \to \infty}\sup_{D \in \mathcal{A}_m} e(D) \le 0,
+\]
+则不存在选择 $D_m \in \mathcal{A}_m$ 满足
+\[
+  \liminf_{m \to \infty}\frac{e(D_m)}{A_m} > 0.
+\]
+\end{lemma}
+
+\begin{proof}
+把 $e(D_m) \le \sup_{\mathcal{A}_m} e$ 除以 $A_m$ 并取上极限。对所有充分大的 $m$，右端被 $1/A_m$ 从上方界住，而它趋于零。
+\end{proof}
+
+\begin{remark}
+\label{item:16.14}
+为什么先取上确界再取极限？考虑每一层的一个二元类，其超出量为 $0$ 与 $A_m$。第一个选择在每一层都满足上界零，而第二个选择的超出量除以 $A_m$ 等于一。这并不矛盾。上确界为 $A_m$，故\atgref{引理}{16.13} 的假设失败。
+
+在 [RH, Thms.~5.5--5.6] 中描述的应用要求两个界使用相同的类 $\mathcal{A}_m$。上估计必须适用于每个容许元组，包括为下估计构造的那个元组。一位数字的计算既不能证明这个一致界，也不能证明它依赖于临界线外的假设零点。
+\end{remark}

@@ -1,0 +1,163 @@
+% ---------------------------------------------------------------------------
+%  §17 周期与多项式关系（Periods and polynomial relations）
+% ---------------------------------------------------------------------------
+\section{周期与多项式关系}\label{sec:17}
+
+\begin{remark}
+\label{item:17.1}
+设 $m \ge 1$ 且 $z_1, \dots, z_m \in \mathbf{C}$。我们将区分两个问题。一个多项式是否在这个特定元组处为零？它是否也在通过改变 $e^{z_j}$ 的对数分支得到的所有元组处为零？第二个问题是关于一个平移集合上的多项式的问题。从第一个问题到第二个问题的蕴含需要算术信息。
+\end{remark}
+
+\begin{conjecture}[Schanuel]
+\label{item:17.2}
+对整数 $m \ge 1$，若 $z_1, \dots, z_m \in \mathbf{C}$ 在 $\mathbf{Q}$ 上线性无关，则在
+\[
+  z_1, \dots, z_m, e^{z_1}, \dots, e^{z_m}
+\]
+中有 $m$ 个数在 $\mathbf{Q}$ 上代数无关，其含义如\atgsecref{14}。若所有指数都是代数的，则任何代数无关子族都不能包含其中任何一个。在这种情况下，猜想断言 $z_j$ 本身代数无关。
+\end{conjecture}
+
+\begin{definition}[芽与延拓]
+\label{item:17.3}
+设 $a \in \mathbf{C}$。$a$ 处的全纯芽是定义在 $a$ 的邻域上的全纯函数的一个等价类，两个函数等价是指它们在 $a$ 的某个邻域上一致。一个芽沿满足 $\gamma(0) = a$ 的连续路径 $\gamma : [0, 1] \to \mathbf{C}$ 的延拓是一族 $\gamma(t)$ 处的芽，它从给定芽开始，并在 $t$ 的局部由一个全纯函数表示。具体地说，每个 $t$ 都在 $[0, 1]$ 中有一个相对邻域 $I$，并存在一个在 $\gamma(I)$ 的邻域上全纯的函数，其在 $\gamma(s)$ 处的芽对每个 $s \in I$ 都是指定芽。对 $a$ 处的环路 $\gamma$，把在 $a$ 处允许沿 $\gamma$ 延拓的芽送到终点的 $a$ 处芽的规则，称为沿 $\gamma$ 的单值化。
+\end{definition}
+
+\begin{lemma}
+\label{item:17.4}
+给定芽沿固定路径的任意两个延拓在每个参数值处一致。
+\end{lemma}
+
+\begin{proof}
+由局部表示，一致的时刻构成 $[0, 1]$ 的开子集。若这样的时刻趋近于 $t$，在 $\gamma(t)$ 周围的一个公共圆盘上为两个延拓选取代表，它们在所有充分接近的时刻都有效。它们在附近某个路径点的邻域上一致，因此由恒等定理在整个圆盘上一致。故该集合是闭的。它包含零，因此是整个 $[0, 1]$。
+\end{proof}
+
+\begin{remark}[路径的变化]
+\label{item:17.5}
+对 $z \in \mathbf{C}$、$a = e^z$ 与整数 $n$，令 $\gamma_n(t) = \exp(t(z + 2\pi in))$，$0 \le t \le 1$。则
+\[
+  \int_{\gamma_n}\frac{dw}{w}
+  = \int_0^1 \frac{\gamma_n'(t)}{\gamma_n(t)}\,dt
+  = z + 2\pi in.
+\]
+在每个避开零的圆盘上，全纯函数 $1/w$ 有原函数。从 $1$ 处取值零开始，在相继圆盘上选择加法常数，使它们在沿路径的重叠处一致。这就延拓了对数，并给出所示积分作为它在 $a$ 处的值。对每个 $n \in \mathbf{Z}$，有 $\gamma_n(0) = 1$ 与 $\gamma_n(1) = a$。特别地，绕零正向一周增加 $2\pi i$。
+
+固定 $m \ge 1$、$z \in \mathbf{C}^m$ 与具有代数系数的 $m$ 元多项式 $P$。假设 $P(z) = 0$。如果这个等式在路径的独立变化下保持，就会得到无穷多个方程。究竟哪些平移足够？
+\end{remark}
+
+\begin{proposition}
+\label{item:17.6}
+固定整数 $m, r \ge 1$ 与 $z, v_1, \dots, v_r \in \mathbf{C}^m$。在 $z + \sum_j \mathbf{Z}v_j$ 上为零的 $m$ 元复多项式，恰好也是在 $z + \sum_j \mathbf{C}v_j$ 上为零的多项式。
+\end{proposition}
+
+\begin{proof}
+在多项式中代入 $z + \sum_j t_j v_j$。在 $\mathbf{Z}^r$ 上为零的多项式恒为零。固定最后 $r - 1$ 个坐标的整数值，它在第一个变量中有无穷多个根，因此每个系数在 $\mathbf{Z}^{r-1}$ 上为零。从常值情形开始归纳。反向蕴含由包含关系得到。
+\end{proof}
+
+\begin{remark}
+\label{item:17.7}
+特别地，如果多项式 $P$ 对每个 $n \in \mathbf{Z}^m$ 都在 $z + 2\pi in$ 处为零，则\atgref{命题}{17.6} 取 $v_j = 2\pi i e_j$ 给出 $P = 0$，因为这些向量张成 $\mathbf{C}^m$。传播假设是实质性的。例如 $P(X) = X$ 在从 $1$ 到 $1$ 的常值路径上的积分处为零，而绕行一周后不再为零。
+\end{remark}
+
+\begin{remark}[从消失到子空间问题]
+\label{item:17.8}
+固定有限维子空间 $V \subseteq \mathbf{C}[X_1, \dots, X_m]$。在一点处求值给出 $V$ 上的线性泛函。对子集 $E \subseteq \mathbf{C}^m$，$V$ 中在 $E$ 上为零的多项式子空间是 $\bigcap_{z \in E}\ker(\operatorname{ev}_z)$，其中 $\operatorname{ev}_z(P) = P(z)$。对限制到一条曲线上的多项式有一个相关的检验。无需在更多点处求值，我们可以要求在一个点处有越来越多的 Taylor 系数为零。
+\end{remark}
+
+\begin{definition}[滤过与阶]
+\label{item:17.9}
+设 $V$ 为域 $k$ 上维数 $r > 0$ 的向量空间。$V$ 的一个递减滤过是一列子空间 $V = F^0 \supseteq F^1 \supseteq \cdots$。固定这样的滤过 $F$。对 $v \in V$ 与整数 $N \ge 1$，通过层 $N$ 的阶与平均阶定义为
+\[
+  o_N(v) = \max\{j : 0 \le j \le N,\ v \in F^j\},
+\]
+\[
+  \mu_N(F) = \frac{1}{r}\sum_{j=1}^N \dim F^j.
+\]
+基 $B$ 至 $N$ 是适应的，如果对每个 $0 \le j \le N$，$B \cap F^j$ 张成 $F^j$。
+\end{definition}
+
+\begin{definition}
+\label{item:17.10}
+对零点处的全纯芽 $f$，记 $\operatorname{ord}_0 f$ 为具有非零 Taylor 系数的最低次数，并置 $\operatorname{ord}_0 0 = +\infty$。恒等定理使定义良定。在任何这样的芽的有限维空间上，$F^j = \{f : \operatorname{ord}_0 f \ge j\}$ 是子空间，因为它是前 $j$ 个系数形式的公共核。这里 $o_N(f) = \min(N, \operatorname{ord}_0 f)$。
+\end{definition}
+
+\begin{proposition}
+\label{item:17.11}
+对维数为 $r > 0$ 的空间 $V$ 的递减滤过 $F$ 与每个整数 $N \ge 1$，存在一个至 $N$ 适应的基。对任何这样的基
+\[
+  \mu_N(F) = \frac{1}{r}\sum_{v \in B}o_N(v).
+\]
+若 $\mu_N(F) \le C$ 且 $N > rC$，则 $F^N = 0$。
+\end{proposition}
+
+\begin{proof}
+把 $F^N$ 的一组基逐次扩充到前面的空间。满足 $o_N(v) = a$ 的基向量 $v$ 恰好属于至 $N$ 的正层中的 $a$ 个。先按向量、再按层计数满足 $v \in B \cap F^j$ 与 $1 \le j \le N$ 的对 $(v, j)$，给出
+\[
+  \sum_{v \in B}o_N(v) = \sum_{j=1}^N \dim F^j.
+\]
+若 $F^N \neq 0$，则 $N$ 个子空间 $F^1, \dots, F^N$ 的每一个维数都至少为一，给出 $rC \ge r\mu_N(F) \ge N$，矛盾。
+\end{proof}
+
+\begin{remark}[同时检验]
+\label{item:17.12}
+设 $V \subset \mathbf{C}[X_1, \dots, X_m]$ 有限维且非零。固定从零的邻域到 $\mathbf{C}^m$ 的全纯映射 $\gamma_1, \dots, \gamma_l$。对每个整数 $j \ge 1$，前 $j$ 个系数可以通过线性映射同时保留：
+\[
+  V \longrightarrow \bigoplus_{i=1}^l \mathbf{C}[t]/(t^j),
+  \qquad
+  P \longmapsto \bigl((P \circ \gamma_i)(t) \bmod t^j\bigr)_i.
+\]
+这里把芽模 $t^j$ 约化指取其次数小于 $j$ 的 Taylor 多项式。这是具有该展开的唯一剩余类，因为两个代表元有相同的低次系数，恰好当它们的差被 $t^j$ 整除。
+
+令 $F^j$ 为该映射的核，且 $F^0 = V$。一个多项式沿着所有曲线芽恒为零，恰好当它属于 $\bigcap_j F^j$。若对所有 $N$ 都有 $\mu_N(F) \le C$，取 $N > C\dim V$。前面的\atgref{命题}{17.11} 给出 $F^N = 0$，因此没有非零 $P \in V$ 在所有曲线上恒为零。维数 $r = \dim V$ 必须保持固定，或者该界必须在所选层保证 $r\mu_N(F) < N$。同样，这些检验必须适用于同一个多项式。$\mathbf{C}^2$ 上的两个坐标形式各自的核都是一维的，而它们的公共核为零。
+\end{remark}
+
+\begin{definition}[周期]
+\label{item:17.13}
+设 $a, b$ 为正整数。对微分形式 $\omega_i = f_i(w)\,dw$（$1 \le i \le a$）以及所有积分都存在的分段光滑路径 $\gamma_j$（$1 \le j \le b$），通过
+\[
+  \Pi_{ij} = \int_{\gamma_j}\omega_i
+\]
+定义周期矩阵 $\Pi \in M^a_b(\mathbf{C})$。若群 $G$ 作用在 $M^a_b(\mathbf{C})$ 上，则 $\Pi$ 的轨道是集合 $\{g \cdot \Pi : g \in G\}$。
+\end{definition}
+
+\begin{remark}
+\label{item:17.14}
+[MO] 中描述的算术输入涉及把更一般的周期矩阵上的方程传播到轨道。在我们的平移模型中，\atgref{命题}{17.6} 恰好确定了这样的传播会蕴含什么。对于超越端点，端点的变化是一个进一步的问题 [SC]。
+\end{remark}
+
+\begin{remark}[奇 zeta 值]
+\label{item:17.15}
+[OZ] 中考虑的断言是 $\pi, \zeta(3), \zeta(5), \dots$ 在 $\mathbf{Q}$ 上代数无关，即每个有限子族无关。为理解周期如何进入这个问题，我们可以从\atgsecref{16} 的级数出发，推导一个积分表示，其中指数 $k$ 计数积分次数。
+\end{remark}
+
+\begin{proposition}
+\label{item:17.16}
+对每个整数 $k \ge 2$，
+\[
+  \zeta(k) = \int_{0 < t < x_1 < \cdots < x_{k-1} < 1}
+    \frac{dt}{1 - t}\frac{dx_1}{x_1}\cdots\frac{dx_{k-1}}{x_{k-1}}.
+\]
+\end{proposition}
+
+\begin{proof}
+固定 $0 < t < 1$。按坐标的次序把立方体 $(t, 1)^{k-1}$ 划分。重合集合的测度为零。由被积函数的置换对称性，
+\[
+  \int_{t < x_1 < \cdots < x_{k-1} < 1}
+    \prod_{j=1}^{k-1}\frac{dx_j}{x_j}
+  = \frac{1}{(k-1)!}\left(\int_t^1 \frac{dx}{x}\right)^{k-1}
+  = \frac{(-\ln t)^{k-1}}{(k-1)!}.
+\]
+展开 $1/(1 - t) = \sum_{n \ge 1}t^{n-1}$。所有项非负，故单调收敛允许逐项积分。令 $u = -\ln t$，
+\[
+  \int_0^1 t^{n-1}(-\ln t)^{k-1}\,dt
+  = \int_0^\infty e^{-nu}u^{k-1}\,du
+  = \frac{(k-1)!}{n^k}.
+\]
+对最后一个等式分部积分，把每个正指数 $j$ 降到 $j - 1$，乘子为 $j/n$。边界项消失，而指数为零时的积分等于 $1/n$。求和得到 $\zeta(k)$ 的收敛级数。
+\end{proof}
+
+\begin{remark}
+\label{item:17.17}
+这个表示同样适用于偶数与奇数整数。因此区分奇数值的论证必须使用额外的结构。在 [OZ] 所描述的方法中，必须识别作用于这些积分的群，并建立它们的代数关系的传播。
+
+对于两个积分就已经能看到障碍。把一个被积函数替换为它的两倍，得到第二个积分，它与第一个满足一个有理线性关系，而与积分区域的维数无关。该公式提供的是这些数的一个表示。证明无关性将需要一个理由，说明为什么没有非零有理多项式能在所得元组上为零。
+\end{remark}

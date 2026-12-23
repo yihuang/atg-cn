@@ -1,0 +1,221 @@
+% ---------------------------------------------------------------------------
+%  §14 对数与调节子（Logarithms and regulators）
+% ---------------------------------------------------------------------------
+\section{对数与调节子}\label{sec:14}
+
+\begin{remark}
+\label{item:14.1}
+假设我们希望比较由同一批代数单位取实对数与 $p$ 进对数得到的两个矩阵的秩。这两个矩阵的元素属于不同的域。数域的一个嵌入确定了这些单位的像。它并未给出把它们的 $p$ 进对数送到其实对数模的规则。在问它们共享哪些关系之前，我们先构造第二个对数，并确定它在单位上的核。
+\end{remark}
+
+\begin{definition}[局部单位]
+\label{item:14.2}
+本节始终固定素数 $p$。设 $F$ 为 $\mathbf{Q}_p$ 的有限扩张，配有\atgsecref{13} 中延拓的绝对值。置
+\[
+  \mathcal{O}_F = \{u \in F : |u|_p \le 1\},
+  \qquad
+  \mathfrak{m}_F = \{u \in F : |u|_p < 1\}.
+\]
+第一个集合是赋值环。它的单位是模为一的元素。商 $\mathcal{O}_F/\mathfrak{m}_F$ 是剩余域。
+\end{definition}
+
+\begin{remark}
+\label{item:14.3}
+对有限扩张 $F/\mathbf{Q}_p$，强三角不等式使 $\mathcal{O}_F$ 成为环，$\mathfrak{m}_F$ 成为理想。$\mathcal{O}_F$ 中不属于这个理想的元素在 $\mathcal{O}_F$ 中有逆，从而证明了这两个断言。我们使用标准的局部域定理：$F$ 完备，其剩余域有限，并且 $\{-\log|u|_p/\log p : u \in F^{\times}\}$ 对某个正整数 $e$ 等于 $(1/e)\mathbf{Z}$。
+\end{remark}
+
+\begin{proposition}[对数的延拓]
+\label{item:14.4}
+对 $\mathbf{Q}_p$ 的每个有限扩张 $F$，存在唯一的同态 $\log_p : F^{\times} \to (F, +)$，满足 $\log_p p = 0$ 且
+\[
+  \log_p(1 + x) = \sum_{j \ge 1} \frac{(-1)^{j-1}x^j}{j}
+  \qquad (x \in \mathfrak{m}_F).
+\]
+这些同态在有限扩张的包含下相容。
+\end{proposition}
+
+\begin{proof}
+记 $L(x)$ 为该级数。由于 $|1/j|_p \le j$，各项趋于零。强三角不等式使部分和成为柯西序列。作为 $\mathbf{Q}$ 上的形式级数，有
+\[
+  L(X + Y + XY) = L(X) + L(Y).
+\]
+事实上，对 $X$ 求导给出 $(1 + Y)/(1 + X + Y + XY) = 1/(1 + X)$，而在 $X = 0$ 处求值确定积分常数。对 $|x|_p, |y|_p \le r < 1$，第 $j$ 个加项的展开中每一项的模至多为 $j r^j$。因此只有有限多个项超过任何正阈值，从而允许重新分组。于是 $1 + x \mapsto L(x)$ 是 $1 + \mathfrak{m}_F$ 上的同态。
+
+对单位 $u$，剩余域的有限性给出 $m \ge 1$，使 $u^m \in 1 + \mathfrak{m}_F$。必然有
+\[
+  \log_p u = m^{-1}L(u^m - 1).
+\]
+把 $m$ 换成任意倍数，由刚才证明的同态律，表达式不变。取公共倍数给出与选择无关以及单位乘积上的可加性。
+
+对 $u \in F^{\times}$，由值群的描述可以选取整数 $a > 0$、$b$，使 $u^a p^{-b}$ 是单位。置
+\[
+  \log_p u = a^{-1}\log_p(u^a p^{-b}).
+\]
+在 $a$ 固定时，指数 $b$ 由绝对值强迫确定。取两个指数 $a$ 的公共倍数，再次证明独立性与同态律。该公式把 $p$ 送到零，并且由这一条件强制确定。唯一性证明了扩张下的相容性。
+\end{proof}
+
+\begin{definition}[$p$ 进对数]
+\label{item:14.5}
+在 $\mathbf{Q}_p$ 的代数闭包上，我们把非零元素上所得的同态称为 $p$ 进对数。每个有限个自变量的列表都包含在单个有限扩张中，因此\atgref{命题}{14.4} 适用于它。
+\end{definition}
+
+\begin{lemma}
+\label{item:14.6}
+对 $u \in \overline{\mathbf{Q}_p}^{\times}$ 且 $|u|_p = 1$，有 $\log_p u = 0$ 当且仅当对某个正整数 $a$ 有 $u^a = 1$。
+\end{lemma}
+
+\begin{proof}
+若对整数 $a > 0$ 有 $u^a = 1$，则 $a\log_p u = 0$，故在特征零中有 $\log_p u = 0$。反过来，假设 $|u|_p = 1$ 且 $\log_p u = 0$。在包含 $u$ 的一个有限扩张中，如\atgref{命题}{14.4} 那样选取 $m \ge 1$，并写 $u^m = 1 + x$，其中 $|x|_p < 1$。反复取 $p$ 次幂趋于一，因为二项式展开给出
+\[
+  |(1 + x)^p - 1|_p \le |x|_p\max(p - 1, |x|_p).
+\]
+对 $0 < |x|_p < 1/2$，由 $j|x|_p^{j-1} < 1$（$j \ge 2$），第一项之后的每一项模都严格小于 $x$ 的模。因此对\atgref{命题}{14.4} 中的级数 $L$，在这个去心球上有 $|L(x)|_p = |x|_p$。选取 $j$ 使 $|u^{mp^j} - 1|_p < 1/2$。由于 $\log_p(u^{mp^j}) = 0$，必有 $u^{mp^j} = 1$。
+\end{proof}
+
+\begin{definition}[对数的变换]
+\label{item:14.7}
+固定 $\mathbf{Q}$ 的代数闭包 $\overline{\mathbf{Q}}$，并在本节始终固定嵌入 $\iota_\infty : \overline{\mathbf{Q}} \to \mathbf{C}$ 与 $\iota_p : \overline{\mathbf{Q}} \to \overline{\mathbf{Q}_p}$。我们用它们在两个域中解释代数数。域 $E$ 的一个扩张中的有限族 $x_1, \dots, x_s$ 在 $E$ 上代数无关，如果求值同态
+\[
+  E[X_1, \dots, X_s] \longrightarrow E(x_1, \dots, x_s)
+\]
+是单射。这里求值是唯一的 $E$-代数同态把 $X_i$ 送到 $x_i$，因为这一规定确定每个单项式并按线性延拓。
+\end{definition}
+
+\begin{remark}
+\label{item:14.8}
+代数单位是其逆也是代数整数的代数整数。在有限赋值位点处，二者模都至多为一，因此都恰为一。假设一个代数单位的方阵的 $p$ 进对数行列式为零。其展开给出一个多项式关系。在元素间的一个有理线性关系中清除分母。对应单位的幂之积的对数为零，故\atgref{引理}{14.6} 使它成为单位根。
+
+行列式关系没有这种直接解释。在什么条件下线性关系就足够？
+\end{remark}
+
+\begin{hypothesis}[对数，LG，定理 1.1]
+\label{item:14.9}
+设 $a_1, \dots, a_s \in \overline{\mathbf{Q}}^{\times}$，并置 $x_i = \log_p a_i$。假设只要 $x_1, \dots, x_s$ 在 $\mathbf{Q}$ 上线性无关，它们在 $\mathbf{Q}$ 于 $\mathbf{Q}_p$ 中的像上就代数无关。
+\end{hypothesis}
+
+\begin{lemma}[关系的传输]
+\label{item:14.10}
+假定外部\atgref{假设}{14.9} 成立。设 $s \ge 1$，$a_1, \dots, a_s \in \overline{\mathbf{Q}}^{\times}$，且 $x_i = \log_p(\iota_p(a_i))$。设 $E$ 为特征零的域，$y \in E^s$。假设对每个 $c \in \mathbf{Q}^s$，
+\[
+  \sum_{i=1}^s c_i x_i = 0
+  \ \Longrightarrow\
+  \sum_{i=1}^s c_i y_i = 0.
+\]
+则对每个 $P \in \mathbf{Q}[X_1, \dots, X_s]$，由 $P(x) = 0$ 可推出 $P(y) = 0$。
+\end{lemma}
+
+\begin{proof}
+若 $x = 0$，则每个坐标关系 $x_i = 0$ 对 $y$ 都成立，故 $y = 0$。否则选取 $x$ 的一些元素 $z_1, \dots, z_t$，它们构成所有元素的有理张成的一组基。写 $x = Az$，其中 $A \in M^s_t(\mathbf{Q})$，并在 $y$ 的相同位置取出 $z'$。对每个 $i$，等式 $x_i - \sum_j A_{ij}z_j = 0$ 是 $x$ 的元素间的一个有理线性关系。因此 $y = Az'$。
+
+写 $G(Z) = P(AZ) \in \mathbf{Q}[Z_1, \dots, Z_t]$。由于 $G(z) = P(x) = 0$，外部\atgref{假设}{14.9} 蕴含多项式 $G = 0$。因此 $P(y) = G(z') = 0$。
+\end{proof}
+
+\begin{remark}[调节子矩阵]
+\label{item:14.11}
+设 $K \subset \overline{\mathbf{Q}}$ 为数域。整体单位是满足其逆也在 $\mathcal{O}_K$ 中的 $u \in \mathcal{O}_K$。$\mathcal{O}_K^{\times}$ 的挠子群由 $K$ 中的单位根组成。我们使用如下形式的 Dirichlet 单位定理。若 $r_1$ 个嵌入为实嵌入，其余嵌入组成 $r_2$ 对共轭对，则模去挠子群后的商是秩为 $r = r_1 + r_2 - 1$ 的自由阿贝尔群。对由 $u_1, \dots, u_r$ 表示的一组基，列 $(\ln|\sigma(u_j)|)_\sigma$ 具有实秩 $r$。在通常的加权形式中，每个非实共轭对取一行并将其加倍，这不改变秩。
+\end{remark}
+
+\begin{definition}
+\label{item:14.12}
+设 $K$ 为 $\overline{\mathbf{Q}}$ 中的数域，$u_1, \dots, u_r$ 表示其单位模挠子群的一组基。记 $\Sigma = \operatorname{Hom}_{\mathbf{Q}}(K, \overline{\mathbf{Q}})$，并固定嵌入 $\iota_p : \overline{\mathbf{Q}} \to \overline{\mathbf{Q}_p}$，$p$ 进对数矩阵为
+\[
+  L_p = \bigl(\log_p(\iota_p(\sigma(u_j)))\bigr)_{\sigma \in \Sigma,\ 1 \le j \le r}.
+\]
+当目标域清楚时省略 $\iota_p$。
+\end{definition}
+
+\begin{remark}
+\label{item:14.13}
+对数域 $K$ 的矩阵 $L_p$，更换代表元会把单位乘以单位根，而单位根的对数为零。自由商中的换基把每个单位替换为原单位的整数幂之积。因此新矩阵是 $L_p A$，其中 $A \in \operatorname{GL}_r(\mathbf{Z})$，并且秩相同。
+\end{remark}
+
+\begin{theorem}[条件性的 Leopoldt 断言]
+\label{item:14.14}
+设 $K \subset \overline{\mathbf{Q}}$ 为具有 $r_1$ 个实嵌入与 $r_2$ 对非实共轭嵌入的数域。设 $u_1, \dots, u_r$ 自由生成模挠子群的 $\mathcal{O}_K^{\times}$，其中 $r = r_1 + r_2 - 1$。在外部\atgref{假设}{14.9} 下，在所有到 $\overline{\mathbf{Q}}$ 的嵌入上的矩阵 $(\log_p\sigma(u_j))_{\sigma,j}$ 在固定 $p$ 进嵌入后具有秩 $r$。
+\end{theorem}
+
+\begin{proof}
+$r = 0$ 的情形直接得到。设 $r > 0$ 且 $\operatorname{rank} L_p < r$，则所有 $r \times r$ 子式为零。利用复嵌入，把每个元素替换为 $\ln|\sigma(u_j)|$。原元素间的一个有理线性关系在清除分母后，给出共轭单位的幂之积，其对数为零。它的 $p$ 进绝对值为一，因此它是单位根。取通常对数模即证明相应的实关系。更明确地说，若 $x_{\sigma j} = \log_p(\iota_p(\sigma(u_j)))$ 且 $y_{\sigma j} = \ln|\iota_\infty(\sigma(u_j))|$，则对整数系数 $c_{\sigma j}$，
+\[
+  \sum_{\sigma,j} c_{\sigma j}x_{\sigma j} = 0
+  \ \Longrightarrow\
+  \left|\iota_\infty\left(\prod_{\sigma,j}\sigma(u_j)^{c_{\sigma j}}\right)\right| = 1
+  \ \Longrightarrow\
+  \sum_{\sigma,j} c_{\sigma j}y_{\sigma j} = 0.
+\]
+每个子式是元素中的整系数多项式。按固定顺序把所有元素组成列表并应用\atgref{引理}{14.10}，表明实矩阵的每个 $r \times r$ 子式都为零。由 Dirichlet 单位定理，实矩阵具有秩 $r$，因为每个共轭对保留一行并把那些行加倍，就给出通常的秩为 $r$ 的对数格。因此原矩阵具有满列秩。
+\end{proof}
+
+\begin{remark}[局部范数]
+\label{item:14.15}
+固定数域 $K \subset \overline{\mathbf{Q}}$。矩阵 $L_p$ 对每个嵌入有一行。如果把在 $p$ 处诱导相同绝对值的行加在一起，会剩下什么？对每个 $v \mid p$，我们通过完备化映射把 $K$ 看作 $K_v$ 中。乘以 $u \in K^{\times}$ 在 $K_v$ 上的行列式是 $u$ 在 $K_v$ 到 $\overline{\mathbf{Q}_p}$ 的 $[K_v:\mathbf{Q}_p]$ 个嵌入下的像之积。这可由与\atgsecref{11} 中域迹相同的对角化得到。这些像在 $\mathbf{Q}$ 上代数，因为 $u$ 在 $\mathbf{Q}$ 上代数。因此对数假设也可以应用于局部范数。
+\end{remark}
+
+\begin{definition}[Gross--Kuz'min 秩断言]
+\label{item:14.16}
+设 $K \subset \overline{\mathbf{Q}}$ 为数域。$K$ 中的一个 $p$-单位是在所有远离 $p$ 的有限赋值位点处模为一的 $K^{\times}$ 的元素。对 $v \mid p$，在 $K_v$ 上通过 $N_v(u) = \det_{\mathbf{Q}_p}(x \mapsto ux)$ 定义 $N_v : K_v^{\times} \to \mathbf{Q}_p^{\times}$。Gross--Kuz'min 秩断言是：对 $p$-单位，列 $(\log_p N_v(u))_{v \mid p}$ 在 $\mathbf{Q}_p$ 上张成坐标和为零的超平面。
+\end{definition}
+
+\begin{remark}
+\label{item:14.17}
+固定数域 $K$。我们使用代数数论中的另外两个结果。在 $\mathcal{O}_K$ 中，非零理想唯一分解为素理想，并且理想类群，即非零分式理想模主分式理想构成的群，是有限的。特别地，每个素理想的某个正幂是主理想。$p$ 上方的一个有限赋值位点对应于 $p$ 上方的一个素理想，而非零代数整数在该处模小于一，恰好当该素理想整除它的主理想。
+\end{remark}
+
+\begin{theorem}
+\label{item:14.18}
+假定外部\atgref{假设}{14.9} 成立。对每个数域 $K \subset \overline{\mathbf{Q}}$，Gross--Kuz'min 秩断言在 $p$ 处成立。
+\end{theorem}
+
+\begin{proof}
+令 $d = [K:\mathbf{Q}]$、$d_v = [K_v:\mathbf{Q}_p]$，并令 $g$ 为 $p$ 上方赋值位点的个数。对 $p$-单位 $u$，局部范数 $N_v(u)$ 是 $d_v$ 个共轭之积，因此是代数的。\atgsecref{13} 中的分解把局部范数之积等同于 $N_{K/\mathbf{Q}}u$。由局部范数公式，在除 $p$ 外的每个素数处，这个有理数的绝对值为一。因此它是 $p$ 的带符号幂。
+
+对这个等式应用 $\log_p$ 给出 $\sum_{v \mid p}\log_p N_v(u) = 0$，即包含在超平面中。
+
+把 $p$ 上方的赋值位点从 $1$ 到 $g$ 编号，并相应地标记它们的素理想。由理想类群的有限性，对 $p$ 上方的每个素理想 $\mathfrak{p}_j$，选取生成 $\mathfrak{p}_j$ 的某个正幂的 $u_j$。写 $a_{vj} = N_v(u_j)$ 与 $b_{vj} = \operatorname{ord}_p a_{vj}$。局部范数公式给出 $|a_{vj}|_p = |u_j|_v^{d_v}$。由于 $(u_j)$ 是 $\mathfrak{p}_j$ 的正幂，该值在 $v \neq j$ 时为一，在 $j$ 处小于一。因此 $b_{vj}$ 在对角线之外为零，且 $b_{jj} > 0$。列 $(b_{vj})_v$ 线性无关，但它们的和不必为零。为把每一列放入所需超平面，减去其和乘以一个坐标和为一的固定向量。对 $d$ 个嵌入取平均，给赋值位点 $v$ 权重 $d_v/d$。于是定义
+\[
+  y_{vj} = b_{vj} - \frac{d_v}{d}\sum_w b_{wj}.
+\]
+我们想证明对数矩阵的秩亏缺会迫使 $y$ 中出现同样的亏缺。由\atgref{引理}{14.10}，只需检验线性关系。清除分母把问题归约为整系数。对于 $\log_p a_{vj}$ 之间系数为 $c_{vj}$ 的整数关系，乘积 $a = \prod a_{vj}^{c_{vj}}$ 等于 $p^b$ 乘以一个单位根，其中 $b = \sum c_{vj}b_{vj}$。把这些代数数与它们在 $\iota_p$ 下的原像等同，并在包含 $K$ 所有共轭的 $\mathbf{Q}$ 的有限正规扩张的复嵌入上取 $\log|\cdot|$ 的平均。对 $a$ 这给出 $b\log p$。对 $a_{vj}$ 它给出 $(d_v/d)\log|N_{K/\mathbf{Q}}u_j|$，因为它的 $d_v$ 个因子在共轭中均匀出现。后一个对数为 $(\sum_w b_{wj})\log p$。相减即证明 $\sum c_{vj}y_{vj} = 0$。
+
+当 $g > 1$ 时，$y$ 的列是非零标量倍数 $e_j - (d_v/d)v$。重新缩放后，两两之差给出所有 $e_i - e_j$。因此 $y$ 具有秩 $g - 1$。由\atgref{引理}{14.10} 的逆否命题，$y$ 中该大小的一个非零子式在对数矩阵的相同位置处也必须非零。对 $g = 1$，包含关系已经足够。
+\end{proof}
+
+\begin{remark}[秩问题背后的张量]
+\label{item:14.19}
+两个秩论证都假定外部\atgref{假设}{14.9}。张量计算能为证明它贡献什么？考虑一个更简单的问题。假设一个对角矩阵的行与列由二进制词编号。我们能否通过每次检验一个字母来施加与一个指定词的相等？如果把每个检验分别记录下来，张量会如何变化？
+\end{remark}
+
+\begin{example}[坐标投影的乘积]
+\label{item:14.20}
+固定整数 $n \ge 1$。置 $I = \{0, 1\}^n$，令 $U = \mathbf{C}^I$ 具有基 $(e_y)_{y \in I}$，并记 $(f_0, f_1)$ 为 $\mathbf{C}^2$ 的标准基。对 $j \in [n]$ 与 $b \in \{0, 1\}$，通过 $Q_{j,b}e_y = \mathbf{1}_{y_j = b}e_y$ 定义线性映射 $Q_{j,b} : U \to U$。对每个 $z \in I$，有
+\[
+  \left(\prod_{j=1}^n Q_{j,z_j}\right)e_y
+  = \left(\prod_{j=1}^n\mathbf{1}_{y_j = z_j}\right)e_y
+  = \mathbf{1}_{y = z}e_y.
+\]
+因此该乘积是沿其他坐标线到直线 $\mathbf{C}e_z$ 上的投影。
+
+取互不相同的位点 $A, B, C_1, \dots, C_n$，并定义 $V_A = V_B = U$、$V_{C_j} = \mathbf{C}^2$。对每个 $z$，把这个投影的矩阵元素记录为在 $C_1, \dots, C_n$ 处以 $(z_1, \dots, z_n)$ 为指标的系数。这给出
+\[
+  T = \sum_{y \in I} e_y \otimes e_y \otimes \bigotimes_{j=1}^n f_{y_j}
+  \sim \prod_{j=1}^n D_{\{A,B,C_j\}}(2).
+\]
+事实上，在 $A$ 与 $B$ 的每一个处，基同构 $\bigotimes_j f_{y_j} \mapsto e_y$ 把乘积展开送到显示的求和。
+
+选取一个放置，允许位置重合。固定一个相容族 $H$ 与整数 $d_0 \ge 1$。用各位点的名称记其位置。\atgsecref{7} 中的增量公式给出
+\[
+  H(TD_{AB}(d_0))
+  = |AB|\log d_0 + \sum_{j=1}^n\bigl(|AB| + g(C_j)\bigr)
+  = |AB|(\log d_0 + n) + \sum_{j=1}^n g(C_j).
+\]
+\end{example}
+
+\begin{remark}
+\label{item:14.21}
+为什么同一个指标会出现在两个端点处？设 $r, n \ge 1$ 为整数，$B_j : W_{j-1} \to W_j$ 为有限维复空间之间的线性映射（$j \in [n]$）。在 $\mathbf{C}^r \otimes W_0$ 上，
+\[
+  (I_r \otimes B_n) \cdots (I_r \otimes B_1)
+  = I_r \otimes (B_n \cdots B_1).
+\]
+两边都把 $e_i \otimes w$ 送到 $e_i \otimes B_n \cdots B_1w$。因此不同端点指标之间的系数为零，与中间维数无关。要用这种方法推导外部\atgref{假设}{14.9}，仍须从假设的多项式关系出发构造相关分解并界住其误差。
+\end{remark}

@@ -23,16 +23,16 @@
 | §8 具双界的行列式（A determinant with two bounds） | ✅ | ✅ |
 | §9 平面不等式（The planar inequality） | ✅ | ✅ |
 | §10 模比较（Modular comparison） | ✅ | ✅ |
-| §11 迹与多项式参数化（Trace and polynomial parametrization） | ⬜ | ⬜ |
-| §12 切片秩（Slice rank） | ⬜ | ⬜ |
-| §13 高度与同时比较（Heights and simultaneous comparison） | ⬜ | ⬜ |
-| §14 对数与调节子（Logarithms and regulators） | ⬜ | ⬜ |
-| §15 根式与一个特殊位置（Radicals and a distinguished position） | ⬜ | ⬜ |
-| §16 素数和与剩余类（Prime sums and residue classes） | ⬜ | ⬜ |
-| §17 周期与多项式关系（Periods and polynomial relations） | ⬜ | ⬜ |
-| 习题（Exercises） | ⬜ | ⬜ |
-| 解答（Solutions） | ⬜ | ⬜ |
-| 文献与记号（Sources and notation） | ⬜ | ⬜ |
+| §11 迹与多项式参数化（Trace and polynomial parametrization） | ✅ | ✅ |
+| §12 切片秩（Slice rank） | ✅ | ✅ |
+| §13 高度与同时比较（Heights and simultaneous comparison） | ✅ | ✅ |
+| §14 对数与调节子（Logarithms and regulators） | ✅ | ✅ |
+| §15 根式与一个特殊位置（Radicals and a distinguished position） | ✅ | ✅ |
+| §16 素数和与剩余类（Prime sums and residue classes） | ✅ | ✅ |
+| §17 周期与多项式关系（Periods and polynomial relations） | ✅ | ✅ |
+| 习题（Exercises） | ✅ | ✅ |
+| 解答（Solutions） | ✅ | ✅ |
+| 文献与记号（Sources and notation） | ✅ | ✅ |
 
 ## 使用
 

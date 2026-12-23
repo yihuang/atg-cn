@@ -106,6 +106,14 @@
 | tail estimate | 尾部估计 | 命题 10.2 |
 | signed permutation | 带符号置换 | |
 | reduced denominator | 既约分母 | |
+| number field | 数域 | |
+| norm | 范数 | $N_{K/\mathbf{Q}}$ |
+| ring of integers | 整数环 | $\mathcal{O}_K$ |
+| embedding | 嵌入 | |
+| polynomial certificate | 多项式证书 | 定义 11.8 |
+| rounding | 舍入 | 命题 11.10 |
+| dummy variable | 哑变量 | |
+| Gaussian dyadic | 高斯二进数 | |
 | diagonal factorisation | 对角分解 | |
 | diagonal inclusion | 对角嵌入 | $\Delta_n$ |
 | diagonal extraction | 对角提取 | $\nabla_n$ |
@@ -121,13 +129,69 @@
 | injective / surjective | 单射 / 满射 | |
 | isomorphism | 同构 | |
 | rank | 秩 | |
-| trace | 迹 | |
+| trace | 迹 | 矩阵迹；数域迹 $\operatorname{Tr}_{K/\mathbf{Q}}$ |
 | trace equation | 迹等式 | 命题 0.10 |
 | coordinate function | 坐标函数 | 注记 0.11 |
 | well-ordering | 良序（原理） | |
 | mixed term | 混合项 | |
 | entropy | 熵 | |
-| height | 高度 | 后续章节 |
-| regulator | 调节子 | 数论，后续章节 |
-| slice rank | 切片秩 | 后续章节 |
+| height | 高度 | $h(T)$，定义 13.7 |
+| regulator | 调节子 | §14 |
+| slice rank | 切片秩 | $\operatorname{sr}$，定义 12.2 |
+| slice | 切片 | |
+| orientation | 定向 | 切片的单独因子方向 |
+| subspace criterion | 子空间判据 | 引理 12.3 |
+| annihilator | 零化子 | |
+| row minor | 行子式 | |
+| absolute value | 绝对值 | |
+| non-archimedean | 非阿基米德的 | |
+| completion | 完备化 | |
+| valuation | 赋值 | $\operatorname{ord}_p$ |
+| place | 赋值位点 | 数域 |
+| local degree | 局部次数 | $n_v$ |
+| Smith factors | Smith 因子 | |
+| Smith normal form | Smith 标准形 | |
+| adelic comparison | 阿代尔比较 | 假设 13.14 |
+| local gap | 局部间隙 | $g_v(T)$ |
+| valuation ring | 赋值环 | $\mathcal{O}_F$ |
+| residue field | 剩余域 | |
+| $p$-adic logarithm | $p$ 进对数 | $\log_p$ |
+| algebraic closure | 代数闭包 | $\overline{\mathbf{Q}}$ |
+| algebraically independent | 代数无关 | |
+| global unit | 整体单位 | |
+| torsion subgroup | 挠子群 | |
+| regulator matrix | 调节子矩阵 | $L_p$ |
+| $p$-unit | $p$-单位 | |
+| local norm | 局部范数 | $N_v$ |
+| ideal class group | 理想类群 | |
+| radical | 根基 | $\operatorname{rad}(n)$ |
+| triple | 三元组 | $a+b=c$ |
+| abc conjecture | abc 猜想 | 猜想 15.3 |
+| position test | 位置检验 | 命题 15.7 |
+| excess | 超出量 | $\log n-\log\operatorname{rad}(n)$ |
+| residue class | 剩余类 | |
+| Dedekind zeta function | Dedekind zeta 函数 | $\zeta_K$ |
+| extended Riemann hypothesis | 广义 Riemann 假设 | 猜想 16.4 |
+| logarithmic rank | 对数秩 | $I(g\mid f)$ |
+| fibre | 纤维 | |
+| normalized excess | 归一化超出量 | $e(D)$ |
+| critical line | 临界线 | |
+| holomorphic germ | 全纯芽 | |
+| continuation | 延拓 | |
+| monodromy | 单值化 | |
+| filtration | 滤过 | |
+| adapted basis | 适应基 | |
+| period | 周期 | |
+| period matrix | 周期矩阵 | $\Pi$ |
+| piecewise smooth path | 分段光滑路径 | |
+| odd zeta values | 奇 zeta 值 | |
+| hypotenuse | 斜边 | |
+| primitive integer vector | 本原整数向量 | |
+| Gram matrix | Gram 矩阵 | |
+| signed column permutation | 带符号列置换 | |
+| cube root | 立方根 | |
+| Vandermonde matrix | Vandermonde 矩阵 | |
+| Kronecker product | Kronecker 积 | |
+| capped order | 截断阶 | $o_N$ |
+| mean order | 平均阶 | $\mu_N$ |
 | residue class | 剩余类 | 后续章节 |

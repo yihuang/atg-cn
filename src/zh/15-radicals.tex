@@ -1,0 +1,120 @@
+% ---------------------------------------------------------------------------
+%  §15 根式与一个特殊位置（Radicals and a distinguished position）
+% ---------------------------------------------------------------------------
+\section{根式与一个特殊位置}\label{sec:15}
+
+\begin{remark}
+\label{item:15.1}
+如果一个正整数 $n$ 含有素数因子 $p$ 的高次幂，那么它的素因子集合几乎不能给出关于其大小的信息。然而假设三个这样的整数满足一个加法关系且两两互素。三个素因子集合合在一起能否界住最大的整数？
+\end{remark}
+
+\begin{definition}[根基与三元组的高度]
+\label{item:15.2}
+对正整数 $n$，其根基为 $\operatorname{rad}(n) = \prod_{p \mid n} p$，即对互不相同的素因子的乘积。置 $\operatorname{rad}(1) = 1$。本节中，一个三元组指正整数 $a \le b$、$c = a + b$、$\gcd(a, b) = 1$。记 $H_0 = \log c$ 为其对数高度，$R = \log\operatorname{rad}(abc)$。
+\end{definition}
+
+\begin{conjecture}[abc]
+\label{item:15.3}
+对每个实数 $\varepsilon > 0$，存在 $K_\varepsilon > 0$，使得对每个三元组
+\[
+  c \le K_\varepsilon\operatorname{rad}(abc)^{1+\varepsilon}.
+\]
+该常数允许只依赖于 $\varepsilon$。
+\end{conjecture}
+
+\begin{remark}
+\label{item:15.4}
+固定 $\varepsilon > 0$。把 $K_\varepsilon$ 增大为它当前值与有限多个例外比值 $c/\operatorname{rad}(abc)^{1+\varepsilon}$ 中的最大值，就消除了这些例外。因此失败必须沿着高度无界的三元组持续出现。
+\end{remark}
+
+\begin{proposition}
+\label{item:15.5}
+以下条件等价。
+\begin{enumerate}
+  \item \atgref{猜想}{15.3} 失败。
+  \item 存在实数 $\eta \in (0, 1)$ 与三元组序列 $(a_j, b_j, c_j)$，使得 $\log c_j \to \infty$ 且
+  \[
+    \log\operatorname{rad}(a_jb_jc_j) \le (1 - \eta)\log c_j
+    \qquad (j \ge 1).
+  \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+若猜想失败，选取 $\varepsilon > 0$ 以及使 $c/\operatorname{rad}(abc)^{1+\varepsilon} \to \infty$ 的三元组。它们的高度趋于无穷，因为该比值至多为 $c$。一旦比值超过一，就有 $H_0 > (1 + \varepsilon)R$，这给出 $\eta = \varepsilon/(1 + \varepsilon)$ 时的断言。反过来，选取 $\varepsilon > 0$ 使 $(1 + \varepsilon)(1 - \eta) < 1$。则
+\[
+  H_0 - (1 + \varepsilon)R
+  \ge [1 - (1 + \varepsilon)(1 - \eta)]H_0 \to \infty.
+\]
+没有固定的 $K_\varepsilon$ 足够。
+\end{proof}
+
+\begin{remark}[重复因子]
+\label{item:15.6}
+对整数 $n > 0$，超出量 $\log n - \log\operatorname{rad}(n)$ 为 $\sum_{p \mid n}(\operatorname{ord}_p n - 1)\log p$。我们的三元组中没有素数出现在两个成员中。因此，如果可以在每个素数处分别选取一个成员，我们就能把三个超出量相加。这个节省必须超过什么？在如命题中的序列上，有 $b \ge c/2$，故 $\log b - R \ge \eta H_0 - 1$。为用三个超出量表示这个差，从 $\log a + \log c$ 中减去三者之和并除以二。这给出
+\[
+  \frac{H_0 + \log a}{2}
+  - \frac{\log a + \log b + \log c - R}{2}
+  = \frac{R - \log b}{2}
+  \le \frac{1 - \eta H_0}{2},
+\]
+因为 $b \ge c/2$。\atgref{定理}{13.18} 给出一个上估计，如果我们可以用局部对数范数之和实现这个亏缺，并且还能界住它们的正部。为得到矛盾，我们需要一个值超过该估计的阵列。
+\end{remark}
+
+\begin{proposition}[位置检验]
+\label{item:15.7}
+固定相容平面族 $H$、正整数 $m$ 与有限维复向量空间 $V$，其中 $u, c$ 线性无关。这里 $c$ 表示一个向量，与三元组中的整数无关。对 $k \in [m]$，置
+\[
+  v_k = u^{\otimes(k-1)} \otimes c \otimes u^{\otimes(m-k)},
+\]
+省略指数为零的因子。在单位等边三角形的顶点 $A, B, C$ 处，通过 $F_A = \mathbf{C}^m$、$F_B = V^{\otimes m}$、$F_C = \mathbf{C}$ 定义格式 $F$。通过
+\[
+  X_m = \sum_{k=1}^m e_k \otimes v_k \otimes 1
+\]
+定义 $X_m \in F^{\otimes}$。则 $D_{ABC}(m) \preceq X_m D_{BC}(m)$，且
+\[
+  H(X_m) \ge \frac{1}{2}\log m.
+\]
+\end{proposition}
+
+\begin{proof}
+把 $(u, c)$ 扩充为 $V$ 的一组基，并取其前两个对偶形式 $f, g$，使得 $(f(u), f(c)) = (1, 0)$ 且 $(g(u), g(c)) = (0, 1)$。对每个 $j$，令 $\ell_j$ 为除了第 $j$ 个位置取 $g$ 之外其余都取 $f$ 的张量积。在 $B$ 处应用 $v \otimes e_j \mapsto \ell_j(v)e_j$。由于 $\ell_j(v_k) = \mathbf{1}_{j=k}$，所得为对角张量。单调性与可加性给出
+\[
+  \frac{3}{2}\log m \le H(X_m) + \log m.
+\]
+减去 $\log m$。
+\end{proof}
+
+\begin{remark}
+\label{item:15.8}
+在\atgref{命题}{15.7} 中，恒等式 $\ell_j(v_k) = \delta_{jk}$ 表明 $v_k$ 线性无关。因此在 $B$ 处，映射 $e_k \mapsto v_k$ 与 $v \mapsto (\ell_j(v))_{j=1}^m$ 给出 $X_m \sim D_{AB}(m)$。故 $H(X_m) = \log m$。这个较弱证明的意义在于它只使用了显示出的限制。它无需识别一个两位点展平即可适用。
+\end{remark}
+
+\begin{corollary}
+\label{item:15.9}
+固定如外部\atgref{假设}{13.14} 中的域、嵌入、位点集 $S$ 与族 $H$，且 $w = \Delta(S) > 0$。设 $\sigma, \delta > 0$ 与 $B, C \in \mathbf{R}$。只有有限多个正整数 $m$ 能对同一个非零张量 $X_m$ 同时满足以下两条：
+\begin{enumerate}
+  \item 满足\atgref{定理}{13.18} 的分解，具有指定的 $\sigma$ 且 $\max_v H(Y_v) \le B$；
+  \item $S$ 上的一个张量 $U_m$，使得在 $\mathbf{C}$ 上有 $D_S(m) \preceq X_m U_m$ 且
+  \[
+    H(U_m) \le (w - \delta)\log m + C.
+  \]
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+假设两条对无界序列的 $m$ 都成立。该限制给出 $w\log m \le H(X_m) + H(U_m)$，因此 $\delta\log m - C \le H(X_m)$。但\atgref{定理}{13.18} 给出
+\[
+  H(X_m) \le B + w\log\frac{3}{2^\gamma - 1},
+  \qquad
+  \gamma = \frac{\sigma}{2(\sigma + 20)}.
+\]
+右端固定，而下界趋于无穷。
+\end{proof}
+
+\begin{remark}
+\label{item:15.10}
+现在可以说明 [ABC] 中的论证必须提供什么。根基不等式的失败会给出满足 $\log b - R \ge \eta H_0 - 1$ 的三元组。仍然必须把阵列与分解联系到这些三元组，使它们满足\atgref{定理}{13.18} 中的两个估计，并具有公共的正 $\sigma$ 与无界的 $m$。仅在单个赋值位点处的估计不能界住正部之和。
+
+为什么位置检验是相关的？如果一个阵列允许\atgref{命题}{15.7} 中带值为 $\log m$ 的辅助因子的限制，那么它自身的值至少为 $\frac{1}{2}\log m$。对所有 $H(Y_v)$ 的一致界会与足够大的 $m$ 矛盾。两个论证必须涉及同一个阵列。位置在约化之后必须仍然可检测，并且错误位置的误差必须被一致地界住。这两个性质都不能由上面的标量不等式推出。这正是算术构造进入之处。
+\end{remark}

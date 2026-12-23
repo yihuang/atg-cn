@@ -1,0 +1,141 @@
+% ---------------------------------------------------------------------------
+%  §12 切片秩（Slice rank）
+% ---------------------------------------------------------------------------
+\section{切片秩}\label{sec:12}
+
+\begin{remark}
+\label{item:12.1}
+对三个位点上的张量，每个割都给出跨该割的简单项的一个可能不同的分解。假设允许割本身依赖于项。所得的最小值可能严格小于每个割秩。例如，\atgref{例}{2.10} 中的三组对任意 $d$ 都至多给出 $U_d$ 的三个项。
+\end{remark}
+
+\begin{definition}[切片与切片秩]
+\label{item:12.2}
+设 $F$ 为 $\{A, B, C\}$ 上的复格式，且 $F_A = U$、$F_B = V$、$F_C = W$。$F^{\otimes} = U \otimes V \otimes W$ 中的一个切片是下列形式之一的张量：
+\[
+  u \otimes M,
+  \qquad
+  v \otimes N,
+  \qquad
+  w \otimes R,
+\]
+其中 $u \in U$、$v \in V$、$w \in W$，$M \in V \otimes W$、$N \in U \otimes W$、$R \in U \otimes V$。在后两个表达式中恢复因子的原始顺序。被单独取出的因子称为该表达式的定向。记 $\mathcal{L} \subseteq F^{\otimes}$ 为切片集合，定义切片秩为
+\[
+  \operatorname{sr} : F^{\otimes} \to \mathbf{Z}_{\ge 0},
+  \qquad
+  T \longmapsto
+  \min\left\{r \ge 0 : T = \sum_{j=1}^r X_j,\ X_j \in \mathcal{L}\right\}.
+\]
+空和为零。该最小值存在，因为每个简单张量都是切片，且简单张量张成 $F^{\otimes}$。
+\end{definition}
+
+\begin{lemma}[子空间判据]
+\label{item:12.3}
+设 $U, V, W$ 为有限维复空间，$T \in U \otimes V \otimes W$。它的切片秩是 $\dim U_0 + \dim V_0 + \dim W_0$ 在满足下述条件的三元组子空间 $U_0 \subseteq U$、$V_0 \subseteq V$、$W_0 \subseteq W$ 上的最小值：$T$ 在三个商映射的张量积下于
+\[
+  (U/U_0) \otimes (V/V_0) \otimes (W/W_0)
+\]
+中的像为零。三元组 $(U, V, W)$ 是容许的，故最小值存在。
+\end{lemma}
+
+\begin{proof}
+回忆从 $U$ 出发且在 $U_0$ 上为零的线性映射唯一地经由商映射 $q_U : U \to U/U_0$ 分解，因为它在陪集上的值必须等于它在任意代表元上的值。因此，只要有一个自变量落入相应子空间就为零的三线性映射唯一地下延到三个商空间。应用张量积的泛性质，即得它们乘积上的诱导映射。
+
+对切片分解，取各定向下被单独取出的向量所张成的空间。每一项都被 $q_U \otimes q_V \otimes q_W$ 杀死，且维数之和至多为项数。反过来，把三个子空间的基扩充为相应空间的基。没有任何指标落在子空间中的乘积投影为商空间中的一组基。若像为零，则所有这些系数都为零。把每个剩余项指派给其按 $U, V, W$ 顺序第一个落入子空间的指标。按这个选定的基向量分组，至多给出所述维数和的切片。
+\end{proof}
+
+\begin{proposition}
+\label{item:12.4}
+在 $\mathbf{C}$ 上于 $S = \{A, B, C\}$，对每个整数 $d \ge 1$，
+\[
+  \operatorname{sr}(D_{ABC}(d)) = d.
+\]
+\end{proposition}
+
+\begin{proof}
+坐标展开足以给出上界。假设一个分解使用了 $a, b, c$ 个分别在 $A, B, C$ 处有单点因子的切片。$A$ 处这 $a$ 个向量的零化子维数至少为 $d - a$。若 $a < d$，在那里选取一个至少有 $d - a$ 个非零坐标的形式。事实上，若该零化子维数为 $h$，由其一组基构成 $d \times h$ 矩阵。一个非奇异的 $h \times h$ 行子式给出 $h$ 个坐标，在这些坐标上投影是到 $\mathbf{C}^h$ 的满射。在这些坐标处指定取值为一。缩并给出秩至少为 $d - a$ 的对角矩阵，而剩余切片给出至多 $b + c$ 的秩。若 $a \ge d$，则无需证明。
+\end{proof}
+
+\begin{remark}
+\label{item:12.5}
+该证明中的形式依赖于所提出的分解。它的分母不必有界。对于算术问题，我们需要一个与切片系数无关的 $P$ 的上估计。
+\end{remark}
+
+\begin{lemma}
+\label{item:12.6}
+假定外部\atgref{假设}{6.3}。把 $A, B, C$ 放在边长为 $1$ 的等边三角形的顶点上。设 $Z \in U \otimes V \otimes W$，其中各复空间的公共维数为 $d$。若 $r = \operatorname{sr}(Z) > 0$，则
+\[
+  P(Z) \le \log d + \log r + \frac{3}{2}\log 3.
+\]
+\end{lemma}
+
+\begin{proof}
+选取 $Z$ 分解为 $r$ 个切片，并按定向分组。固定基，使每个两位点张量由其系数矩阵表示。考虑任一非空组，例如在 $A$ 处有单独取出因子的 $s$ 项。写
+\[
+  \sum_{\ell=1}^s u_\ell \otimes M_\ell
+  = \sum_{\ell=1}^s \sum_{j=1}^d
+    u_\ell \otimes (M_\ell e_j) \otimes e_j.
+\]
+事实上，网络 $D_{AB}(s)D_{BC}(d)$ 对每一对 $(\ell, j)$ 都有项 $e_\ell \otimes (e_\ell \otimes e_j) \otimes e_j$。因此局部规则 $e_\ell \mapsto u_\ell$、$e_\ell \otimes e_j \mapsto M_\ell e_j$ 与 $e_j \mapsto e_j$ 给出所需的组。它的权重界为 $\log s + \log d \le \log r + \log d$。通过置换因子界住其他组，并对至多三个组应用\atgref{命题}{5.4}。
+\end{proof}
+
+\begin{theorem}
+\label{item:12.7}
+固定整数 $d \ge 1$，并设 $D_{ABC}(d) = Z + G + L$ 为如\atgref{定义}{8.6} 中的分解。对其参数 $(b, q, \varepsilon)$，假设
+\[
+  t = \log(1 + 3\varepsilon) + \frac{b}{q + b} < 1.
+\]
+在外部\atgref{假设}{6.3} 与外部\atgref{假设}{9.7} 下，
+\[
+  \operatorname{sr}(Z) \ge \frac{1}{27} d^{1/2 - 9t/2}.
+\]
+\end{theorem}
+
+\begin{proof}
+把三个位点放在单位等边三角形的顶点上。这里 $N = d^3$、$D = 1$、$\Delta(S) = 3/2$。\atgref{定理}{9.8} 给出
+\[
+  P(Z) \ge (3/2 - 9t/2)\log d - (3/2)\log 3.
+\]
+由\atgref{引理}{12.6}，
+\[
+  \log\operatorname{sr}(Z) \ge (1/2 - 9t/2)\log d - 3\log 3.
+\]
+取指数即得结果。
+\end{proof}
+
+\begin{remark}
+\label{item:12.8}
+对每个 $d \ge 2$，令 $Z_d$ 为满足\atgref{定理}{12.7} 假设的分解中的逼近元，其误差参数为 $t_d$。若 $t_d \to 0$，则
+\[
+  \liminf_{d \to \infty}
+  \frac{\log\operatorname{sr}(Z_d)}{\log d}
+  \ge \frac{1}{2}.
+\]
+同样的结论适用于\atgsecref{11} 中第二个二次嵌入处的整逼近元，只要对目标 $D_{ABC}(d)$ 两个误差之和为 $o(\sqrt d)$。
+\end{remark}
+
+\begin{remark}[哪一个范数决定逼近？]
+\label{item:12.9}
+人们可能会问，是否可以把第二个误差改为要求相对于第二个像很小。乘以二次域中的一个单位会以相反方向改变两个绝对值。这允许一个简单分量只在一个像中占主导。
+\end{remark}
+
+\begin{proposition}
+\label{item:12.10}
+对每个整数 $d \ge 1$，可以选取 $(\mathbf{C}^d)^{\otimes 3}$ 中在 $\mathbf{Q}$ 上共轭的阵列，形式为 $T_d^{\pm} = A_d \pm \sqrt{2}\,B_d$，其中 $A_d, B_d$ 为整阵列，并选取切片秩为一的整阵列 $V_d$，使得对 $Y_d = D_{ABC}(d)$，
+\[
+  \frac{\|T_d^+ - Y_d\|_F}{\sqrt d} \to 0,
+  \qquad
+  \frac{\|T_d^- - V_d\|_F}{\|T_d^-\|_F} \to 0,
+  \qquad
+  \frac{\|T_d^- - V_d\|_F}{\sqrt d} \to 1.
+\]
+\end{proposition}
+
+\begin{proof}
+对固定的 $d$，置 $E = e_1^{\otimes 3}$。我们希望 $E$ 的系数在一个嵌入下比 $d$ 增长得更快，而在另一个嵌入下趋于零。恒等式 $(3 + 2\sqrt2)(3 - 2\sqrt2) = 1$ 提示取幂。选取整数 $k \ge 1$，使 $K = (3 + 2\sqrt2)^k > d^2$，并写 $K = a + b\sqrt2$，其中 $a, b \in \mathbf{Z}$。则 $K^{-1} = a - b\sqrt2$。置 $A_d = Y_d + aE$、$B_d = -bE$。于是
+\[
+  T_d^+ = Y_d + K^{-1}E,
+  \qquad
+  T_d^- = Y_d + KE
+\]
+共轭。选取最接近 $K$ 的整数 $m$，并置 $V_d = mE$。由于 $m > 0$，这是一个非零简单张量，因此切片秩为一。第一个误差的范数为 $K^{-1}$。第二个误差的平方范数为 $d - 1 + (1 + K - m)^2 = d + O(1)$，而 $\|T_d^-\|_F \ge K$。因此该误差除以 $\sqrt d$ 趋于一，而除以 $\|T_d^-\|_F$ 至多为 $\sqrt{d + O(1)}/d^2$，它趋于零。
+\end{proof}

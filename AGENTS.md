@@ -5,6 +5,7 @@
 - 每节英文原文与中文译文使用相同文件名（`NN-slug`）；英文为 `.md` 对照，中文为 `.tex` 正文。
 - 术语以 `glossary.md` 为准；交叉引用译为「问题 0.5」「命题 0.6」「§7」等。
 - 交叉引用必须可点击，统一用 `\atgref{命题}{0.6}`、`\atgitemref{1.24}`、`\atgsecref{7}`（见 `tex/preamble.tex`）；每个编号定理类环境在 `\begin{...}` 后紧跟 `\label{item:NN}`。
+- 习题编号用 `\ex{NN}`（自动生成 `\label{ex:NN}`），习题交叉引用统一用 `\atgexref{习题}{3.2}`。
 
 ## 工作流
 
