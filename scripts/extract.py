@@ -20,6 +20,7 @@ SECTIONS = {
     "03-addition-by-local-maps": (27, 29),
     "04-width-cut-ranks": (30, 32),
     "05-asymptotic-spectrum": (33, 36),
+    "06-transport-copying-entropy": (37, 42),
 }
 
 

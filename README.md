@@ -18,7 +18,7 @@
 | §3 用局部映射相加（Addition by local maps） | ✅ | ✅ |
 | §4 宽度与割秩积分（Width and the integral of cut ranks） | ✅ | ✅ |
 | §5 渐近谱（The asymptotic spectrum） | ✅ | ✅ |
-| §6 传输、复制与熵（Transport, copying and entropy） | ⬜ | ⬜ |
+| §6 传输、复制与熵（Transport, copying and entropy） | ✅ | ✅ |
 | §7 三角形的选择（The choice of a triangle） | ⬜ | ⬜ |
 | §8 具双界的行列式（A determinant with two bounds） | ⬜ | ⬜ |
 | §9 平面不等式（The planar inequality） | ⬜ | ⬜ |

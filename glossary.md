@@ -69,6 +69,16 @@
 | strict comparison | 严格比较 | 假设 5.8 |
 | degeneration | 退化 | 引理 5.10 |
 | local weight | 局部权重 | |
+| compatible planar family | 相容平面族 | $H(T;x)$ |
+| unused site | 未使用位点 | |
+| transport | 传输 | 命题 6.5 |
+| readable label | 可读标签 | 定义 6.7 |
+| copying | 复制 | $T^+$ |
+| internal direct sum | 内直和 | |
+| word | 词 | 块标签 |
+| entropy | 熵 | $h(p)$ |
+| probability vector | 概率向量 | |
+| Shannon entropy | 香农熵 | |
 | diagonal factorisation | 对角分解 | |
 | diagonal inclusion | 对角嵌入 | $\Delta_n$ |
 | diagonal extraction | 对角提取 | $\nabla_n$ |

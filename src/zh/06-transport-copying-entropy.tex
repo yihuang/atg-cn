@@ -1,0 +1,226 @@
+% ---------------------------------------------------------------------------
+%  §6 传输、复制与熵（Transport, copying and entropy）
+% ---------------------------------------------------------------------------
+\section{传输、复制与熵}\label{sec:6}
+
+\begin{remark}
+从现在起，除非另有域被明确指出，取 $k = \mathbf{C}$。谱点附着于一个固定的位点集。为比较同一张量的两个放置，我们需要知道这些选择如何关联。即使添加一个局部空间为 $\mathbf{C}$ 的位点，也会改变定义谱点的集合。
+\end{remark}
+
+\begin{definition}[相容平面族]
+设 $I$ 为非空有限集，$V$ 为 $I$ 上的复格式，$T \in V^{\otimes}$，$x : I \to \mathbf{R}^2$ 为一个放置。令 $S = x(I)$。对 $z \in S$，把所有满足 $x_i = z$ 的空间 $V_i$ 归并到它们的张量积中。记所得的 $S$ 上的张量为 $T_x$。未使用位点是指添加到张量上的一个带有指定向量 $1$ 的因子 $\mathbf{C}$。
+
+相容平面族按如下方式给所有这样的对赋予值 $H(T; x) \in \mathbf{R} \cup \{-\infty\}$。
+\begin{enumerate}
+  \item 对每个大小至少为二的有限 $S \subset \mathbf{R}^2$，存在一个谱点 $\phi_S$，使得只要 $x(I) = S$ 就有
+  \[
+    H(T; x) = \Delta(S) \log \phi_S(T_x).
+  \]
+  \item 位于单个点的非零张量取值为零。零张量总取值为 $-\infty$。只要剩余集合非空，插入或删除未使用位点就保持取值不变。
+  \item 对固定的 $T \neq 0$、$I$ 上的放置 $x, y$ 以及 $0 \le t \le 1$，
+  \[
+    H(T; (1-t)x + ty)
+    \le (1-t)H(T; x) + tH(T; y).
+  \]
+  这些组合都是逐点取的。对每个欧氏等距变换 $g$ 与标量 $a > 0$，有 $H(T; g \circ x) = H(T; x)$ 与 $H(T; ax) = aH(T; x)$。
+\end{enumerate}
+对固定位置，我们把 $H(T; x)$ 简记为 $H(T)$。当位点本身是互不相同的点时，除非另有说明，放置为包含映射。
+\end{definition}
+
+\begin{hypothesis}[平面存在性，EG，定理 1.1 与 5.3]
+相容平面族的类非空。
+\end{hypothesis}
+
+\begin{remark}
+本节余下部分假定外部假设 6.3 成立，并固定一个相容平面族 $H$。分组之前成立的局部限制在分组之后仍是限制。在每个点处，把放在该处的所有位点的映射取张量积。因此 $H$ 在固定放置下关于限制是单调的。重新分组一个乘积，在局部因子的置换意义下给出重新分组后张量的乘积，故由乘积律或单点规则，$H$ 在非零张量的乘积上可加。对由互不相同的点构成的有限集 $I$ 与整数 $d \ge 1$，当 $|I| \ge 2$ 时由直和律有 $\phi_I(D_I(d)) = d$。
+
+通过删除未使用位点可得
+\[
+  H(D_I(d)) = \Delta(I) \log d,
+  \qquad
+  H(Y) = w(Y)
+\]
+对每个网络成立。对于重合的读取者，同一位点处重复的基向量可以压缩为一份，并通过对所指基的线性映射展开回去。
+\end{remark}
+
+\begin{proposition}[传输]
+设 $x, y : I \to \mathbf{R}^2$ 为放置，$V$ 为 $I$ 上的复格式，$0 \neq T \in V^{\otimes}$。记 $d_i = \dim V_i$。则
+\[
+  |H(T; y) - H(T; x)|
+  \le \sum_{i \in I} |x_i - y_i| \log d_i.
+\]
+\end{proposition}
+
+\begin{proof}
+假设只有位点 $i$ 的位置从 $p$ 变为 $q \neq p$。如有必要，添加未使用位点，并与 $D_{\{p,q\}}(d_i)$ 作乘积。选取 $V_i$ 的一组基 $(e_j)$，并用 $(f_j)$ 记连线的基。在位点 $p$ 把 $e_j \otimes f_k$ 缩并为 $\mathbf{1}_{j=k}$。在位点 $q$ 把 $f_k$ 送到 $e_k$。所有其他因子取恒等映射。对每个 $j$，在 $q$ 处所得的向量为 $\sum_k \mathbf{1}_{j=k} e_k = e_j$，因此像为 $T_y$。于是
+\[
+  H(T; y) \le H(T; x) + |p - q| \log d_i.
+\]
+交换 $p, q$，并沿着一系列单点变化应用三角不等式。
+\end{proof}
+
+\begin{remark}
+传输移动的是整个局部向量空间。相反，假设给出了分解 $T = \sum_h T_h$，并且希望给每一项附上一个新因子 $\widetilde{e}_h$。何时单个局部线性映射可以做到这一点？只要该位点处的各直和项属于相互互补的子空间就足够。到这些子空间的投影随后可以区分各直和项。
+\end{remark}
+
+\begin{definition}[可读标签与复制]
+设 $S \subset \mathbf{R}^2$ 为有限非空集，$V$ 为 $S$ 上的复格式。固定 $\emptyset \neq A \subseteq S$ 与整数 $q \ge 1$。对 $s \in A$ 选取内直和 $V_s = \bigoplus_{h=0}^{q-1} V_{s,h}$。通过 $A$ 上 $V^{[h]}_s = V_{s,h}$ 以及别处 $V^{[h]}_s = V_s$ 定义子格式 $V^{[h]}$。经由诱导的包含映射，置
+\[
+  E = \bigoplus_{h=0}^{q-1} (V^{[h]})^{\otimes} \subseteq V^{\otimes}.
+\]
+这里的和是 $V^{\otimes}$ 的子空间在通常向量空间意义下的内直和。在任一固定 $s \in A$ 处投影到 $V_{s,h}$ 即可恢复第 $h$ 个直和项，从而证明直和性。所选分解为 $T \in V^{\otimes}$ 定义一个在 $A$ 上可读的标签，如果 $T \in E$。
+
+对有限 $B \subset \mathbf{R}^2$，通过未使用因子把 $V$ 延拓到 $S \cup B$。令 $L_s = \mathbf{C}^q$ 于 $B$ 上，别处 $L_s = \mathbf{C}$。定义 $\ell_h \in L^{\otimes}$ 为在 $B$ 上取向量 $e_h$、别处取 $1$ 的简单张量。复制映射是线性映射
+\[
+  E \longrightarrow (V \otimes L)^{\otimes},
+  \qquad
+  T = \sum_h T_h \longmapsto T^+ = \sum_h T_h \ell_h,
+\]
+其中 $T_h \in (V^{[h]})^{\otimes}$。右端的乘积是定义 1.21 中的乘积。
+\end{definition}
+
+\begin{lemma}
+固定如定义 6.7 中的 $S, V, A, q$ 以及张量 $T \in E$。在每次比较中，用未使用因子把张量延拓到各位点的并集。对 $s \in A$，把标签复制到 $\{s\}$ 得到 $T^+ \sim T$。对 $z \notin A$，复制到 $\{z\}$ 得到 $T^+ \preceq T D_{A \cup \{z\}}(q)$。
+\end{lemma}
+
+\begin{proof}
+令 $\pi_{s,h}$ 表示沿其他直和项到 $V_{s,h}$ 的投影。在 $s \in A$ 处应用
+\[
+  v \longmapsto \sum_h \pi_{s,h}(v) \otimes e_h.
+\]
+映射 $v \otimes e_h \mapsto v$ 在其像上逆转这一操作。对 $z \notin A$，在每个 $s \in A$ 处使用 $v \otimes e_h \mapsto \pi_{s,h}(v)$，并保持 $z$ 处的因子不变。只有指标匹配的项存活，且各自保留原来的系数。
+\end{proof}
+
+\begin{remark}
+对在 $A$ 上有大小为 $q$ 的可读标签的非零 $T$，以及 $z \notin A$，记 $T^+$ 为在 $z$ 处的副本。由第二个限制，对 $T \neq 0$ 有
+\[
+  H(T^+) - H(T) \le \Delta(A \cup \{z\}) \log q.
+\]
+为把该界减少 $\Delta(A) \log q$，我们将构造一个带有额外因子 $D_A(q)$ 的张量，并通过取幂估计其值。
+\end{remark}
+
+\begin{theorem}[复制]
+固定如定义 6.7 中的数据 $S, V, A, q, E$。对每个有限 $B \subset \mathbf{R}^2$ 与 $0 \neq T \in E$，令 $T^+$ 为复制到 $B$ 的结果。则
+\[
+  0 \le H(T^+) - H(T)
+  \le \bigl(\Delta(A \cup B) - \Delta(A)\bigr) \log q.
+\]
+\end{theorem}
+
+\begin{proof}
+在每个新因子处，把每个 $e_h$ 都送到一的线性形式从 $T^+$ 恢复 $T$。这证明了下方界。已经在 $A$ 中的读取者由引理不改变 $H$。在添加一个新读取者之后，扩大后的张量在扩大的集合上具有可读标签。因此宽度之差的逐项相消，只需对 $B = \{z\}$ 且 $z \notin A$ 证明上方界。
+
+当 $|A| = 1$ 时，添加 $D_{A \cup \{z\}}(q)$，并在旧位点处投影到与块编号相等的情形，同时保留原来的向量。由于一个点的宽度为零，这就证明了 $|A| = 1$ 时的所需界。否则用 $[r]$ 枚举 $A$，其中 $r \ge 2$。为得到 $T^+ D_A(q)$，我们需要两个条件。$z$ 处的新指标 $g$ 必须等于旧标签 $h$，并且附加对角张量的指标 $v_1, \dots, v_r$ 必须全都一致，且与 $h$ 无关。首先在这些位点的每一个处，通过线性映射 $u \mapsto u \otimes \sum_j e_j$ 添加向量 $\sum_{j=0}^{q-1} e_j$。现在每个指标都独立地从 $0$ 到 $q-1$ 取值。我们可以通过插值施加一个方程。我们这样选择它，使剩下的两个检验成为局部权重之和。对 $A \cup \{z\}$ 应用命题 3.7，指数取为
+\[
+  q - 1 - h + (r - 1)v_1,
+  \qquad
+  q - 1 - v_j \quad (2 \le j \le r),
+  \qquad
+  g.
+\]
+第一个指数只依赖于位点 $1$ 处的块与指标，其余每个指数只依赖于单个局部指标。它们的上界之和为 $2r(q-1)$。在 $A \cup \{z\}$ 上取大小为 $L = 2r(q-1) + 1$ 的标签，在次数 $r(q-1)$ 处提取，恰好剩下
+\[
+  g = h + \sum_{j=2}^r v_j - (r-1)v_1.
+\]
+在这些条目上，量
+\[
+  (g-h)^2 = g^2 + \bigl(2(r-1)h v_1 - h^2\bigr) - \sum_{j=2}^r 2h v_j
+\]
+是局部整数之和。由于每个 $h$ 在每个旧位点的块分解中都可用，推论 5.13 适用。保留权重为零的条目。这不会增大 $H$，因为渐近限制对每个谱点都是单调的。因此 $g = h$。
+
+现在 $\sum_{j=2}^r v_j = (r-1)v_1$。在这个支撑上，
+\[
+  \sum_{j=2}^r (v_j - v_1)^2
+  = \sum_{j=2}^r v_j^2 - (r-1)v_1^2.
+\]
+重复该操作。所有 $v_i$ 的公共值可以自由取值，且与 $h$ 无关。所得张量为 $T^+ D_A(q)$，因此
+\[
+  H(T^+) + \Delta(A) \log q
+  \le H(T) + \Delta(A \cup \{z\}) \log L.
+\]
+对 $T^{\otimes m}$，块标签是字母表大小为 $q$ 的长度为 $m$ 的词。把这些词从零开始编号，得到大小为 $q^m$ 的标签，复制它并在重新排序的意义下得到 $(T^+)^{\otimes m}$。因此前述不等式成立，其中 $H(T), H(T^+)$ 乘以 $m$，而 $q$ 处处替换为 $q^m$。除以 $m$，并使用
+\[
+  m^{-1} \log \bigl(2r(q^m - 1) + 1\bigr) \to \log q.
+\]
+\end{proof}
+
+\begin{corollary}
+如果在定理 6.10 中 $B \subseteq \operatorname{conv}(A)$，则 $H(T^+) = H(T)$。若 $A \cap B \neq \emptyset$，则
+\[
+  \Delta(A \cup B) + \Delta(A \cap B) \le \Delta(A) + \Delta(B).
+\]
+\end{corollary}
+
+\begin{proof}
+对 $B \subseteq \operatorname{conv}(A)$，$A \cup B$ 的每个投影极值都等于 $A$ 的相应极值，故上方界为零。对第二个断言，取 $T = D_A(2)$，视其在 $A \cap B$ 上可读，并复制到 $B \setminus A$。不等式变为
+\[
+  \Delta(A \cup B) - \Delta(A)
+  \le \Delta(B) - \Delta(A \cap B).
+\]
+\end{proof}
+
+\begin{remark}[旧标签贡献了什么？]
+对如定义 6.7 中在 $A$ 上可读的标签，当 $A = S$ 时分解是直和。当 $A \subsetneq S$ 时，考虑一个幂，并恰好保留具有给定重数的词。此时所有相应的乘积只相差置换。为了局部地实现这些置换，需要在每个因子处有词指标。前面的定理界住添加该指标时 $H$ 的增量。
+\end{remark}
+
+\begin{definition}[熵]
+设 $q \ge 1$ 为整数。长度为 $q$ 的概率向量是向量 $p \in \mathbf{R}^q$，满足对每个 $j$ 有 $p_j \ge 0$ 且 $\sum_j p_j = 1$。它以比特计的香农熵为
+\[
+  h(p) = -\sum_{j : p_j > 0} p_j \log p_j.
+\]
+\end{definition}
+
+\begin{theorem}[可读熵]
+固定如定义 6.7 中的 $S, V, A, E$，并把各块从 $1$ 到 $q$ 重新编号。设 $T = \sum_{j=1}^q T_j$ 在 $A$ 上有可读标签，且每个 $T_j \neq 0$。对每个长度为 $q$ 的概率向量 $p$，
+\[
+  H(T) \ge \sum_j p_j H(T_j) + \Delta(A) h(p).
+\]
+\end{theorem}
+
+\begin{proof}
+首先取有理 $p$ 以及公分母的倍数 $n$。把一个读取者投影到字母 $j$ 出现 $n p_j$ 次的词上。所有读取者一致，所以共有
+\[
+  L = \frac{n!}{\prod_j (n p_j)!}
+\]
+个词。在其余读取者处，我们可以限制到相应词空间的直和，并把它们重新包含回去而不改变取值。因此保留下来的张量在 $A$ 上有大小为 $L$ 的可读标签。把词复制到其余位点。每个位点现在可以通过依赖于词的置换重新排列因子，并保留其记录。更明确地说，在以词 $\omega$ 为指标的块中，把其因子按字母递增顺序置换，同时保持每个字母内部的顺序。于是所有块中的乘积都一致。局部置换在每个块中都有逆，因此结果等价于
+\[
+  D_S(L) \prod_{j : p_j > 0} T_j^{\otimes n p_j}.
+\]
+由定理 6.10，
+\[
+  \Delta(S) \log L + n\sum_j p_j H(T_j)
+  \le nH(T) + (\Delta(S) - \Delta(A)) \log L.
+\]
+在连续单位区间上对递增函数 $\log x$ 积分给出，对 $m \ge 1$，
+\[
+  \log m! = m\log m - m/\ln 2 + O(\log(m+1)).
+\]
+因此 $\log L = n h(p) + O(q\log(n+1))$。除以 $n$，取极限，并利用闭单纯形上的连续性。
+\end{proof}
+
+\begin{corollary}
+设 $T_1, \dots, T_q$ 与 $A$ 满足定理 6.14 的假设。若 $a = \Delta(A) > 0$，则
+\[
+  \max_p \left(\sum_j p_j H(T_j) + a h(p)\right)
+  = a \log \sum_j 2^{H(T_j)/a},
+\]
+其中 $p$ 取遍长度为 $q$ 的概率向量。
+\end{corollary}
+
+\begin{proof}
+把 $2^{H(T_j)/a}$ 归一化为概率 $r_j$。与所提界的差为
+\[
+  a \sum_{p_j > 0} p_j \log\frac{p_j}{r_j} \ge 0,
+\]
+这是把 $\ln x \le x - 1$ 应用于 $r_j/p_j$ 得到的。在 $r$ 处取等号。
+\end{proof}
+
+\begin{remark}[分离]
+把例 2.10 中的位点 $S$ 放在边长为 $1$ 的等边三角形的顶点上。$U_d$ 的三个直和项中的每一个都是大小为 $d-1$ 的连线的限制，因此其值至多为 $\log(d-1)$。由于 $\Delta(S) = 3/2$，命题 5.4 给出
+\[
+  H(U_d) \le \log(d-1) + \frac{3}{2}\log 3,
+  \qquad
+  H(D_S(d)) = \frac{3}{2}\log d.
+\]
+当 $d = 64$ 时，第一个界小于 $9$。因此尽管在每个割上相等，仍有 $D_S(64) \not\lesssim U_{64}$。
+\end{remark}
