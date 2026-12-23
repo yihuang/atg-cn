@@ -4,6 +4,7 @@
 \section{张量与局部映射}\label{sec:1}
 
 \begin{definition}[格式]
+\label{item:1.1}
 设 $k$ 为域，$S$ 为非空有限集。记 $V_k$ 为 $k$ 上有限维向量空间（包括零空间）的类。$S$ 上 $k$ 上的一个格式，或 $S$ 上的一个 $k$-格式，是一个映射：
 \[
   V : S \longrightarrow V_k.
@@ -12,6 +13,7 @@
 \end{definition}
 
 \begin{definition}[笛卡尔积与坐标替换]
+\label{item:1.2}
 设 $V$ 为 $S$ 上的 $k$-格式。记
 \[
   V^{\times} := \prod_{s \in S} V_s.
@@ -27,6 +29,7 @@
 \end{definition}
 
 \begin{definition}[多线性]
+\label{item:1.3}
 设 $V$ 为 $S$ 上的 $k$-格式，$W$ 为 $k$-向量空间。称映射 $f : V^{\times} \to W$ 是\textbf{多线性的}，如果对每个 $v \in V^{\times}$ 与每个 $a \in S$，映射
 \[
   V_a \longrightarrow W,
@@ -37,12 +40,14 @@
 \end{definition}
 
 \begin{remark}
+\label{item:1.4}
 设 $V$ 为 $S$ 上的 $k$-格式。假设我们希望借助线性映射来研究 $V^{\times}$ 上的多线性映射。$V^{\times}$ 上的逐分量向量空间运算并不够用。例如乘法 $k \times k \to k$ 是双线性的，它在 $(1, 0)$ 与 $(0, 1)$ 处为零，却在二者之和处取值为一。
 
 我们寻找一个向量空间 $E$ 以及单个映射 $\tau : V^{\times} \to E$，使得对每个 $k$-向量空间 $W$，与 $\tau$ 复合给出从 $E \to W$ 的线性映射到 $V^{\times} \to W$ 的多线性映射的双射。取 $W = E$ 并与恒等映射复合即表明 $\tau$ 本身必须是多线性的。
 \end{remark}
 
 \begin{definition}[张量积]
+\label{item:1.5}
 设 $V$ 为 $S$ 上的 $k$-格式。$V$ 在 $k$ 上的一个张量积是一个对 $(E, \tau)$，由 $k$-向量空间 $E$ 与多线性映射 $\tau : V^{\times} \to E$ 组成，具有如下性质。对每个 $k$-向量空间 $W$ 与每个多线性映射 $f : V^{\times} \to W$，存在唯一的线性映射 $\widetilde{f} : E \to W$，满足：
 \[
   \widetilde{f}(\tau(v)) = f(v)
@@ -52,6 +57,7 @@
 \end{definition}
 
 \begin{theorem}
+\label{item:1.6}
 对每个 $S$ 上的 $k$-格式 $V$，$V$ 的张量积都存在。若 $(E, \tau)$ 与 $(E', \tau')$ 是 $V$ 的两个张量积，则存在唯一的线性同构 $u : E \to E'$ 使得 $u \circ \tau = \tau'$。
 \end{theorem}
 
@@ -70,7 +76,8 @@
 \end{proof}
 
 \begin{definition}[张量空间]
-设 $V$ 为 $S$ 上的 $k$-格式。$V$ 的张量空间是定理 1.6 中构造的向量空间
+\label{item:1.7}
+设 $V$ 为 $S$ 上的 $k$-格式。$V$ 的张量空间是\atgref{定理}{1.6} 中构造的向量空间
 \[
   V^{\otimes} := \bigotimes_{s \in S} V_s.
 \]
@@ -86,6 +93,7 @@
 \end{definition}
 
 \begin{remark}
+\label{item:1.8}
 对有限维 $k$-空间 $U, W$ 与向量 $u \in U$、$w \in W$，我们写 $U \otimes_k W$ 与 $u \otimes w$，通常省略下标 $k$。关系
 \[
   (\lambda u) \otimes w = u \otimes (\lambda w)
@@ -94,6 +102,7 @@
 \end{remark}
 
 \begin{theorem}[坐标]
+\label{item:1.9}
 设 $V$ 为 $S$ 上的 $k$-格式。对每个 $s \in S$，令 $(e_{s,j})_{j \in [d_s]}$ 为 $V_s$ 的一组基，其中 $d_s = \dim_k V_s$ 且 $[0] = \emptyset$。令 $I = \prod_{s \in S} [d_s]$。则
 \[
   e_i = \bigotimes_{s \in S} e_{s,i_s}
@@ -113,10 +122,12 @@
 \end{proof}
 
 \begin{example}
-对一个格式 $V$，选取局部基并按定理 1.9 构造 $(e_i)_{i \in I}$。对 $T \in V^{\otimes}$，它在这组基下的系数是唯一的标量 $T_i$，使得 $T = \sum_{i \in I} T_i e_i$。例如，$k^2 \otimes k^2$ 中的 $e_1 \otimes e_1 + e_2 \otimes e_2$ 由 $I_2$ 表示。它不是简单张量，因为 $u \otimes v$ 的矩阵元素为 $u_i v_j$，且其所有列都属于 $u$ 的张成。
+\label{item:1.10}
+对一个格式 $V$，选取局部基并按\atgref{定理}{1.9} 构造 $(e_i)_{i \in I}$。对 $T \in V^{\otimes}$，它在这组基下的系数是唯一的标量 $T_i$，使得 $T = \sum_{i \in I} T_i e_i$。例如，$k^2 \otimes k^2$ 中的 $e_1 \otimes e_1 + e_2 \otimes e_2$ 由 $I_2$ 表示。它不是简单张量，因为 $u \otimes v$ 的矩阵元素为 $u_i v_j$，且其所有列都属于 $u$ 的张成。
 \end{example}
 
 \begin{proposition}[因子的重分组]
+\label{item:1.11}
 设 $V$ 为 $S$ 上的 $k$-格式，$\mathcal{B}$ 为 $S$ 的一个划分为非空集合的划分。存在唯一的线性同构
 \[
   V^{\otimes} \longrightarrow
@@ -127,14 +138,16 @@
 \end{proposition}
 
 \begin{proof}
-后一个表达式关于原来的变量是多线性的，并且所诱导的映射把定理 1.9 的基双射地映到相应的分组基上。该映射唯一，因为简单张量张成定义域。
+后一个表达式关于原来的变量是多线性的，并且所诱导的映射把\atgref{定理}{1.9} 的基双射地映到相应的分组基上。该映射唯一，因为简单张量张成定义域。
 \end{proof}
 
 \begin{remark}
+\label{item:1.12}
 对双射 $\sigma : S \to S'$ 与 $S$ 上的格式 $V$，对 $t \in S'$ 令 $W_t = V_{\sigma^{-1}(t)}$。同样的论证给出同构 $V^{\otimes} \to W^{\otimes}$，把 $\tau_V(v)$ 映为 $\tau_W(v \circ \sigma^{-1})$，对每个 $v \in V^{\times}$ 成立。这些映射与用来证明可逆性的基无关，因为它们在所有简单张量上的值唯一确定它们。我们用它们来等同这些空间。对单点集，我们把乘积与其唯一因子等同；并按约定，空间的空乘积为 $k$，其指定向量为 $1$。
 \end{remark}
 
 \begin{definition}[局部映射]
+\label{item:1.13}
 设 $V, W$ 为 $S$ 上的 $k$-格式。从 $V$ 到 $W$ 的一个局部映射族是元素
 \[
   A = (A_s)_{s \in S} \in \prod_{s \in S} \operatorname{Hom}_k(V_s, W_s).
@@ -149,6 +162,7 @@
 \end{definition}
 
 \begin{proposition}[诱导映射]
+\label{item:1.14}
 设 $V, W$ 为 $S$ 上的 $k$-格式，$A$ 为从 $V$ 到 $W$ 的一个局部映射族。存在唯一的线性映射 $A^{\otimes} : V^{\otimes} \to W^{\otimes}$，使得下图交换：
 \[
   \begin{array}{ccc}
@@ -169,6 +183,7 @@
 \end{proof}
 
 \begin{corollary}
+\label{item:1.15}
 设 $V, W, U$ 为 $S$ 上的 $k$-格式，$A$ 与 $B$ 分别为从 $V$ 到 $W$ 与从 $W$ 到 $U$ 的局部映射族。则
 \[
   (1_V)^{\otimes} = 1_{V^{\otimes}},
@@ -184,10 +199,11 @@ $V^{\otimes}$ 上的恒等映射使 $1_V$ 对应的方块交换。由于在每�
   = B^{\otimes} \circ \tau_W \circ A^{\times}
   = \tau_U \circ (BA)^{\times}.
 \]
-两个结论都由命题 1.14 中的唯一性得到。
+两个结论都由\atgref{命题}{1.14} 中的唯一性得到。
 \end{proof}
 
 \begin{definition}[限制]
+\label{item:1.16}
 设 $V, W$ 为 $S$ 上的 $k$-格式，$X \in V^{\otimes}$ 与 $Y \in W^{\otimes}$。称 $X$ 是 $Y$ 的限制，记作 $X \preceq Y$，如果
 \[
   \exists A \in \prod_{s \in S} \operatorname{Hom}_k(W_s, V_s)
@@ -198,15 +214,17 @@ $V^{\otimes}$ 上的恒等映射使 $1_V$ 对应的方块交换。由于在每�
 \end{definition}
 
 \begin{proposition}
+\label{item:1.17}
 固定域 $k$ 与有限非空集 $S$。在各环境格式给定的 $S$ 上 $k$-格式 $V$ 的张量空间 $V^{\otimes}$ 中的张量之间，$\preceq$ 是一个预序，而 $\sim$ 是一个等价关系。
 \end{proposition}
 
 \begin{proof}
-每个局部空间上的恒等映射见证 $X \preceq X$。若 $X \preceq Y$ 且 $Y \preceq Z$，则由在每个位点处复合以及推论 1.15 得 $X \preceq Z$。故 $\preceq$ 是自反且传递的。关系 $\sim$ 继承这些性质，并且由定义是对称的。
+每个局部空间上的恒等映射见证 $X \preceq X$。若 $X \preceq Y$ 且 $Y \preceq Z$，则由在每个位点处复合以及\atgref{推论}{1.15} 得 $X \preceq Z$。故 $\preceq$ 是自反且传递的。关系 $\sim$ 继承这些性质，并且由定义是对称的。
 \end{proof}
 
 \begin{definition}[加法与数乘]
-设 $V$ 为 $S$ 上的 $k$-格式。在定理 1.6 的构造中写 $V^{\otimes} = F/R$。定义
+\label{item:1.18}
+设 $V$ 为 $S$ 上的 $k$-格式。在\atgref{定理}{1.6} 的构造中写 $V^{\otimes} = F/R$。定义
 \[
   + : V^{\otimes} \times V^{\otimes} \longrightarrow V^{\otimes},
   \qquad
@@ -221,7 +239,8 @@ $V^{\otimes}$ 上的恒等映射使 $1_V$ 对应的方块交换。由于在每�
 \end{definition}
 
 \begin{remark}
-对定义 1.18 中的表示 $V^{\otimes} = F/R$，取 $f, f', g, g' \in F$ 与 $\lambda \in k$。若 $f' - f, g' - g \in R$，则 $(f' + g') - (f + g) \in R$ 且 $\lambda(f' - f) \in R$，因为 $R$ 是子空间。因此这两条规则都与代表元的选取无关。它们正是商空间上的向量空间运算。
+\label{item:1.19}
+对\atgref{定义}{1.18} 中的表示 $V^{\otimes} = F/R$，取 $f, f', g, g' \in F$ 与 $\lambda \in k$。若 $f' - f, g' - g \in R$，则 $(f' + g') - (f + g) \in R$ 且 $\lambda(f' - f) \in R$，因为 $R$ 是子空间。因此这两条规则都与代表元的选取无关。它们正是商空间上的向量空间运算。
 
 对 $X, Y \in V^{\otimes}$ 与一组固定乘积基的任意指标 $i$，有
 \[
@@ -232,6 +251,7 @@ $V^{\otimes}$ 上的恒等映射使 $1_V$ 对应的方块交换。由于在每�
 \end{remark}
 
 \begin{definition}[格式的乘积与直和]
+\label{item:1.20}
 对 $k$-空间 $E, F$，记 $E \oplus F$ 为附带逐分量加法与数乘的 $E \times F$。设 $V, W$ 为 $S$ 上的 $k$-格式。定义 $S$ 上的格式 $V \otimes W$ 与 $V \oplus W$ 为
 \[
   (V \otimes W)_s = V_s \otimes_k W_s,
@@ -249,7 +269,8 @@ $V^{\otimes}$ 上的恒等映射使 $1_V$ 对应的方块交换。由于在每�
 \end{definition}
 
 \begin{definition}[张量的乘积]
-设 $V, W$ 为 $S$ 上的 $k$-格式。在 $S \times \{1, 2\}$ 中，把 $V_s$ 指派给 $(s, 1)$，把 $W_s$ 指派给 $(s, 2)$。按第二个坐标分组得到 $V^{\otimes} \otimes_k W^{\otimes}$，而按第一个坐标分组得到 $(V \otimes W)^{\otimes}$。由命题 1.11，从前一种分组到后一种分组的过渡给出典范线性同构：
+\label{item:1.21}
+设 $V, W$ 为 $S$ 上的 $k$-格式。在 $S \times \{1, 2\}$ 中，把 $V_s$ 指派给 $(s, 1)$，把 $W_s$ 指派给 $(s, 2)$。按第二个坐标分组得到 $V^{\otimes} \otimes_k W^{\otimes}$，而按第一个坐标分组得到 $(V \otimes W)^{\otimes}$。由\atgref{命题}{1.11}，从前一种分组到后一种分组的过渡给出典范线性同构：
 \[
   \rho_{V,W} : V^{\otimes} \otimes_k W^{\otimes}
   \longrightarrow (V \otimes W)^{\otimes},
@@ -263,14 +284,17 @@ $V^{\otimes}$ 上的恒等映射使 $1_V$ 对应的方块交换。由于在每�
 \end{definition}
 
 \begin{remark}
-固定 $S$ 上的 $k$-格式 $V, W$。定义 1.21 中的乘积是双线性的，因为 $(X, Y) \mapsto X \otimes Y$ 是双线性的且 $\rho_{V,W}$ 是线性的。更确切地说，给定 $k$-空间 $Z$，每个双线性映射 $b : V^{\otimes} \times W^{\otimes} \to Z$ 都具有形式 $b(X, Y) = L(XY)$，其中 $L : (V \otimes W)^{\otimes} \to Z$ 是唯一确定的线性映射。事实上，若 $\widetilde{b}$ 是由 $b$ 在 $V^{\otimes} \otimes_k W^{\otimes}$ 上诱导的映射，则 $L = \widetilde{b} \circ \rho_{V,W}^{-1}$。
+\label{item:1.22}
+固定 $S$ 上的 $k$-格式 $V, W$。\atgref{定义}{1.21} 中的乘积是双线性的，因为 $(X, Y) \mapsto X \otimes Y$ 是双线性的且 $\rho_{V,W}$ 是线性的。更确切地说，给定 $k$-空间 $Z$，每个双线性映射 $b : V^{\otimes} \times W^{\otimes} \to Z$ 都具有形式 $b(X, Y) = L(XY)$，其中 $L : (V \otimes W)^{\otimes} \to Z$ 是唯一确定的线性映射。事实上，若 $\widetilde{b}$ 是由 $b$ 在 $V^{\otimes} \otimes_k W^{\otimes}$ 上诱导的映射，则 $L = \widetilde{b} \circ \rho_{V,W}^{-1}$。
 \end{remark}
 
 \begin{remark}
+\label{item:1.23}
 设 $V, W$ 为 $S$ 上的 $k$-格式。我们能否把 $X \in V^{\otimes}$ 与 $Y \in W^{\otimes}$ 放进单个张量空间，使得局部映射能恢复它们各自？在单个位点，$V_s \oplus W_s$ 的投影对向量对恰好做到这一点。我们将会看到同时在所有位点应用这些投影时会发生什么。
 \end{remark}
 
 \begin{definition}[张量的直和]
+\label{item:1.24}
 设 $V, W$ 为 $S$ 上的 $k$-格式。对 $s \in S$ 定义包含映射
 \[
   \iota_s : V_s \to V_s \oplus W_s,
@@ -294,6 +318,7 @@ $V^{\otimes}$ 上的恒等映射使 $1_V$ 对应的方块交换。由于在每�
 \end{definition}
 
 \begin{proposition}[恢复各直和项]
+\label{item:1.25}
 设 $V, W$ 为 $S$ 上的 $k$-格式。映射 $J_{V,W}$ 与 $L_{V,W}$ 是线性的，并且
 \[
   L_{V,W} \circ J_{V,W} = 1_{V^{\otimes} \oplus W^{\otimes}}.
@@ -307,9 +332,9 @@ $V^{\otimes}$ 上的恒等映射使 $1_V$ 对应的方块交换。由于在每�
 \end{proposition}
 
 \begin{proof}
-记 $J = J_{V,W}$、$L = L_{V,W}$，并取 $(X, Y) \in V^{\otimes} \oplus W^{\otimes}$。设 $\iota, \kappa, p, q$ 为定义 1.24 中的四个族。普通直和的泛性质给出唯一的线性映射，其限制在两个直和项上分别为 $\iota^{\otimes}$ 与 $\kappa^{\otimes}$。它在 $(X, Y) = (X, 0) + (0, Y)$ 处的值正是 $J(X, Y)$。由命题 1.14，$L$ 的两个分量都是线性的。
+记 $J = J_{V,W}$、$L = L_{V,W}$，并取 $(X, Y) \in V^{\otimes} \oplus W^{\otimes}$。设 $\iota, \kappa, p, q$ 为\atgref{定义}{1.24} 中的四个族。普通直和的泛性质给出唯一的线性映射，其限制在两个直和项上分别为 $\iota^{\otimes}$ 与 $\kappa^{\otimes}$。它在 $(X, Y) = (X, 0) + (0, Y)$ 处的值正是 $J(X, Y)$。由\atgref{命题}{1.14}，$L$ 的两个分量都是线性的。
 
-在每个位点 $s$，有 $p_s \iota_s = 1_{V_s}$ 且 $p_s \kappa_s = 0$。由于 $S \neq \emptyset$ 且简单张量张成空间，零映射族诱导零映射。因此推论 1.15 给出
+在每个位点 $s$，有 $p_s \iota_s = 1_{V_s}$ 且 $p_s \kappa_s = 0$。由于 $S \neq \emptyset$ 且简单张量张成空间，零映射族诱导零映射。因此\atgref{推论}{1.15} 给出
 \[
   p^{\otimes} J(X, Y) = (p\iota)^{\otimes}(X) + (p\kappa)^{\otimes}(Y) = X.
 \]
@@ -317,10 +342,12 @@ $V^{\otimes}$ 上的恒等映射使 $1_V$ 对应的方块交换。由于在每�
 \end{proof}
 
 \begin{remark}
-对 $S$ 上的 $k$-格式 $V, W$，我们能否从 $L_{V,W}(T)$ 恢复每个 $T \in (V \oplus W)^{\otimes}$？当 $S = \{1, 2\}$ 且两个位点处都有 $V_s = W_s = k$ 时，定理 1.9 给出 $J_{V,W}$ 的定义域与陪域的维数分别为 $1 + 1 = 2$ 与 $2 \cdot 2 = 4$。因此答案可能是否定的。例如 $(1, 0) \otimes (0, 1)$ 是一个基向量，但两个投影都将它湮灭。哪些系数会以这种方式消失？
+\label{item:1.26}
+对 $S$ 上的 $k$-格式 $V, W$，我们能否从 $L_{V,W}(T)$ 恢复每个 $T \in (V \oplus W)^{\otimes}$？当 $S = \{1, 2\}$ 且两个位点处都有 $V_s = W_s = k$ 时，\atgref{定理}{1.9} 给出 $J_{V,W}$ 的定义域与陪域的维数分别为 $1 + 1 = 2$ 与 $2 \cdot 2 = 4$。因此答案可能是否定的。例如 $(1, 0) \otimes (0, 1)$ 是一个基向量，但两个投影都将它湮灭。哪些系数会以这种方式消失？
 \end{remark}
 
 \begin{definition}[混合指标]
+\label{item:1.27}
 设 $V, W$ 为 $S$ 上的 $k$-格式。对 $s \in S$ 令 $m_s = \dim V_s$、$n_s = \dim W_s$，并令
 \[
   I_{V,W} = \prod_{s \in S} [m_s + n_s].
@@ -329,7 +356,8 @@ $V^{\otimes}$ 上的恒等映射使 $1_V$ 对应的方块交换。由于在每�
 \end{definition}
 
 \begin{proposition}[直和的像]
-设 $V, W$ 为 $S$ 上的 $k$-格式，其维数 $m_s, n_s$ 如定义 1.27 中所示。对每个 $s \in S$，任取 $V_s$ 的有序基 $(e_{s,j})_{j \in [m_s]}$ 与 $W_s$ 的有序基 $(f_{s,j})_{j \in [n_s]}$。定义 $V_s \oplus W_s$ 的基为
+\label{item:1.28}
+设 $V, W$ 为 $S$ 上的 $k$-格式，其维数 $m_s, n_s$ 如\atgref{定义}{1.27} 中所示。对每个 $s \in S$，任取 $V_s$ 的有序基 $(e_{s,j})_{j \in [m_s]}$ 与 $W_s$ 的有序基 $(f_{s,j})_{j \in [n_s]}$。定义 $V_s \oplus W_s$ 的基为
 \[
   g_{s,j} =
   \begin{cases}
@@ -346,13 +374,14 @@ $V^{\otimes}$ 上的恒等映射使 $1_V$ 对应的方块交换。由于在每�
 \end{proposition}
 
 \begin{proof}
-在每个 $s$ 处，前 $m_s$ 个向量构成 $V_s \oplus 0$ 的一组基，其余向量构成 $0 \oplus W_s$ 的一组基。这两个子空间互补。因此定理 1.9 给出基 $(g_i)_{i \in I_{V,W}}$。在这组基上计算 $J_{V,W} L_{V,W}$。对混合的 $i$，每个投影都湮灭 $g_i$ 的至少一个因子，所以复合把 $g_i$ 映为零。否则要么对所有 $s$ 都有 $i_s \le m_s$，要么对所有 $s$ 都有 $i_s > m_s$。在第一种情形，$p^{\otimes}$ 给出 $\bigotimes_s e_{s,i_s}$，而 $q^{\otimes}$ 给出零。应用 $J_{V,W}$ 即恢复 $g_i$。第二种情形类似，只需用因子 $f_{s,i_s - m_s}$。因此该复合恰好删去混合项。应用命题 1.25 即得。
+在每个 $s$ 处，前 $m_s$ 个向量构成 $V_s \oplus 0$ 的一组基，其余向量构成 $0 \oplus W_s$ 的一组基。这两个子空间互补。因此\atgref{定理}{1.9} 给出基 $(g_i)_{i \in I_{V,W}}$。在这组基上计算 $J_{V,W} L_{V,W}$。对混合的 $i$，每个投影都湮灭 $g_i$ 的至少一个因子，所以复合把 $g_i$ 映为零。否则要么对所有 $s$ 都有 $i_s \le m_s$，要么对所有 $s$ 都有 $i_s > m_s$。在第一种情形，$p^{\otimes}$ 给出 $\bigotimes_s e_{s,i_s}$，而 $q^{\otimes}$ 给出零。应用 $J_{V,W}$ 即恢复 $g_i$。第二种情形类似，只需用因子 $f_{s,i_s - m_s}$。因此该复合恰好删去混合项。应用\atgref{命题}{1.25} 即得。
 \end{proof}
 
 \begin{example}
+\label{item:1.29}
 设 $V, W$ 为 $S = \{1, 2\}$ 上的 $k$-格式。在两个位点处分别为两个格式选取有序基。把每个张量表示为其系数矩阵，其行对应位点 $1$，列对应位点 $2$。对 $X, Y \in V^{\otimes}$，在每个行指标 $i$ 与列指标 $j$ 处有 $(X + Y)_{ij} = X_{ij} + Y_{ij}$。
 
-现在取 $X \in V^{\otimes}$ 与 $Y \in W^{\otimes}$。分别在这对指标给出的乘积基与命题 1.28 的基下，我们得到
+现在取 $X \in V^{\otimes}$ 与 $Y \in W^{\otimes}$。分别在这对指标给出的乘积基与\atgref{命题}{1.28} 的基下，我们得到
 \[
   (XY)_{(i,i'),(j,j')} = X_{ij} Y_{i'j'},
   \qquad
@@ -366,11 +395,12 @@ $V^{\otimes}$ 上的恒等映射使 $1_V$ 对应的方块交换。由于在每�
 \end{example}
 
 \begin{proposition}[加法作为限制]
+\label{item:1.30}
 设 $V$ 为 $S$ 上的 $k$-格式，$X, Y \in V^{\otimes}$。则 $X + Y \preceq X \oplus Y$。
 \end{proposition}
 
 \begin{proof}
-对 $(V, V)$ 使用定义 1.24 的包含映射。在每个位点，$V_s \oplus V_s$ 的泛性质给出唯一的线性映射 $F_s : V_s \oplus V_s \to V_s$，满足 $F_s \iota_s = F_s \kappa_s = 1_{V_s}$。具体地，$F_s(v, w) = v + w$。于是对 $F = (F_s)_s$，由推论 1.15 有
+对 $(V, V)$ 使用\atgref{定义}{1.24} 的包含映射。在每个位点，$V_s \oplus V_s$ 的泛性质给出唯一的线性映射 $F_s : V_s \oplus V_s \to V_s$，满足 $F_s \iota_s = F_s \kappa_s = 1_{V_s}$。具体地，$F_s(v, w) = v + w$。于是对 $F = (F_s)_s$，由\atgref{推论}{1.15} 有
 \[
   F^{\otimes}(X \oplus Y)
   = (F\iota)^{\otimes}(X) + (F\kappa)^{\otimes}(Y)
@@ -379,7 +409,8 @@ $V^{\otimes}$ 上的恒等映射使 $1_V$ 对应的方块交换。由于在每�
 \end{proof}
 
 \begin{definition}[有限乘积与幂]
-固定正整数 $m$。设 $V^{(1)}, \dots, V^{(m)}$ 为 $S$ 上的 $k$-格式。当 $m = 1$ 时，两种运算都返回其唯一参数。否则从左到右迭代定义 1.21 与 1.24。对 $X_j \in (V^{(j)})^{\otimes}$，这给出
+\label{item:1.31}
+固定正整数 $m$。设 $V^{(1)}, \dots, V^{(m)}$ 为 $S$ 上的 $k$-格式。当 $m = 1$ 时，两种运算都返回其唯一参数。否则从左到右迭代\atgref{定义}{1.21} 与 \atgitemref{1.24}。对 $X_j \in (V^{(j)})^{\otimes}$，这给出
 \[
   \prod_{j=1}^m X_j
   \in \left(\bigotimes_{j=1}^m V^{(j)}\right)^{\otimes},
@@ -391,6 +422,7 @@ $V^{\otimes}$ 上的恒等映射使 $1_V$ 对应的方块交换。由于在每�
 \end{definition}
 
 \begin{proposition}
+\label{item:1.32}
 设 $V, V', W, W'$ 为 $S$ 上的 $k$-格式，$X \in V^{\otimes}$、$X' \in (V')^{\otimes}$、$Y \in W^{\otimes}$、$Y' \in (W')^{\otimes}$。若 $X' \preceq X$ 且 $Y' \preceq Y$，则 $X'Y' \preceq XY$ 且 $X' \oplus Y' \preceq X \oplus Y$。
 \end{proposition}
 
@@ -406,18 +438,21 @@ $V^{\otimes}$ 上的恒等映射使 $1_V$ 对应的方块交换。由于在每�
 \end{proof}
 
 \begin{definition}[单位张量]
+\label{item:1.33}
 对常值格式 $s \mapsto k$，写 $1_S = \bigotimes_{s \in S} 1_k$，其中 $1_k$ 表示 $k$ 的乘法单位元。当 $S$ 固定时，把 $1_S$ 简记为 $1$。
 \end{definition}
 
 \begin{lemma}
+\label{item:1.34}
 设 $V, W$ 为 $S$ 上的 $k$-格式，$T \in V^{\otimes}$。若 $T \neq 0$，则 $1_S \preceq T$。对每个非零简单张量 $U \in W^{\otimes}$，有 $TU \sim T$。
 \end{lemma}
 
 \begin{proof}
-首先设 $T \neq 0$。选取 $V$ 的局部基以及一个多重指标 $i$，使得 $T_i \neq 0$。在每个位点应用坐标形式 $e^*_{s,i_s}$，并把其中一个形式乘以 $T_i^{-1}$。所得像为 $1$。现在允许 $T$ 任意。对非零的 $U = \bigotimes_s u_s$，第一个断言给出 $1 \preceq U$，而映射 $c \mapsto c u_s$ 给出 $U \preceq 1$。因此 $U \sim 1$。命题 1.32 给出 $TU \sim T1$，而局部同构 $v \otimes c \mapsto cv$ 把 $T1$ 与 $T$ 等同。
+首先设 $T \neq 0$。选取 $V$ 的局部基以及一个多重指标 $i$，使得 $T_i \neq 0$。在每个位点应用坐标形式 $e^*_{s,i_s}$，并把其中一个形式乘以 $T_i^{-1}$。所得像为 $1$。现在允许 $T$ 任意。对非零的 $U = \bigotimes_s u_s$，第一个断言给出 $1 \preceq U$，而映射 $c \mapsto c u_s$ 给出 $U \preceq 1$。因此 $U \sim 1$。\atgref{命题}{1.32} 给出 $TU \sim T1$，而局部同构 $v \otimes c \mapsto cv$ 把 $T1$ 与 $T$ 等同。
 \end{proof}
 
 \begin{definition}[对角张量]
+\label{item:1.35}
 固定域 $k$ 与有限非空集 $S$。设 $\emptyset \neq I \subseteq S$，并设 $d$ 为非负整数。取 $V_s = k^d$（$s \in I$），否则取 $V_s = k$。令 $e_i$ 为 $k^d$ 的第 $i$ 个典范基向量，定义
 \[
   D_I(d) = \sum_{i=1}^d \bigotimes_{s \in S} v_{s,i},
@@ -432,10 +467,12 @@ $V^{\otimes}$ 上的恒等映射使 $1_V$ 对应的方块交换。由于在每�
 \end{definition}
 
 \begin{definition}[网络]
+\label{item:1.36}
 固定域 $k$ 与有限非空集 $S$。$S$ 上的一个网络是有限乘积 $\prod_{\nu=1}^m D_{I_\nu}(d_\nu)$，其中 $\emptyset \neq I_\nu \subseteq S$，且 $d_\nu$ 为正整数大小。空乘积表示 $1_S$。由乘积规则，它的展开对每个 $\nu$ 都有一个独立的求和指标，即使某些集合 $I_\nu$ 重合也是如此。
 \end{definition}
 
 \begin{definition}[矩阵乘法张量]
+\label{item:1.37}
 对正整数 $l, m, n$，记 $E_{ab}$ 为矩阵单位，其在位置 $(a, b)$ 处有唯一的非零元素且等于一，其维数由所在因子指定。定义
 \[
   M_{lmn} = \sum_{j=1}^m \sum_{k=1}^n \sum_{i=1}^l
@@ -445,6 +482,7 @@ $V^{\otimes}$ 上的恒等映射使 $1_V$ 对应的方块交换。由于在每�
 \end{definition}
 
 \begin{remark}
+\label{item:1.38}
 固定正整数 $l, m, n$。对 $(j, k) \in [m] \times [n]$、$(p, i) \in [n] \times [l]$ 与 $(q, h) \in [l] \times [m]$，$E_{jk} \otimes E_{pi} \otimes E_{qh}$ 的系数等于
 \[
   \operatorname{tr}(E_{jk} E_{pi} E_{qh}) =
@@ -459,11 +497,12 @@ $V^{\otimes}$ 上的恒等映射使 $1_V$ 对应的方块交换。由于在每�
 \end{remark}
 
 \begin{proposition}
+\label{item:1.39}
 令 $S = \{A, B, C\}$，$l, m, n, r$ 为正整数。按顺序把 $M_{lmn}$ 的因子指派给 $A, B, C$。则 $r$ 对 $(l, m, n)$ 是容许的，当且仅当在 $\mathbf{C}$ 上有 $D_S(r) \preceq M_{lmn}$。
 \end{proposition}
 
 \begin{proof}
-给定如命题 0.10 中规模的三个族 $X, Y, Z$，通过在矩阵单位上的取值定义从相应矩阵空间到 $\mathbf{C}^r$ 的线性映射。对 $j \in [m]$、$k \in [n]$ 与 $i \in [l]$，令
+给定如\atgref{命题}{0.10} 中规模的三个族 $X, Y, Z$，通过在矩阵单位上的取值定义从相应矩阵空间到 $\mathbf{C}^r$ 的线性映射。对 $j \in [m]$、$k \in [n]$ 与 $i \in [l]$，令
 \[
   F_A(E_{jk}) = \bigl((X_u)_{jk}\bigr)_{u \in [r]},
   \qquad
@@ -472,22 +511,26 @@ $V^{\otimes}$ 上的恒等映射使 $1_V$ 对应的方块交换。由于在每�
 \[
   F_C(E_{ij}) = \bigl((Z_w)_{ij}\bigr)_{w \in [r]}.
 \]
-反过来，这些等式从任何这样的映射三元组 $F = (F_A, F_B, F_C)$ 逐元素地恢复三个族。对 $u, v, w \in [r]$，$F^{\otimes}(M_{lmn})$ 中 $e_u \otimes e_v \otimes e_w$ 的系数是注记 0.11 中的三重和，因此等于 $\operatorname{tr}(X_u Y_v Z_w)$。而 $D_S(r)$ 的相应系数为 $\delta_{uvw}$。因此两个张量的相等恰好就是命题 0.10 中的方程组。
+反过来，这些等式从任何这样的映射三元组 $F = (F_A, F_B, F_C)$ 逐元素地恢复三个族。对 $u, v, w \in [r]$，$F^{\otimes}(M_{lmn})$ 中 $e_u \otimes e_v \otimes e_w$ 的系数是\atgref{注记}{0.11} 中的三重和，因此等于 $\operatorname{tr}(X_u Y_v Z_w)$。而 $D_S(r)$ 的相应系数为 $\delta_{uvw}$。因此两个张量的相等恰好就是\atgref{命题}{0.10} 中的方程组。
 \end{proof}
 
 \begin{remark}
+\label{item:1.40}
 对非空 $I \subseteq S$ 与正整数 $d, e$，$D_I(d) D_I(e)$ 的展开的指标集是 $[d] \times [e]$。双射 $(i, j) \mapsto e(i - 1) + j$ 在每个 $s \in I$ 处诱导局部同构 $e_i \otimes e_j \mapsto e_{e(i - 1) + j}$。在所有其他位点，同构 $k \otimes k \to k$ 是乘法。因此 $D_I(d) D_I(e) \sim D_I(de)$。
 \end{remark}
 
 \begin{remark}
+\label{item:1.41}
 开篇的问题问的是：我们能从一个张量得到多大的对角张量？把局部映射的方向反过来，则引出另一个问题：多大的对角张量足以构造该张量？
 \end{remark}
 
 \begin{definition}[张量秩]
+\label{item:1.42}
 设 $V$ 为 $S$ 上的 $k$-格式。由于简单张量张成空间，且简单张量的标量倍数仍是简单张量，每个 $T \in V^{\otimes}$ 都是有限个简单张量之和。定义张量秩 $\operatorname{rank} T$ 为 $V^{\otimes}$ 中其和为 $T$ 的简单张量的最少个数。空和给出 $\operatorname{rank} 0 = 0$。
 \end{definition}
 
 \begin{proposition}
+\label{item:1.43}
 对 $S$ 上的 $k$-格式 $V$、$T \in V^{\otimes}$ 与任意整数 $r \ge 0$，
 \[
   \operatorname{rank} T \le r
@@ -501,6 +544,7 @@ $V^{\otimes}$ 上的恒等映射使 $1_V$ 对应的方块交换。由于在每�
 \end{proof}
 
 \begin{proposition}
+\label{item:1.44}
 设 $d \ge 1$ 为整数，$E$ 为 $I \subseteq S$（$|I| \ge 2$）上一棵树的边集。则
 \[
   D_I(d) \preceq \prod_{e \in E} D_e(d).
@@ -512,10 +556,12 @@ $V^{\otimes}$ 上的恒等映射使 $1_V$ 对应的方块交换。由于在每�
 \end{proof}
 
 \begin{remark}
+\label{item:1.45}
 论证中只用到在指定基上的一致取值。在维数至少为二的向量空间上，规则 $v \mapsto v \otimes v$ 不满足加性，正如 $(e_1 + e_2)^{\otimes 2}$ 的两个混合坐标所显示的那样。
 \end{remark}
 
 \begin{example}[两条相邻的边]
+\label{item:1.46}
 固定整数 $d \ge 1$。令 $U = k^d$，其典范基为 $e_1, \dots, e_d$。在路径 $A, B, C$ 上，两个两两对角张量之积为
 \[
   Y = \sum_{i,j=1}^d e_i \otimes (e_i \otimes e_j) \otimes e_j
@@ -529,7 +575,8 @@ $V^{\otimes}$ 上的恒等映射使 $1_V$ 对应的方块交换。由于在每�
 \end{example}
 
 \begin{remark}
-对例 1.46 中的 $U, Y, d$，能否通过在三个位点处选取不同的映射，从对角张量恢复 $Y$？仅中间空间的维数并不构成障碍，因为线性映射可以取值于维数任意大的空间。真正重要的是表达该张量所需的该空间的最小子空间。
+\label{item:1.47}
+对\atgref{例}{1.46} 中的 $U, Y, d$，能否通过在三个位点处选取不同的映射，从对角张量恢复 $Y$？仅中间空间的维数并不构成障碍，因为线性映射可以取值于维数任意大的空间。真正重要的是表达该张量所需的该空间的最小子空间。
 
 事实上，对对角张量通过局部映射得到的任何像，所得表达式中所有中间向量都属于中间基向量的 $d$ 个像的张成。若这个张成是 $W \subseteq U \otimes U$，那么在两个端点各作用一个线性形式，必定给出 $W$ 中的一个元素。对 $Y$，形式 $e_i^*$ 与 $e_j^*$ 给出 $e_i \otimes e_j$。因此 $W$ 将包含 $U \otimes U$ 的一组基，迫使 $d^2 \le d$。这就排除了当 $d > 1$ 时的反向限制。
 

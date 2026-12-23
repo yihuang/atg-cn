@@ -4,7 +4,8 @@
 \section{宽度与割秩积分}\label{sec:4}
 
 \begin{remark}
-对 $S$ 上的网络 $Y = \prod_{\nu=1}^m D_{I_\nu}(d_\nu)$ 与割 $A \mid (S \setminus A)$，命题 2.7 的割公式是一个乘积。取对数后，各标签的贡献分离：
+\label{item:4.1}
+对 $S$ 上的网络 $Y = \prod_{\nu=1}^m D_{I_\nu}(d_\nu)$ 与割 $A \mid (S \setminus A)$，\atgref{命题}{2.7} 的割公式是一个乘积。取对数后，各标签的贡献分离：
 \[
   \log r_A(Y)
   = \sum_{\substack{1 \le \nu \le m \\ I_\nu \cap A \neq \emptyset,\ I_\nu \cap (S \setminus A) \neq \emptyset}}
@@ -16,6 +17,7 @@
 \end{remark}
 
 \begin{definition}[放置与投影宽度]
+\label{item:4.2}
 设 $S$ 为非空有限集。一个放置是映射 $x : S \to \mathbf{R}^2$，记作 $s \mapsto x_s$。对 $t \in \mathbf{R}$，令 $u_t = (\cos t, \sin t)$，$p_t(s) = u_t \cdot x_s$。对 $\emptyset \neq I \subseteq S$，在方向 $u_t$ 上的投影宽度为
 \[
   b_I(t) = \max_{s \in I} p_t(s) - \min_{s \in I} p_t(s).
@@ -28,10 +30,12 @@ $I$ 在 $x$ 处的归一化平均宽度为
 \end{definition}
 
 \begin{remark}
+\label{item:4.3}
 有限多个连续函数的极值是连续的。平行于第一坐标轴的单位长度线段宽度为 $|\cos t|$，其在一个半周上的积分为二。这解释了因子 $1/2$。
 \end{remark}
 
 \begin{proposition}
+\label{item:4.4}
 设 $x : S \to \mathbf{R}^2$ 为一个放置，$\emptyset \neq I \subseteq S$。若 $x(I)$ 的凸包是一个点，则 $\Delta_x(I) = 0$。若它是一个线段，则 $\Delta_x(I)$ 是该线段的长度。否则 $\Delta_x(I)$ 是凸包周长的一半。
 \end{proposition}
 
@@ -48,6 +52,7 @@ $I$ 在 $x$ 处的归一化平均宽度为
 \end{proof}
 
 \begin{definition}[积分割秩与网络权重]
+\label{item:4.5}
 固定放置 $x : S \to \mathbf{R}^2$。对 $t \in [0, \pi]$ 与 $b \in \mathbf{R}$，置 $A(t, b) = \{s \in S : u_t \cdot x_s \le b\}$。对 $S$ 上 $k$ 上的格式 $V$，定义 $J : V^{\otimes} \setminus \{0\} \to \mathbf{R}$ 为
 \[
   J(T) = \frac{1}{2} \int_0^{\pi} \int_{\mathbf{R}}
@@ -60,15 +65,17 @@ $I$ 在 $x$ 处的归一化平均宽度为
 \end{definition}
 
 \begin{remark}
+\label{item:4.6}
 对每个 $A \subseteq S$，满足 $A(t, b) = A$ 的区域由有限多个连续不等式确定。被积函数有界，因为 $S$ 只有有限多个子集；并且当 $|b| > \max_s |x_s|$ 时它为零。因此该积分存在。
 \end{remark}
 
 \begin{corollary}
+\label{item:4.7}
 固定 $S$ 的一个放置。对 $S$ 上同一域上的非零张量 $X, Y$，若 $X \preceq Y$，则 $J(X) \le J(Y)$；并且无需限制假设就有 $J(XY) = J(X) + J(Y)$。对每个网络 $Y$，有 $J(Y) = w(Y)$。
 \end{corollary}
 
 \begin{proof}
-由命题 2.7，对每个割，秩的对数在限制下单调，且在乘积上可加。积分保持这两个性质。对固定 $t$，$I_\nu$ 上的标签横跨 $A(t, b)$ 恰好当
+由\atgref{命题}{2.7}，对每个割，秩的对数在限制下单调，且在乘积上可加。积分保持这两个性质。对固定 $t$，$I_\nu$ 上的标签横跨 $A(t, b)$ 恰好当
 \[
   \min_{s \in I_\nu} p_t(s) \le b < \max_{s \in I_\nu} p_t(s).
 \]
@@ -76,6 +83,7 @@ $I$ 在 $x$ 处的归一化平均宽度为
 \end{proof}
 
 \begin{definition}[欧氏空间中的宽度]
+\label{item:4.8}
 固定整数 $k \ge 1$。令 $G$ 为 $\mathbf{R}^k$ 中具有密度 $(2\pi)^{-k/2}\exp(-|x|^2/2)$ 的随机向量。对有限非空 $I \subset \mathbf{R}^k$，用线段归一化定义其高斯宽度为
 \[
   W(I) = \sqrt{\pi/2}\,
@@ -84,6 +92,7 @@ $I$ 在 $x$ 处的归一化平均宽度为
 \end{definition}
 
 \begin{remark}
+\label{item:4.9}
 对两个点，其差是中心正态变量的绝对值，该变量的标准差等于它们之间的距离。由于
 \[
   \mathbf{E}|G_1|
@@ -94,6 +103,7 @@ $I$ 在 $x$ 处的归一化平均宽度为
 \end{remark}
 
 \begin{proposition}
+\label{item:4.10}
 设 $I, J$ 为 $\mathbf{R}^k$ 的非空有限子集，并令 $I + J = \{x + y : x \in I,\ y \in J\}$。则 $W(I + J) = W(I) + W(J)$，且 $I \subseteq J$ 蕴含 $W(I) \le W(J)$。当 $k = 2$ 时，有 $W(I) = \Delta(I)$。
 \end{proposition}
 
@@ -111,13 +121,15 @@ $I$ 在 $x$ 处的归一化平均宽度为
 \end{proof}
 
 \begin{remark}
-把 $J$ 中的角度积分换成 $\sqrt{\pi/2}$ 乘以关于 $G$ 的期望，并使用阈值 $G \cdot x \le b$，就得到同样的横跨公式，只需以 $W$ 代替 $\Delta$。这一推广只针对积分后的割。§6 的存在性断言将在平面中使用。
+\label{item:4.11}
+把 $J$ 中的角度积分换成 $\sqrt{\pi/2}$ 乘以关于 $G$ 的期望，并使用阈值 $G \cdot x \le b$，就得到同样的横跨公式，只需以 $W$ 代替 $\Delta$。这一推广只针对积分后的割。\atgsecref{6} 的存在性断言将在平面中使用。
 \end{remark}
 
 \begin{example}[平均化的障碍]
+\label{item:4.12}
 对单个割上的正秩 $p, q$，不等式 $p + q \le 2\max(p, q)$ 把秩之和的对数界住为较大的对数加一。积分是否保持这样的界？困难在于较大的直和项可以随割而变。
 
-在一条直线上把三个位点放在 $0, 1, 2$，并固定整数 $d > 1$。令 $U, V$ 为两个相继区间上大小为 $d$ 的连线，未使用的位点用 $1$ 填充。每个非平凡阈值割恰好分离一条连线的两个端点。因此它在两个直和项上的秩分别为 $d$ 与 $1$。由命题 2.7，每个这样的割上直和的秩为 $d + 1$。三个位点所成集合的宽度为二。因此
+在一条直线上把三个位点放在 $0, 1, 2$，并固定整数 $d > 1$。令 $U, V$ 为两个相继区间上大小为 $d$ 的连线，未使用的位点用 $1$ 填充。每个非平凡阈值割恰好分离一条连线的两个端点。因此它在两个直和项上的秩分别为 $d$ 与 $1$。由\atgref{命题}{2.7}，每个这样的割上直和的秩为 $d + 1$。三个位点所成集合的宽度为二。因此
 \[
   J(U) = J(V) = \log d,
   \qquad

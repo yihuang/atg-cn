@@ -4,10 +4,12 @@
 \section{传输、复制与熵}\label{sec:6}
 
 \begin{remark}
+\label{item:6.1}
 从现在起，除非另有域被明确指出，取 $k = \mathbf{C}$。谱点附着于一个固定的位点集。为比较同一张量的两个放置，我们需要知道这些选择如何关联。即使添加一个局部空间为 $\mathbf{C}$ 的位点，也会改变定义谱点的集合。
 \end{remark}
 
 \begin{definition}[相容平面族]
+\label{item:6.2}
 设 $I$ 为非空有限集，$V$ 为 $I$ 上的复格式，$T \in V^{\otimes}$，$x : I \to \mathbf{R}^2$ 为一个放置。令 $S = x(I)$。对 $z \in S$，把所有满足 $x_i = z$ 的空间 $V_i$ 归并到它们的张量积中。记所得的 $S$ 上的张量为 $T_x$。未使用位点是指添加到张量上的一个带有指定向量 $1$ 的因子 $\mathbf{C}$。
 
 相容平面族按如下方式给所有这样的对赋予值 $H(T; x) \in \mathbf{R} \cup \{-\infty\}$。
@@ -28,11 +30,13 @@
 \end{definition}
 
 \begin{hypothesis}[平面存在性，EG，定理 1.1 与 5.3]
+\label{item:6.3}
 相容平面族的类非空。
 \end{hypothesis}
 
 \begin{remark}
-本节余下部分假定外部假设 6.3 成立，并固定一个相容平面族 $H$。分组之前成立的局部限制在分组之后仍是限制。在每个点处，把放在该处的所有位点的映射取张量积。因此 $H$ 在固定放置下关于限制是单调的。重新分组一个乘积，在局部因子的置换意义下给出重新分组后张量的乘积，故由乘积律或单点规则，$H$ 在非零张量的乘积上可加。对由互不相同的点构成的有限集 $I$ 与整数 $d \ge 1$，当 $|I| \ge 2$ 时由直和律有 $\phi_I(D_I(d)) = d$。
+\label{item:6.4}
+本节余下部分假定外部\atgref{假设}{6.3} 成立，并固定一个相容平面族 $H$。分组之前成立的局部限制在分组之后仍是限制。在每个点处，把放在该处的所有位点的映射取张量积。因此 $H$ 在固定放置下关于限制是单调的。重新分组一个乘积，在局部因子的置换意义下给出重新分组后张量的乘积，故由乘积律或单点规则，$H$ 在非零张量的乘积上可加。对由互不相同的点构成的有限集 $I$ 与整数 $d \ge 1$，当 $|I| \ge 2$ 时由直和律有 $\phi_I(D_I(d)) = d$。
 
 通过删除未使用位点可得
 \[
@@ -44,6 +48,7 @@
 \end{remark}
 
 \begin{proposition}[传输]
+\label{item:6.5}
 设 $x, y : I \to \mathbf{R}^2$ 为放置，$V$ 为 $I$ 上的复格式，$0 \neq T \in V^{\otimes}$。记 $d_i = \dim V_i$。则
 \[
   |H(T; y) - H(T; x)|
@@ -60,10 +65,12 @@
 \end{proof}
 
 \begin{remark}
+\label{item:6.6}
 传输移动的是整个局部向量空间。相反，假设给出了分解 $T = \sum_h T_h$，并且希望给每一项附上一个新因子 $\widetilde{e}_h$。何时单个局部线性映射可以做到这一点？只要该位点处的各直和项属于相互互补的子空间就足够。到这些子空间的投影随后可以区分各直和项。
 \end{remark}
 
 \begin{definition}[可读标签与复制]
+\label{item:6.7}
 设 $S \subset \mathbf{R}^2$ 为有限非空集，$V$ 为 $S$ 上的复格式。固定 $\emptyset \neq A \subseteq S$ 与整数 $q \ge 1$。对 $s \in A$ 选取内直和 $V_s = \bigoplus_{h=0}^{q-1} V_{s,h}$。通过 $A$ 上 $V^{[h]}_s = V_{s,h}$ 以及别处 $V^{[h]}_s = V_s$ 定义子格式 $V^{[h]}$。经由诱导的包含映射，置
 \[
   E = \bigoplus_{h=0}^{q-1} (V^{[h]})^{\otimes} \subseteq V^{\otimes}.
@@ -76,11 +83,12 @@
   \qquad
   T = \sum_h T_h \longmapsto T^+ = \sum_h T_h \ell_h,
 \]
-其中 $T_h \in (V^{[h]})^{\otimes}$。右端的乘积是定义 1.21 中的乘积。
+其中 $T_h \in (V^{[h]})^{\otimes}$。右端的乘积是\atgref{定义}{1.21} 中的乘积。
 \end{definition}
 
 \begin{lemma}
-固定如定义 6.7 中的 $S, V, A, q$ 以及张量 $T \in E$。在每次比较中，用未使用因子把张量延拓到各位点的并集。对 $s \in A$，把标签复制到 $\{s\}$ 得到 $T^+ \sim T$。对 $z \notin A$，复制到 $\{z\}$ 得到 $T^+ \preceq T D_{A \cup \{z\}}(q)$。
+\label{item:6.8}
+固定如\atgref{定义}{6.7} 中的 $S, V, A, q$ 以及张量 $T \in E$。在每次比较中，用未使用因子把张量延拓到各位点的并集。对 $s \in A$，把标签复制到 $\{s\}$ 得到 $T^+ \sim T$。对 $z \notin A$，复制到 $\{z\}$ 得到 $T^+ \preceq T D_{A \cup \{z\}}(q)$。
 \end{lemma}
 
 \begin{proof}
@@ -92,6 +100,7 @@
 \end{proof}
 
 \begin{remark}
+\label{item:6.9}
 对在 $A$ 上有大小为 $q$ 的可读标签的非零 $T$，以及 $z \notin A$，记 $T^+$ 为在 $z$ 处的副本。由第二个限制，对 $T \neq 0$ 有
 \[
   H(T^+) - H(T) \le \Delta(A \cup \{z\}) \log q.
@@ -100,7 +109,8 @@
 \end{remark}
 
 \begin{theorem}[复制]
-固定如定义 6.7 中的数据 $S, V, A, q, E$。对每个有限 $B \subset \mathbf{R}^2$ 与 $0 \neq T \in E$，令 $T^+$ 为复制到 $B$ 的结果。则
+\label{item:6.10}
+固定如\atgref{定义}{6.7} 中的数据 $S, V, A, q, E$。对每个有限 $B \subset \mathbf{R}^2$ 与 $0 \neq T \in E$，令 $T^+$ 为复制到 $B$ 的结果。则
 \[
   0 \le H(T^+) - H(T)
   \le \bigl(\Delta(A \cup B) - \Delta(A)\bigr) \log q.
@@ -110,7 +120,7 @@
 \begin{proof}
 在每个新因子处，把每个 $e_h$ 都送到一的线性形式从 $T^+$ 恢复 $T$。这证明了下方界。已经在 $A$ 中的读取者由引理不改变 $H$。在添加一个新读取者之后，扩大后的张量在扩大的集合上具有可读标签。因此宽度之差的逐项相消，只需对 $B = \{z\}$ 且 $z \notin A$ 证明上方界。
 
-当 $|A| = 1$ 时，添加 $D_{A \cup \{z\}}(q)$，并在旧位点处投影到与块编号相等的情形，同时保留原来的向量。由于一个点的宽度为零，这就证明了 $|A| = 1$ 时的所需界。否则用 $[r]$ 枚举 $A$，其中 $r \ge 2$。为得到 $T^+ D_A(q)$，我们需要两个条件。$z$ 处的新指标 $g$ 必须等于旧标签 $h$，并且附加对角张量的指标 $v_1, \dots, v_r$ 必须全都一致，且与 $h$ 无关。首先在这些位点的每一个处，通过线性映射 $u \mapsto u \otimes \sum_j e_j$ 添加向量 $\sum_{j=0}^{q-1} e_j$。现在每个指标都独立地从 $0$ 到 $q-1$ 取值。我们可以通过插值施加一个方程。我们这样选择它，使剩下的两个检验成为局部权重之和。对 $A \cup \{z\}$ 应用命题 3.7，指数取为
+当 $|A| = 1$ 时，添加 $D_{A \cup \{z\}}(q)$，并在旧位点处投影到与块编号相等的情形，同时保留原来的向量。由于一个点的宽度为零，这就证明了 $|A| = 1$ 时的所需界。否则用 $[r]$ 枚举 $A$，其中 $r \ge 2$。为得到 $T^+ D_A(q)$，我们需要两个条件。$z$ 处的新指标 $g$ 必须等于旧标签 $h$，并且附加对角张量的指标 $v_1, \dots, v_r$ 必须全都一致，且与 $h$ 无关。首先在这些位点的每一个处，通过线性映射 $u \mapsto u \otimes \sum_j e_j$ 添加向量 $\sum_{j=0}^{q-1} e_j$。现在每个指标都独立地从 $0$ 到 $q-1$ 取值。我们可以通过插值施加一个方程。我们这样选择它，使剩下的两个检验成为局部权重之和。对 $A \cup \{z\}$ 应用\atgref{命题}{3.7}，指数取为
 \[
   q - 1 - h + (r - 1)v_1,
   \qquad
@@ -126,7 +136,7 @@
 \[
   (g-h)^2 = g^2 + \bigl(2(r-1)h v_1 - h^2\bigr) - \sum_{j=2}^r 2h v_j
 \]
-是局部整数之和。由于每个 $h$ 在每个旧位点的块分解中都可用，推论 5.13 适用。保留权重为零的条目。这不会增大 $H$，因为渐近限制对每个谱点都是单调的。因此 $g = h$。
+是局部整数之和。由于每个 $h$ 在每个旧位点的块分解中都可用，\atgref{推论}{5.13} 适用。保留权重为零的条目。这不会增大 $H$，因为渐近限制对每个谱点都是单调的。因此 $g = h$。
 
 现在 $\sum_{j=2}^r v_j = (r-1)v_1$。在这个支撑上，
 \[
@@ -145,7 +155,8 @@
 \end{proof}
 
 \begin{corollary}
-如果在定理 6.10 中 $B \subseteq \operatorname{conv}(A)$，则 $H(T^+) = H(T)$。若 $A \cap B \neq \emptyset$，则
+\label{item:6.11}
+如果在\atgref{定理}{6.10} 中 $B \subseteq \operatorname{conv}(A)$，则 $H(T^+) = H(T)$。若 $A \cap B \neq \emptyset$，则
 \[
   \Delta(A \cup B) + \Delta(A \cap B) \le \Delta(A) + \Delta(B).
 \]
@@ -160,10 +171,12 @@
 \end{proof}
 
 \begin{remark}[旧标签贡献了什么？]
-对如定义 6.7 中在 $A$ 上可读的标签，当 $A = S$ 时分解是直和。当 $A \subsetneq S$ 时，考虑一个幂，并恰好保留具有给定重数的词。此时所有相应的乘积只相差置换。为了局部地实现这些置换，需要在每个因子处有词指标。前面的定理界住添加该指标时 $H$ 的增量。
+\label{item:6.12}
+对如\atgref{定义}{6.7} 中在 $A$ 上可读的标签，当 $A = S$ 时分解是直和。当 $A \subsetneq S$ 时，考虑一个幂，并恰好保留具有给定重数的词。此时所有相应的乘积只相差置换。为了局部地实现这些置换，需要在每个因子处有词指标。前面的定理界住添加该指标时 $H$ 的增量。
 \end{remark}
 
 \begin{definition}[熵]
+\label{item:6.13}
 设 $q \ge 1$ 为整数。长度为 $q$ 的概率向量是向量 $p \in \mathbf{R}^q$，满足对每个 $j$ 有 $p_j \ge 0$ 且 $\sum_j p_j = 1$。它以比特计的香农熵为
 \[
   h(p) = -\sum_{j : p_j > 0} p_j \log p_j.
@@ -171,7 +184,8 @@
 \end{definition}
 
 \begin{theorem}[可读熵]
-固定如定义 6.7 中的 $S, V, A, E$，并把各块从 $1$ 到 $q$ 重新编号。设 $T = \sum_{j=1}^q T_j$ 在 $A$ 上有可读标签，且每个 $T_j \neq 0$。对每个长度为 $q$ 的概率向量 $p$，
+\label{item:6.14}
+固定如\atgref{定义}{6.7} 中的 $S, V, A, E$，并把各块从 $1$ 到 $q$ 重新编号。设 $T = \sum_{j=1}^q T_j$ 在 $A$ 上有可读标签，且每个 $T_j \neq 0$。对每个长度为 $q$ 的概率向量 $p$，
 \[
   H(T) \ge \sum_j p_j H(T_j) + \Delta(A) h(p).
 \]
@@ -186,7 +200,7 @@
 \[
   D_S(L) \prod_{j : p_j > 0} T_j^{\otimes n p_j}.
 \]
-由定理 6.10，
+由\atgref{定理}{6.10}，
 \[
   \Delta(S) \log L + n\sum_j p_j H(T_j)
   \le nH(T) + (\Delta(S) - \Delta(A)) \log L.
@@ -199,7 +213,8 @@
 \end{proof}
 
 \begin{corollary}
-设 $T_1, \dots, T_q$ 与 $A$ 满足定理 6.14 的假设。若 $a = \Delta(A) > 0$，则
+\label{item:6.15}
+设 $T_1, \dots, T_q$ 与 $A$ 满足\atgref{定理}{6.14} 的假设。若 $a = \Delta(A) > 0$，则
 \[
   \max_p \left(\sum_j p_j H(T_j) + a h(p)\right)
   = a \log \sum_j 2^{H(T_j)/a},
@@ -216,7 +231,8 @@
 \end{proof}
 
 \begin{remark}[分离]
-把例 2.10 中的位点 $S$ 放在边长为 $1$ 的等边三角形的顶点上。$U_d$ 的三个直和项中的每一个都是大小为 $d-1$ 的连线的限制，因此其值至多为 $\log(d-1)$。由于 $\Delta(S) = 3/2$，命题 5.4 给出
+\label{item:6.16}
+把\atgref{例}{2.10} 中的位点 $S$ 放在边长为 $1$ 的等边三角形的顶点上。$U_d$ 的三个直和项中的每一个都是大小为 $d-1$ 的连线的限制，因此其值至多为 $\log(d-1)$。由于 $\Delta(S) = 3/2$，\atgref{命题}{5.4} 给出
 \[
   H(U_d) \le \log(d-1) + \frac{3}{2}\log 3,
   \qquad

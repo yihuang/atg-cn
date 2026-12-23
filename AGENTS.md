@@ -4,6 +4,7 @@
 - 数学符号、公式与变量名保持原样（原文中 $\mathbf{C}$、$\mathbf{Z}$、$\mathbf{1}$ 为粗体，不改为 `\mathbb`）。
 - 每节英文原文与中文译文使用相同文件名（`NN-slug`）；英文为 `.md` 对照，中文为 `.tex` 正文。
 - 术语以 `glossary.md` 为准；交叉引用译为「问题 0.5」「命题 0.6」「§7」等。
+- 交叉引用必须可点击，统一用 `\atgref{命题}{0.6}`、`\atgitemref{1.24}`、`\atgsecref{7}`（见 `tex/preamble.tex`）；每个编号定理类环境在 `\begin{...}` 后紧跟 `\label{item:NN}`。
 
 ## 工作流
 

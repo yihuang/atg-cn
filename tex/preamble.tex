@@ -25,6 +25,34 @@
   pdfauthor={@perelman020306}
 }
 
+% ---- 交叉引用超链接（对应原版 atg.pdf 中可点击的引用）------------------------
+% 每个编号定理类环境自动带 \label{item:NN}，每节带 \label{sec:N}。
+% 正文中统一用：
+%   \atgref{命题}{1.30}  → 「命题 1.30」，链接到该命题
+%   \atgitemref{1.24}    → 只链接编号
+%   \atgsecref{4}        → 「§4」，链接到该节
+% 若标签不存在（如尚未翻译的 §6–§8），退化为普通文字，不产生 ??。
+\makeatletter
+\newcommand{\atgref}[2]{%
+  \ifcsname r@item:#2\endcsname
+    \hyperref[item:#2]{#1~\ref*{item:#2}}%
+  \else
+    #1~#2%
+  \fi}
+\newcommand{\atgitemref}[1]{%
+  \ifcsname r@item:#1\endcsname
+    \hyperref[item:#1]{\ref*{item:#1}}%
+  \else
+    #1%
+  \fi}
+\newcommand{\atgsecref}[1]{%
+  \ifcsname r@sec:#1\endcsname
+    \hyperref[sec:#1]{§\ref*{sec:#1}}%
+  \else
+    §#1%
+  \fi}
+\makeatother
+
 % ---- 字体 ------------------------------------------------------------------
 % 正文中文用宋体（与 Computer Modern 衬线体搭配），西文与数学保持 Latin Modern / CM。
 \setCJKmainfont{Songti SC}[
