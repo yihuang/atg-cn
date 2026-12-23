@@ -3,7 +3,7 @@
 *Arithmetic Tensor Geometry* 的中文翻译工程，译名《算术张量几何：限制、距离与可除性》。
 
 - 原文：[realdavidfarrell.com/atg.pdf](https://realdavidfarrell.com/atg.pdf)（仓库内副本：`atg.pdf`）
-- 译文：LaTeX（XeLaTeX 编译）
+- 译文：[atg-zh.pdf](https://github.com/yihuang/atg-cn/blob/main/atg-zh.pdf)（LaTeX / XeLaTeX 编译）
 - 术语表：`glossary.md`
 - 翻译约定：见 `AGENTS.md`
 
