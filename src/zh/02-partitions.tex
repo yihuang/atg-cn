@@ -1,0 +1,108 @@
+% ---------------------------------------------------------------------------
+%  §2 分拆能检测到什么（What a partition detects）
+% ---------------------------------------------------------------------------
+\section{分拆能检测到什么}\label{sec:2}
+
+\begin{remark}
+本节始终固定域 $k$、至少含两个元素的有限集 $S$、$S$ 上的 $k$-格式 $V$，以及 $T \in V^{\otimes}$。对 $\emptyset \neq I \subseteq S$，记 $V_I = (V|_I)^{\otimes}$，其中 $V|_I$ 是映射 $V$ 到 $I$ 的限制。令 $V_{\emptyset} = k$。记号 $V_{\{s\}} = V_s$ 使用了 §1 中单点集的等同。
+\end{remark}
+
+\begin{definition}[割]
+$S$ 的一个割是把 $S$ 分拆成两个非空集合 $A, B$ 的分拆。子集 $I$ 横跨该割，如果 $I \cap A$ 与 $I \cap B$ 都非空。当需要区分两侧时，记作 $A \mid B$。
+\end{definition}
+
+\begin{remark}
+固定割 $A \mid B$。通过重新分组，可以把 $T$ 看作 $U \otimes W$ 的元素，其中 $U = V_A$，$W = V_B$。假设希望找出 $W$ 中使 $T$ 属于 $U \otimes W_0$ 的最小子空间 $W_0$。通过把 $W_0$ 的一组基扩充为 $W$ 的一组基并应用定理 1.9，把后一个空间看作 $U \otimes W$ 的子空间。包含关系与扩充的选取无关，因为它由 $W_0$ 的包含映射诱导。
+
+每个线性形式 $f \in U^* = \operatorname{Hom}_k(U, k)$ 通过 $u \otimes w \mapsto f(u)w$ 诱导线性映射 $U \otimes W \to W$。其存在性由对 $u, w$ 的双线性得到。它在 $T$ 上的值必须落在每个候选 $W_0$ 中。这些值足够吗？
+\end{remark}
+
+\begin{definition}[展平与割秩]
+固定割 $A \mid B$。定义展平映射
+\[
+  C_A : V^{\otimes} \longrightarrow \operatorname{Hom}_k(V_A^*, V_B),
+  \qquad
+  T \longmapsto C_A(T),
+\]
+其中，令 $U = V_A$、$W = V_B$，$T$ 沿 $A$ 的展平为
+\[
+  C_A(T) : U^* \longrightarrow W,
+  \qquad
+  f \longmapsto (f \otimes 1_W)T,
+\]
+这里使用了 $k \otimes W = W$。在简单张量之和上取值即可看出它对 $f$ 是线性的。割秩 $r_A(T)$ 是 $C_A(T)$ 的像的维数。
+\end{definition}
+
+\begin{proposition}[最小支撑子空间]
+固定割 $A \mid B$，并令 $U = V_A$、$W = V_B$。指派 $T \mapsto C_A(T)$ 是线性同构
+\[
+  U \otimes W \longrightarrow \operatorname{Hom}_k(U^*, W).
+\]
+对每个 $T \in U \otimes W$ 与每个子空间 $W_0 \subseteq W$，
+\[
+  T \in U \otimes W_0
+  \iff
+  \operatorname{im} C_A(T) \subseteq W_0.
+\]
+特别地，该像在包含关系下是满足此条件的最小子空间。
+\end{proposition}
+
+\begin{proof}
+选取 $U$ 的一组基 $(u_i)$ 及其对偶基 $(u_i^*)$。线性映射 $L : U^* \to W$ 确定张量 $\sum_i u_i \otimes L(u_i^*)$。它的展平在对偶基上与 $L$ 一致。反过来，对简单张量 $u \otimes w$，这一重构给出 $\sum_i u_i \otimes u_i^*(u)w = u \otimes w$。由线性性，这两个指派互为逆映射。如果像落在 $W_0$ 中，则该重构属于 $U \otimes W_0$；反过来由缩并得到。
+\end{proof}
+
+\begin{remark}
+对割 $A \mid B$，选取 $U = V_A$ 的基 $(u_i)$ 与 $W = V_B$ 的基 $(w_j)$。写 $T = \sum_{i,j} t_{ij} u_i \otimes w_j$。在 $C_A(T)$ 关于对偶基与 $(w_j)$ 的矩阵中，第 $j$ 行第 $i$ 列的条目为 $t_{ij}$。事实上，以 $i$ 为指标的列是 $C_A(T)u_i^*$ 的坐标列。交换两侧会把这个矩阵转置。因此 $r_A(T) = r_B(T)$，并且二者都等于分组后的张量中所需的项 $u \otimes w$ 的最少个数。事实上，$m$ 项给出的像维数至多为 $m$，而按像的一组基展开则给出反向的界。这也解释了为什么每个割秩都从下方界住张量秩。
+\end{remark}
+
+\begin{proposition}
+固定 $S$ 的一个割 $A \mid B$、$S$ 上的第二个 $k$-格式 $W$，以及张量 $X \in V^{\otimes}$、$Y \in W^{\otimes}$。则
+\[
+  X \preceq Y
+  \ \Longrightarrow\
+  r_A(X) \le r_A(Y),
+\]
+\[
+  r_A(XY) = r_A(X) r_A(Y),
+  \qquad
+  r_A(X \oplus Y) = r_A(X) + r_A(Y).
+\]
+若 $Y = \prod_{\nu=1}^m D_{I_\nu}(d_\nu)$ 且各大小为正，则
+\[
+  r_A(Y)
+  = \prod_{\substack{1 \le \nu \le m \\ I_\nu \cap A \neq \emptyset,\ I_\nu \cap B \neq \emptyset}}
+    d_\nu.
+\]
+\end{proposition}
+
+\begin{proof}
+设 $X \preceq Y$。令 $F : W_A \to V_A$ 与 $G : W_B \to V_B$ 为见证该限制的局部映射在两侧诱导的张量映射。则
+\[
+  C_A(X) = G C_A(Y) F^*,
+  \qquad
+  F^*(f) = f \circ F.
+\]
+这在简单张量 $u \otimes w$ 上由 $f(Fu)Gw$ 得到，因此由线性性成立。复合不会增大秩。
+
+现在去掉限制假设。在乘积基下，$XY$ 的展平矩阵在第 $(i, i')$ 行第 $(j, j')$ 列的条目为 $x_{ij} y_{i'j'}$，其中 $x, y$ 是两个展平矩阵。它的像由 $x$ 的列与 $y$ 的列的全体张量积张成。列空间基的乘积由定理 1.9 构成该像的一组基。由命题 1.28 以及包含映射的公式，$X \oplus Y$ 的展平在其余位置为零，并包含原来的两个矩阵。由于两侧均非空，这两个块的行集与列集互不相交，故它们的秩相加。
+
+对读取者集合横跨该割的对角张量，两侧重复出现的基词是不同的基向量。删去零行与零列后，矩阵为 $I_{d_\nu}$。不横跨该割的对角张量是跨该割的一个非零简单张量。乘法证明该公式，包括空乘积为一的情形。
+\end{proof}
+
+\begin{definition}
+设 $(e_i)_{i \in I}$ 是有限维 $k$-空间 $U$ 的一组基。对 $T = \sum_i t_i e_i \in U$，$T$ 在这组基下的支撑是 $\{i \in I : t_i \neq 0\}$。
+\end{definition}
+
+\begin{remark}
+固定割 $A \mid B$ 与网络 $Y = \prod_{\nu=1}^m D_{I_\nu}(d_\nu)$。在 §8 中，我们需要的不仅是 $C_A(Y)$ 的秩。我们需要定位一些单位方阵子矩阵，使它们合起来包含所有非零元素。
+
+在乘积基中，一个标签在其所有读取者处规定同一个公共指标。丢弃这样的行或列：对于同一侧同一标签的读取者，其指标不一致。一个保留下来的行指定了局限于它这一侧的标签以及横跨的标签的取值。列在另一侧做同样的事。它们的矩阵元为一当且仅当二者对横跨标签的指派一致，否则为零。固定局限于 $A$ 的标签的一种指派以及局限于 $B$ 的标签的一种指派，并在两侧以相同顺序排列横跨标签的指派。所得的块为 $I_{r_A(Y)}$。不同的固定指派对给出互不相交的单元格集合，尽管这些块可能共享行或列。
+\end{remark}
+
+\begin{example}
+取 $S = \{A, B, C\}$。在三个 $k^d$ 的副本上（$d \ge 2$），使用指标 $0, \dots, d - 1$，并记 $ijk$ 为 $e_i \otimes e_j \otimes e_k$。令
+\[
+  U_d = \sum_{j=1}^{d-1} (0jj + j0j + jj0).
+\]
+对割 $\{A\} \mid \{B, C\}$，在第一个展平下 $e_0^*$ 与 $e_j^*$ 的像分别为 $\sum_{j>0} e_j \otimes e_j$ 与 $e_0 \otimes e_j + e_j \otimes e_0$（$j > 0$）。它们的非空支撑互不相交。由对称性，每个割秩都为 $d$，与 $D_S(d)$ 一样。例如，项 $0jj$ 之和为 $e_0 \otimes \sum_{j=1}^{d-1} e_j \otimes e_j$，它是 $D_{BC}(d - 1)$ 在明显的基包含映射以及 $A$ 处的 $1 \mapsto e_0$ 下的像。另外两组是它的置换。我们将在 §6 中把这两个张量分离。
+\end{example}

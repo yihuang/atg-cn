@@ -32,6 +32,18 @@
 | matrix multiplication tensor | 矩阵乘法张量 | $M_{lmn}$ |
 | tensor rank | 张量秩 | |
 | tree | 树 | |
+| partition | 分拆 | |
+| cut | 割 | $A \mid B$ |
+| cross a cut | 横跨割 | |
+| flattening | 展平 | $C_A$ |
+| cut rank | 割秩 | $r_A(T)$ |
+| supporting subspace | 支撑子空间 | |
+| dual basis | 对偶基 | |
+| contraction | 缩并 | |
+| support | 支撑 | 定义 2.8 |
+| column space | 列空间 | |
+| crossing label | 横跨标签 | |
+| assignment | 指派 | |
 | diagonal factorisation | 对角分解 | |
 | diagonal inclusion | 对角嵌入 | $\Delta_n$ |
 | diagonal extraction | 对角提取 | $\nabla_n$ |
