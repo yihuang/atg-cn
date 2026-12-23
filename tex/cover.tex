@@ -1,0 +1,49 @@
+% ---------------------------------------------------------------------------
+%  cover.tex — 封面，版式复刻 atg.pdf 第 1 页（深蓝底、米白标题、金色副标题、
+%              Tr 三角网格、底部重译声明）
+% ---------------------------------------------------------------------------
+\newcommand{\atgcover}{%
+  \clearpage
+  \thispagestyle{empty}%
+  \begin{tikzpicture}[remember picture, overlay]
+    % 深蓝背景
+    \fill[coverbg] (current page.south west) rectangle (current page.north east);
+
+    % 主标题：第一行「算术张量」（40.16pt），第二行「几何」（51.93pt）
+    \node[anchor=base, inner sep=0, text=covercream]
+      at ([xshift=244.8bp, yshift=-135.7bp]current page.north west)
+      {\fontsize{40.3}{48}\selectfont
+        算\hspace{0.28em}术\hspace{0.28em}张\hspace{0.28em}量};
+    \node[anchor=base, inner sep=0, text=covercream]
+      at ([xshift=244.8bp, yshift=-186.3bp]current page.north west)
+      {\fontsize{52.1}{60}\selectfont 几\hspace{0.28em}何};
+
+    % 副标题（金色，字距舒展）
+    \node[anchor=base, inner sep=0, text=covergold]
+      at ([xshift=244.8bp, yshift=-222.9bp]current page.north west)
+      {\fontsize{12}{14}\selectfont
+        限\hspace{1.15em}制\hspace{0.85em}、\hspace{0.85em}距\hspace{1.15em}离
+        \hspace{1.15em}与\hspace{1.15em}可\hspace{1.15em}除\hspace{1.15em}性};
+
+    % Tr 三角网格（自原版矢量图裁剪，含同色底）
+    \node[anchor=north west, inner sep=0]
+      at ([xshift=138bp, yshift=-288bp]current page.north west)
+      {\includegraphics[width=220bp]{assets/cover-lattice.pdf}};
+
+    % 金色短横线
+    \draw[covergold, line width=0.5pt]
+      ([xshift=231.3bp, yshift=-570.19bp]current page.north west) --
+      ([xshift=264.0bp, yshift=-570.19bp]current page.north west);
+
+    % 重译声明
+    \node[anchor=base, inner sep=0, text=covercream]
+      at ([xshift=244.8bp, yshift=-591.5bp]current page.north west)
+      {\fontsize{10.95}{14}\selectfont
+        重译自 \textit{Arithmetic Tensor Geometry Done Right}};
+    \node[anchor=base, inner sep=0, text=covercream]
+      at ([xshift=244.8bp, yshift=-609bp]current page.north west)
+      {\fontsize{10.95}{14}\selectfont
+        作者：\texttt{@perelman020306}};
+  \end{tikzpicture}%
+  \clearpage
+}

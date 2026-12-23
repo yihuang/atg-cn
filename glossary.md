@@ -1,0 +1,34 @@
+# 术语表（Glossary）
+
+本表记录全书统一使用的中英术语对照。翻译新章节时请先查阅本表；新增术语请及时补充。
+
+| 英文 | 中文 | 备注 |
+| --- | --- | --- |
+| Arithmetic Tensor Geometry | 算术张量几何 | 书名 |
+| tensor geometry | 张量几何 | |
+| restriction | 限制 | |
+| diagonal factorisation | 对角分解 | |
+| diagonal inclusion | 对角嵌入 | $\Delta_n$ |
+| diagonal extraction | 对角提取 | $\nabla_n$ |
+| coordinatewise multiplication | 逐坐标乘法 | $\mu_n$ |
+| field | 域 | |
+| factor through | 经由……分解 | |
+| matrix unit | 矩阵单位 | $E_{ij}$ |
+| admissible | 容许的 | 对 $(l,m,n)$ 容许 |
+| rectangular matrix | 矩形矩阵 | |
+| standard basis | 标准基 | |
+| bilinear map | 双线性映射 | |
+| linear functional | 线性泛函 | |
+| injective / surjective | 单射 / 满射 | |
+| isomorphism | 同构 | |
+| rank | 秩 | |
+| trace | 迹 | |
+| trace equation | 迹等式 | 命题 0.10 |
+| coordinate function | 坐标函数 | 注记 0.11 |
+| well-ordering | 良序（原理） | |
+| mixed term | 混合项 | |
+| entropy | 熵 | |
+| height | 高度 | 后续章节 |
+| regulator | 调节子 | 数论，后续章节 |
+| slice rank | 切片秩 | 后续章节 |
+| residue class | 剩余类 | 后续章节 |

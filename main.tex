@@ -1,0 +1,24 @@
+% ---------------------------------------------------------------------------
+%  算术张量几何（中文版）—— 主文档
+%  编译: make  (或 latexmk -xelatex -outdir=build main.tex)
+% ---------------------------------------------------------------------------
+\documentclass[11pt,twoside,openright]{book}
+\input{tex/preamble}
+
+\begin{document}
+
+% 封面（第 1 页）
+\atgcover
+
+% 目录（第 2 页）
+\atgtoc
+
+% 第一章（第 3 页为章首页，节从第 4 页开始）
+\setcounter{section}{-1}
+\atgchapter{第一章}{张量几何}{%
+  \atgsectionentry{0}{限制问题}{sec:0}%
+}
+
+\input{src/zh/00-restriction}
+
+\end{document}

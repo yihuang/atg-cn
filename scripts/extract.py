@@ -1,0 +1,36 @@
+#!/usr/bin/env python3
+"""从 atg.pdf 抽取英文原文，按节切分到 src/en/。
+
+用法:  uv run --with pymupdf python scripts/extract.py
+"""
+
+from pathlib import Path
+
+import pymupdf
+
+ROOT = Path(__file__).resolve().parent.parent
+PDF = ROOT / "atg.pdf"
+OUT = ROOT / "src" / "en"
+
+# 各节对应的 PDF 页码 (1-indexed, 含首尾)，依据目录与章节起始页整理。
+SECTIONS = {
+    "00-restriction": (4, 10),
+}
+
+
+def main() -> None:
+    OUT.mkdir(parents=True, exist_ok=True)
+    doc = pymupdf.open(PDF)
+    total = doc.page_count
+    print(f"{PDF.name}: {total} 页")
+    for name, (start, end) in SECTIONS.items():
+        pages = []
+        for p in range(start - 1, min(end, total)):
+            pages.append(f"<!-- PDF page {p + 1} -->\n\n" + doc[p].get_text("text"))
+        target = OUT / f"{name}.txt"
+        target.write_text("\n\n".join(pages), encoding="utf-8")
+        print(f"  抽取 {name}: p.{start}-{end} -> {target.relative_to(ROOT)}")
+
+
+if __name__ == "__main__":
+    main()

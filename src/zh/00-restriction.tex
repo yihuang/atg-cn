@@ -1,0 +1,289 @@
+% ---------------------------------------------------------------------------
+%  §0 限制问题（A problem of restriction）
+% ---------------------------------------------------------------------------
+\section{限制问题}\label{sec:0}
+
+\begin{observation}[对角分解]
+设 $k$ 为域。对正整数 $a, b$，记 $M^a_b(k)$ 为 $k$ 上 $a$ 行 $b$ 列矩阵构成的空间。先取 $k = \mathbf{C}$ 并固定正整数 $n$。定义逐坐标乘法为
+\[
+  \mu_n : \mathbf{C}^n \times \mathbf{C}^n \longrightarrow \mathbf{C}^n,
+  \qquad (x, y) \longmapsto (x_1 y_1, \dots, x_n y_n).
+\]
+定义对角嵌入与对角提取分别为
+\[
+  \Delta_n : \mathbf{C}^n \longrightarrow M^n_n(\mathbf{C}),
+  \qquad
+  (\Delta_n(x))_{ij} =
+  \begin{cases}
+    x_i & i = j, \\
+    0 & i \neq j,
+  \end{cases}
+\]
+\[
+  \nabla_n : M^n_n(\mathbf{C}) \longrightarrow \mathbf{C}^n,
+  \qquad
+  (\nabla_n(B))_i = B_{ii},
+\]
+其中 $x \in \mathbf{C}^n$，$B \in M^n_n(\mathbf{C})$，$1 \le i, j \le n$。这两个映射都是线性的。双线性映射 $\mu_n$ 可经由矩阵乘法分解，因为
+\[
+  \mu_n(x, y) = \nabla_n\bigl(\Delta_n(x)\Delta_n(y)\bigr)
+  \qquad (x, y \in \mathbf{C}^n).
+\]
+事实上，乘积的 $(i, i)$ 元中唯一可能非零的项就是 $x_i y_i$。
+\end{observation}
+
+\begin{remark}
+该分解的最后一步，即对角提取，只保留了乘积矩阵的 $n$ 个元素，其余元素全部被忽略。
+
+于是很自然地要问：如果把两次出现的 $\Delta_n$ 以及 $\nabla_n$ 换成其他线性映射，能否用 $d \times d$ 矩阵的乘法（其中 $d < n$）得到 $\mu_n$ 的类似分解？考虑下面 $n = 4$ 的例子。
+\end{remark}
+
+\begin{example}[$3 \times 3$ 矩阵中的四个坐标]
+对 $x, y \in \mathbf{C}^4$，按照下面的公式定义 $P, Q : \mathbf{C}^4 \to M^3_3(\mathbf{C})$。矩阵乘法给出
+\[
+  \underbrace{
+  \begin{pmatrix}
+    x_1 & x_3 & 0 \\
+    x_2 & 0 & 0 \\
+    0 & 0 & x_4
+  \end{pmatrix}}_{P(x)}
+  \underbrace{
+  \begin{pmatrix}
+    y_1 & y_2 & 0 \\
+    0 & 0 & y_3 \\
+    y_4 & 0 & 0
+  \end{pmatrix}}_{Q(y)}
+  =
+  \begin{pmatrix}
+    x_1 y_1 & x_1 y_2 & x_3 y_3 \\
+    x_2 y_1 & x_2 y_2 & 0 \\
+    x_4 y_4 & 0 & 0
+  \end{pmatrix}.
+\]
+这两个映射都是线性的，因为每个元素都是某个坐标的线性形式或零。由 $R(B) = (B_{11}, B_{22}, B_{13}, B_{31})$ 给出的线性映射 $R : M^3_3(\mathbf{C}) \to \mathbf{C}^4$ 满足 $R(P(x)Q(y)) = \mu_4(x, y)$。
+\end{example}
+
+\begin{problem}[矩阵可以有多小？]
+对每个正整数 $r$，对角分解都给出一个 $d = r$ 的例子。因此由良序原理，可以定义 $s(r)$ 为满足下述条件的最小正整数 $d$：存在线性映射
+\[
+  P, Q : \mathbf{C}^r \longrightarrow M^d_d(\mathbf{C}),
+  \qquad
+  R : M^d_d(\mathbf{C}) \longrightarrow \mathbf{C}^r,
+\]
+使得对所有 $x, y \in \mathbf{C}^r$ 都有 $R(P(x)Q(y)) = \mu_r(x, y)$。$s(r)$ 增长得有多快？
+\end{problem}
+
+\begin{problem}[固定矩阵维数]
+这里不再对固定的 $r$ 极小化 $d$，而是固定 $d$ 并极大化 $r$。允许使用矩形矩阵，固定正整数 $l, m, n$。记 $\mathrm{mult}$ 为下图中底行的双线性映射 $(X, Y) \mapsto XY$。称正整数 $r$ 对 $(l, m, n)$ 是\textbf{容许的}，如果存在线性映射
+\[
+  P : \mathbf{C}^r \longrightarrow M^m_n(\mathbf{C}),
+  \qquad
+  Q : \mathbf{C}^r \longrightarrow M^n_l(\mathbf{C}),
+  \qquad
+  R : M^m_l(\mathbf{C}) \longrightarrow \mathbf{C}^r,
+\]
+使下图交换：
+\[
+  \begin{array}{ccc}
+    \mathbf{C}^r \times \mathbf{C}^r & \xrightarrow{\ \mu_r\ } & \mathbf{C}^r \\[2pt]
+    {\scriptstyle P \times Q}\Big\downarrow & & \Big\downarrow{\scriptstyle R} \\[2pt]
+    M^m_n(\mathbf{C}) \times M^n_l(\mathbf{C}) & \xrightarrow[\ \mathrm{mult}\ ]{} & M^m_l(\mathbf{C})
+  \end{array}
+\]
+乘积映射 $P \times Q$ 把 $(x, y)$ 映为 $(P(x), Q(y))$。所需的分解为
+\[
+  \mu_r = R \circ \mathrm{mult} \circ (P \times Q).
+\]
+等价地，同样这三个线性映射必须对所有 $x, y \in \mathbf{C}^r$ 满足
+\[
+  R\bigl(P(x)Q(y)\bigr) = \mu_r(x, y).
+\]
+最大的容许 $r$ 是多少？
+\end{problem}
+
+\begin{proposition}
+对所有正整数 $l, m, n$，容许整数的集合包含从 $1$ 到 $\min(l, m, n)$ 的每个整数。每个容许的 $r$ 都满足 $r \le \min(mn, nl, lm)$。特别地，该集合有最大元。
+\end{proposition}
+
+\begin{proof}
+设 $1 \le r \le \min(l, m, n)$。把 $\Delta_r(x)$ 与 $\Delta_r(y)$ 分别放入 $m \times n$ 与 $n \times l$ 的零矩阵的左上角。这些嵌入定义了线性映射 $P, Q$。$P(x)Q(y)$ 的左上 $r \times r$ 块恰为 $\Delta_r(x)\Delta_r(y)$。于是 $R(B) = (B_{11}, \dots, B_{rr})$ 给出所需的分解。
+
+现在设 $r$ 对 $(l, m, n)$ 是容许的，并选取见证容许性的 $P, Q, R$。令 $\mathbf{1} = (1, \dots, 1) \in \mathbf{C}^r$。取 $y = \mathbf{1}$ 得到：对每个 $x$ 都有 $R(P(x)Q(\mathbf{1})) = x$。因此 $P$ 取值相同则自变量相同，并且每个 $x$ 都属于 $R$ 的像。故 $P$ 是单射，$R$ 是满射。类似的论证表明 $Q$ 也是单射。
+
+由于 $P$ 与 $Q$ 是单射，它们的像与公共定义域 $\mathbf{C}^r$ 维数相同。因此
+\[
+  r = \dim \operatorname{im} P \le \dim M^m_n(\mathbf{C}) = mn,
+\]
+\[
+  r = \dim \operatorname{im} Q \le \dim M^n_l(\mathbf{C}) = nl.
+\]
+由于 $R$ 是满射，其像为 $\mathbf{C}^r$。$R$ 的秩不能超过其定义域的维数，故
+\[
+  r = \dim \operatorname{im} R \le \dim M^m_l(\mathbf{C}) = ml.
+\]
+于是 $r \le \min(mn, nl, lm)$。
+\end{proof}
+
+\begin{proposition}
+对每个正整数 $d$，令 $r_d$ 为对 $(d, d, d)$ 容许的最大整数。若 $d > 1$，则 $r_d < d^2$。
+\end{proposition}
+
+\begin{proof}
+设 $d > 1$ 且 $r = r_d = d^2$。由容许性，存在如问题 0.5 中的映射 $P, Q, R$。由命题 0.6 的证明，$P, Q$ 是单射，$R$ 是满射。它们的定义域与陪域维数均为 $d^2$，故每个映射都是同构。令 $e_1 = (1, 0, \dots, 0) \in \mathbf{C}^r$。对 $A \in M^d_d(\mathbf{C})$，定义
+\[
+  L_A : M^d_d(\mathbf{C}) \longrightarrow M^d_d(\mathbf{C}),
+  \qquad
+  B \longmapsto AB.
+\]
+映射 $y \mapsto \mu_r(e_1, y) = y_1 e_1$ 的秩为 $1$。它等于 $R \circ L_{P(e_1)} \circ Q$，因此 $L_{P(e_1)}$ 的秩为 $1$。
+
+另一方面，$\operatorname{im} L_A$ 恰好由那些各列均属于 $\operatorname{im} A$ 的矩阵组成。事实上，$AB$ 的每一列都是 $B$ 的相应列在 $A$ 下的像。反过来，为每一列选取一个原像即可构造出 $B$。这 $d$ 列可以在 $\operatorname{im} A$ 中独立选取。于是 $\operatorname{rank} L_A = d \operatorname{rank} A$，当 $d > 1$ 时它不可能等于 $1$。
+\end{proof}
+
+\begin{remark}
+对 $d \ge 1$，记 $r_d$ 为对 $(d, d, d)$ 容许的最大整数。例 0.3 给出 $s(4) \le 3$。由于 $r_1 = 1$ 且 $r_2 < 4$，我们有 $s(4) = 3$。一般地，
+\[
+  s(r) = \min\{ d \in \mathbf{Z} : d \ge 1,\ r \le r_d \}.
+\]
+事实上，对 $r_d$ 个坐标的分解通过对两个输入追加零、并把输出投影到前 $r$ 个坐标，即可给出对任意 $r \le r_d$ 的分解。反过来则由 $r_d$ 的最大性得到。
+
+由于 $r \le r_{s(r)} \le s(r)^2$，且对角构造的规模为 $r$，我们得到 $\sqrt{r} \le s(r) \le r$。在 §7 中我们将证明：当 $r \to \infty$ 时 $\log s(r) / \log r \to 1/2$。全书 $\log$ 均指以二为底的对数。
+\end{remark}
+
+\begin{remark}
+固定正整数 $l, m, n, r$。设 $P, Q, R$ 为问题 0.5 中所指定定义域与陪域的线性映射。定义双线性映射
+\[
+  B : \mathbf{C}^r \times \mathbf{C}^r \longrightarrow M^m_l(\mathbf{C}),
+  \qquad
+  B(x, y) = P(x)Q(y).
+\]
+该问题中的等式即 $R \circ B = \mu_r$。我们可以通过给出 $P$ 与 $Q$ 在标准基上的值来指定它们。每个这样的值都是一个矩阵。我们能否也通过一族矩阵来指定 $R$？
+
+对 $1 \le w \le r$，映射 $R_w : T \mapsto R(T)_w$ 是 $M^m_l(\mathbf{C})$ 上的线性泛函。对 $T \in M^m_l(\mathbf{C})$ 与 $Z \in M^l_m(\mathbf{C})$，有
+\[
+  \operatorname{tr}(TZ) = \sum_{j=1}^m \sum_{i=1}^l T_{ji} Z_{ij}.
+\]
+因此存在唯一的 $Z_w \in M^l_m(\mathbf{C})$，使得对每个 $T$ 都有 $R_w(T) = \operatorname{tr}(T Z_w)$。事实上，在矩阵单位 $E_{ji}$ 上取值即迫使 $(Z_w)_{ij} = R_w(E_{ji})$。由于矩阵单位构成一组基，这些元素就足以确定 $Z_w$。
+\end{remark}
+
+\begin{proposition}[迹等式]
+在本书余下部分，对每个正整数 $d$ 记 $[d] = \{1, \dots, d\}$。对正整数 $l, m, n, r$，整数 $r$ 对 $(l, m, n)$ 是容许的，当且仅当存在族
+\[
+  X_u \in M^m_n(\mathbf{C}), \qquad
+  Y_v \in M^n_l(\mathbf{C}), \qquad
+  Z_w \in M^l_m(\mathbf{C})
+  \qquad (u, v, w \in [r])
+\]
+使得对所有 $u, v, w \in [r]$，
+\[
+  \operatorname{tr}(X_u Y_v Z_w) = \delta_{uvw} :=
+  \begin{cases}
+    1 & u = v = w, \\
+    0 & \text{其他情形}.
+  \end{cases}
+\]
+\end{proposition}
+
+\begin{proof}
+设 $(e_u)_{u \in [r]}$ 为 $\mathbf{C}^r$ 的标准基。给定如注记 0.9 中的 $P, Q, R$，令
+\[
+  X_u = P(e_u), \qquad Y_v = Q(e_v) \qquad (u, v \in [r]),
+\]
+并让 $Z_w$ 如该注记中那样表示 $R_w$。对每个 $u, v \in [r]$，$B$ 在 $(e_u, e_v)$ 处的值是单个矩阵
+\[
+  B(e_u, e_v) = P(e_u)Q(e_v) = X_u Y_v.
+\]
+把 $T = B(e_u, e_v)$ 代入 $R_w$ 的公式，得到
+\[
+  (R \circ B)(e_u, e_v)_w
+  = \operatorname{tr}\bigl(B(e_u, e_v) Z_w\bigr)
+  = \operatorname{tr}\bigl((X_u Y_v) Z_w\bigr).
+\]
+由于 $\mu_r(e_u, e_v)_w = \delta_{uvw}$，等式 $R \circ B = \mu_r$ 蕴含迹等式。
+
+反过来，给定满足迹等式的族，定义
+\[
+  P(x) = \sum_{u=1}^r x_u X_u, \qquad
+  Q(y) = \sum_{v=1}^r y_v Y_v, \qquad
+  R(T) = \bigl(\operatorname{tr}(T Z_w)\bigr)_{w \in [r]}.
+\]
+这些映射都是线性的。令 $B(x, y) = P(x)Q(y)$，同样的计算给出：对每一对基向量都有 $(R \circ B)(e_u, e_v) = \mu_r(e_u, e_v)$。两个映射都是双线性的，故它们在 $\mathbf{C}^r \times \mathbf{C}^r$ 上一致。
+\end{proof}
+
+\begin{remark}[坐标函数]
+固定正整数 $l, m, n, r$。给定如命题 0.10 中规模的三个族 $X, Y, Z$，按该命题充分性证明中的公式定义 $P, Q, R$。此处不假设迹等式。固定 $w \in [r]$。对 $x, y \in \mathbf{C}^r$，代入 $P(x)$ 与 $Q(y)$ 的展开式得到
+\[
+  R(P(x)Q(y))_w
+  = \operatorname{tr}\bigl(P(x)Q(y) Z_w\bigr)
+  = \sum_{u=1}^r \sum_{v=1}^r x_u y_v \operatorname{tr}(X_u Y_v Z_w).
+\]
+用矩阵元素表示，$x_u y_v$ 的系数是什么？固定 $u, v \in [r]$。对 $j \in [m]$，$X_u Y_v Z_w$ 的 $(j, j)$ 元为
+\[
+  \sum_{i=1}^l (X_u Y_v)_{ji} (Z_w)_{ij}.
+\]
+把每个加项中的第一个因子展开并对 $j$ 求和，即得所需的系数：
+\[
+  \operatorname{tr}(X_u Y_v Z_w)
+  = \sum_{j=1}^m \sum_{i=1}^l \sum_{k=1}^n (X_u)_{jk} (Y_v)_{ki} (Z_w)_{ij}.
+\]
+对于 $\mu_r$ 的分解，上述坐标函数必须等于 $x_w y_w$。因此该系数在 $u = v = w$ 时必须为 $1$，其他情形必须为 $0$。
+\end{remark}
+
+\begin{remark}
+回到例 0.3。在 $P(x)Q(y)$ 的九个元素中我们只保留了四个。能否简单地把 $x_5$ 与 $y_5$ 放入两个空位，就得到第五个逐坐标乘积？
+
+用下述公式定义 $P', Q' : \mathbf{C}^5 \to M^3_3(\mathbf{C})$：
+\[
+  P'(x) =
+  \begin{pmatrix}
+    x_1 & x_3 & x_5 \\
+    x_2 & 0 & 0 \\
+    0 & 0 & x_4
+  \end{pmatrix},
+  \qquad
+  Q'(y) =
+  \begin{pmatrix}
+    y_1 & y_2 & 0 \\
+    0 & 0 & y_3 \\
+    y_4 & y_5 & 0
+  \end{pmatrix}.
+\]
+对 $x, y \in \mathbf{C}^5$，项 $x_5 y_5$ 出现在位置 $(1, 2)$，而这个位置此前是被忽略的。但 $P'(x)$ 的第一行给出
+\[
+  (P'(x)Q'(y))_{12} = x_1 y_2 + x_5 y_5,
+  \qquad
+  (P'(x)Q'(y))_{11} = x_1 y_1 + x_5 y_4.
+\]
+能否用另一个线性映射从乘积中恢复 $x_5 y_5$？数对 $(e_1, e_2)$ 与 $(e_5, e_5)$ 都给出矩阵单位 $E_{12}$，而它们的逐坐标乘积分别是 $0$ 与 $e_5$。因此仅凭乘积矩阵的任何映射都无法恢复第五个坐标。
+\end{remark}
+
+\begin{remark}
+在例 0.3 中，两个混合项都出现在被我们忽略的元素中。如果每个输入坐标只放置一次，并且每个输出坐标都从单个元素读取，这种方式最多能获得多少个乘积？
+
+固定正整数 $d, r$。设 $x, y \in \mathbf{C}^r$。对 $u \in [r]$ 与 $i, j, k \in [d]$，把 $x_u$ 放在第一个 $d \times d$ 矩阵的位置 $(j, k)$、把 $y_u$ 放在第二个矩阵的位置 $(k, i)$，就会在乘积的位置 $(j, i)$ 产生 $x_u y_u$。因此一个三元组 $(i, j, k)$ 就确定了全部三个位置。问题在于：选取足够多的这类三元组，使得任何被选中的输出位置上都不出现混合项。在 §7 中我们将看到，仅这一构造就能达到问题 0.4 中的指数 $1/2$。
+\end{remark}
+
+\begin{example}[两个误差]
+在问题 0.5 中我们要求对每一对输入都精确相等。如果放宽这种相等，会发生什么？即使对于 $2 \times 2$ 矩阵，两种常见的逼近恒等矩阵的方式也可能产生出人意料的相互作用。
+
+由连续性，充分接近 $I_2$ 的矩阵其行列式非零。模 $2$ 同余于 $I_2$ 的整矩阵其行列式也非零，因为其行列式为奇数。那么，如果一个矩阵与 $I_2$ 之差是一个小矩阵与一个各元素均被大数整除的矩阵之和，我们还能断定该矩阵的秩为二吗？
+
+对正整数 $q$，令 $M = 2^q$，并考虑
+\[
+  I_2 =
+  \begin{pmatrix} 1 & M^{-1} \\ M & 1 \end{pmatrix}
+  + \begin{pmatrix} 0 & 0 \\ -M & 0 \end{pmatrix}
+  + \begin{pmatrix} 0 & -M^{-1} \\ 0 & 0 \end{pmatrix}.
+\]
+第一个矩阵的第二行是其第一行的 $M$ 倍，故该矩阵的秩为 $1$。第二个矩阵的每个元素都被 $M$ 整除，而第三个矩阵当 $q \to \infty$ 时趋于零。但元素 $M^{-1}$ 的分母为 $M$。这种分母的增长是必然的吗？我们在 §8 中回到这个问题。
+\end{example}
+
+\begin{remark}
+目前我们保留精确相等。在注记 0.11 中，当另外两个矩阵固定时，每个系数 $\operatorname{tr}(X_u Y_v Z_w)$ 对三个矩阵中的每一个都线性依赖。能否利用这种分别的线性性来一次性处理所有系数？在 §1 中，我们为每个指标位置指派一个向量空间并构造它们的张量积。我们将在定义 1.37 与命题 1.39 中回到这个问题。
+\end{remark}
+
+\begin{remark}[约定与依赖]
+我们假设读者具备大学本科的代数、分析、初等概率论与欧氏几何知识。指派给各指标位置的向量空间都是有限维的。我们用 $\ln$ 表示自然对数，并约定 $\log 0 = -\infty$。在熵求和中约定 $0 \log 0 = 0$。对 $g_n > 0$，断言 $f_n = o(g_n)$ 与 $f_n = O(g_n)$ 分别表示 $f_n / g_n$ 趋于零与有界。
+
+方括号引用标明外部假设的来源。凡引用这些假设之一的推导，都以此假设为条件。
+\end{remark}

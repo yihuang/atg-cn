@@ -1,0 +1,165 @@
+% ---------------------------------------------------------------------------
+%  preamble.tex — 版式与原版 Arithmetic Tensor Geometry (atg.pdf) 对齐
+%  纸张 489.6pt x 691.2pt (6.8in x 9.6in)，11pt book，双面，内侧 66.6pt / 外侧 61.2pt
+% ---------------------------------------------------------------------------
+
+\usepackage[
+  paperwidth=489.6bp, paperheight=691.2bp,
+  twoside,
+  inner=66.6bp, outer=61.2bp, textwidth=361.8bp,
+  top=67.2bp, textheight=561.6bp,
+  headheight=12bp, headsep=26.4bp, footskip=27.8bp
+]{geometry}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{fancyhdr}
+\usepackage{tocloft}
+
+% ---- 字体 ------------------------------------------------------------------
+% 正文中文用宋体（与 Computer Modern 衬线体搭配），西文与数学保持 Latin Modern / CM。
+\setCJKmainfont{Songti SC}[
+  BoldFont=Songti SC Bold,
+  ItalicFont=Songti SC,
+  ItalicFeatures={FakeSlant=0.18}
+]
+\setCJKsansfont{Hiragino Sans GB}
+\setCJKmonofont{Songti SC}
+
+% ---- 行距与缩进 ------------------------------------------------------------
+% 原版基线间距 14.5pt（11pt 字号），段首缩进约 14.7pt
+\linespread{1.0706}
+\setlength{\parindent}{14.76pt}
+\setlength{\parskip}{0pt}
+
+% ---- 颜色 ------------------------------------------------------------------
+\definecolor{coverbg}{HTML}{10243B}
+\definecolor{covercream}{HTML}{FFF9EB}
+\definecolor{covergold}{HTML}{EBC886}
+\definecolor{chaptergold}{HTML}{89572A}
+
+% ---- 页眉页脚 --------------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+% 偶数页（左页）：页码在左，书名在右
+\fancyhead[LE]{\thepage}
+\fancyhead[RE]{\raisebox{1.6pt}{\small 算术张量几何}}
+% 奇数页（右页）：节标题在左（小号斜体），页码在右
+\fancyhead[LO]{\small\itshape\rightmark}
+\fancyhead[RO]{\thepage}
+
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \fancyfoot[C]{\thepage}%
+}
+
+% 节标记写入页眉： "0. 限制问题"
+\renewcommand{\sectionmark}[1]{\markright{\thesection.\quad #1}}
+% 节标题中编号与标题的间隙（原版约 16.6pt）
+\makeatletter
+\renewcommand{\@seccntformat}[1]{\csname the#1\endcsname\hspace{0.16em}\quad}
+\makeatother
+
+% ---- 节编号：全书连续编号 0,1,2,...,17（不按章重置） ------------------------
+\renewcommand{\thesection}{\arabic{section}}
+
+% ---- 定理类环境（amsthm） --------------------------------------------------
+% 编号格式 section.number，如 0.1、0.2 ...
+\newtheoremstyle{atgdefinition}%
+  {9.7pt}% 上方间距
+  {9.7pt}% 下方间距
+  {\normalfont}% 正文字体
+  {0pt}% 首行缩进
+  {\bfseries}% 标题字体
+  {.}% 标题后标点
+  {5pt plus 1pt minus 1pt}% 标题后间距
+  {\thmnumber{#2}\hspace{1.15em}\thmname{#1}\thmnote{ \normalfont(#3)}}
+\newtheoremstyle{atgplain}%
+  {9.7pt}%
+  {9.7pt}%
+  {\normalfont\itshape}% 命题正文：与原版一致用斜体
+  {0pt}%
+  {\bfseries}%
+  {.}%
+  {5pt plus 1pt minus 1pt}%
+  {\thmnumber{#2}\hspace{1.15em}\thmname{#1}\thmnote{ \normalfont(#3)}}
+
+% 共享计数器，按节重置
+\theoremstyle{atgdefinition}
+\newtheorem{atgitem}{}[section]
+\newtheorem{observation}[atgitem]{观察}
+\newtheorem{remark}[atgitem]{注记}
+\newtheorem{example}[atgitem]{例}
+\newtheorem{problem}[atgitem]{问题}
+\theoremstyle{atgplain}
+\newtheorem{proposition}[atgitem]{命题}
+\theoremstyle{atgdefinition}
+\renewcommand{\theatgitem}{\thesection.\arabic{atgitem}}
+
+% 证明环境：沿用 amsthm 的 proof（标签斜体、正文正体、末尾 \square），仅改为中文
+\renewcommand{\proofname}{证明}
+
+% ---- 目录样式（tocloft） ---------------------------------------------------
+\renewcommand{\cftchapfont}{\bfseries}
+\renewcommand{\cftchappagefont}{\bfseries}
+\renewcommand{\cftchapleader}{\hfill}
+\setlength{\cftbeforechapskip}{6.9pt}
+\setlength{\cftbeforesecskip}{0pt}
+\setlength{\cftsecindent}{10.9pt}
+\setlength{\cftsecnumwidth}{21.4pt}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\setlength{\cftparskip}{0pt}
+
+% ---- 组件：封面、目录、章首页 ----------------------------------------------
+\input{tex/cover}
+
+\makeatletter
+% 自定义目录页：标题 "目录" 置于左上（\Large\bfseries），条目从标题下方约 28pt 开始
+\newcommand{\atgtoc}{%
+  \clearpage
+  \thispagestyle{plain}%
+  \kern1.4bp
+  \noindent{\Large\bfseries 目录}\par
+  \vspace{3.9pt}%
+  \@starttoc{toc}%
+  \clearpage
+}
+
+% 章首页的节列表条目：\atgsectionentry{0}{限制问题}{sec:0}
+\newcommand{\atgsectionentry}[3]{%
+  \makebox[329.3bp][l]{\makebox[27.3bp][l]{\S#1}#2\hfill\pageref{#3}}\par
+}
+
+% 章首页：\atgchapter{第一章}{张量几何}{节列表}
+\newcommand{\atgchapter}[3]{%
+  \clearpage
+  \addcontentsline{toc}{chapter}{#1\hspace{12.5pt}#2}%
+  \thispagestyle{empty}%
+  \begin{tikzpicture}[remember picture, overlay]
+    % 章号（小号，居中）
+    \node[anchor=base, inner sep=0]
+      at ([xshift=244.8bp, yshift=-134.4bp]current page.north west)
+      {\fontsize{12}{14.5}\selectfont 第一章};
+    % 章标题（\Huge 大小，居中）
+    \node[anchor=base, inner sep=0]
+      at ([xshift=244.8bp, yshift=-181.85bp]current page.north west)
+      {\fontsize{24.88}{29.2}\selectfont #2};
+    % 小号 Tr 三角网格
+    \node[anchor=north west, inner sep=0]
+      at ([xshift=195bp, yshift=-282bp]current page.north west)
+      {\includegraphics[width=105bp]{assets/chapter-lattice.pdf}};
+    % 节列表
+    \node[anchor=north west, inner sep=0, align=left]
+      at ([xshift=83.2bp, yshift=-467.2bp]current page.north west)
+      {\fontsize{10.95}{17.56}\selectfont #3};
+  \end{tikzpicture}%
+  \clearpage
+}
+\makeatother
