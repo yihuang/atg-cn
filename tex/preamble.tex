@@ -47,6 +47,12 @@
 \definecolor{covergold}{HTML}{EBC886}
 \definecolor{chaptergold}{HTML}{895724}
 
+% ---- 字距（用于章号与页眉书名，对应原版 small caps 的舒展感）-----------------
+\ExplSyntaxOn
+\NewDocumentCommand{\atgtrack}{m}
+  { \tl_map_inline:nn {#1} { ##1 \kern 0.12em } \unskip }
+\ExplSyntaxOff
+
 % ---- 页眉页脚 --------------------------------------------------------------
 \pagestyle{fancy}
 \fancyhf{}
@@ -54,9 +60,9 @@
 \renewcommand{\footrulewidth}{0pt}
 % 偶数页（左页）：页码在左，书名在右
 \fancyhead[LE]{\thepage}
-\fancyhead[RE]{\raisebox{1.6pt}{\small 算术张量几何}}
+\fancyhead[RE]{\raisebox{1.7pt}{\fontsize{10}{12}\selectfont\atgtrack{算术张量几何}}}
 % 奇数页（右页）：节标题在左（小号斜体），页码在右
-\fancyhead[LO]{\small\itshape\rightmark}
+\fancyhead[LO]{\fontsize{10}{12}\selectfont\rightmark}
 \fancyhead[RO]{\thepage}
 
 \fancypagestyle{plain}{%
@@ -155,11 +161,11 @@
     % 章号（小号，居中）
     \node[anchor=base, inner sep=0]
       at ([xshift=244.8bp, yshift=-134.4bp]current page.north west)
-      {\fontsize{12}{14.5}\selectfont 第一章};
+      {\fontsize{11.96}{14.5}\selectfont\textcolor{chaptergold}{\atgtrack{#1}}};
     % 章标题（\Huge 大小，居中）
     \node[anchor=base, inner sep=0]
       at ([xshift=244.8bp, yshift=-181.85bp]current page.north west)
-      {\fontsize{24.88}{29.2}\selectfont #2};
+      {\fontsize{24.88}{29.2}\selectfont\textcolor{coverbg}{#2}};
     % 小号 Tr 三角网格
     \node[anchor=north west, inner sep=0]
       at ([xshift=195bp, yshift=-282bp]current page.north west)
