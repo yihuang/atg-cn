@@ -38,9 +38,9 @@
 
 ```bash
 make assets    # 从 atg.pdf 提取矢量装饰（已随仓库提交，一般无需运行）
-make pdf       # 用 latexmk + XeLaTeX 生成 build/atg-zh.pdf
+make pdf       # 用 latexmk + XeLaTeX 在根目录生成 atg-zh.pdf（中间文件留在 build/）
 make extract   # 从 atg.pdf 抽取英文原文到 src/en/
-make clean     # 清理 build/
+make clean     # 清理 build/ 与 atg-zh.pdf
 ```
 
 依赖：TeX Live（`xelatex`、`latexmk`、`ctex`/`xeCJK`、`tikz`、`tocloft`、`fancyhdr`、`amsthm`）与系统字体 *Songti SC*（macOS 自带）；`make extract` / `make assets` 需要 `uv`。
