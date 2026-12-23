@@ -1,0 +1,147 @@
+% ---------------------------------------------------------------------------
+%  §8 具双界的行列式（A determinant with two bounds）
+% ---------------------------------------------------------------------------
+\section{具双界的行列式}\label{sec:8}
+
+\begin{remark}
+\label{item:8.1}
+在\atgsecref{0} 中，一个秩为一的矩阵与 $I_2$ 之差是一个被 $2^q$ 整除的矩阵与一个范数为 $2^{-q}$ 的矩阵之和。能否在保持分母固定的同时使两种误差都可忽略？如果只有小误差，问题涉及按范数逼近。如果只有可整除误差，问题涉及同余。为比较二者，我们必须首先对二者使用同一套坐标。
+\end{remark}
+
+\begin{definition}[坐标与整性]
+\label{item:8.2}
+固定有限非空集 $S$ 上的复格式 $V$。对每个 $s \in S$，置 $d_s = \dim V_s$，并选取 $V_s$ 的一组有序基 $B_s = (e_{s,i})_{i \in [d_s]}$。记 $B = (B_s)_s$ 与 $I = \prod_s [d_s]$。由\atgref{定理}{1.9}给出坐标同构
+\[
+  c_B : V^{\otimes} \longrightarrow \mathbf{C}^I,
+  \qquad
+  \sum_{i \in I} T_i \bigotimes_s e_{s,i_s}
+  \longmapsto (T_i)_{i \in I}.
+\]
+张量 $T \in V^{\otimes}$ 相对于 $B$ 是整的，如果 $c_B(T) \in \mathbf{Z}^I$。本部分中，我们对所考虑的每个空间只指定一次基，并对乘积与直和使用诱导基。
+\end{definition}
+
+\begin{example}
+\label{item:8.3}
+设 $S = \{s\}$、$V_s = \mathbf{C}$ 且 $T = 1$。相对于基 $(1)$，坐标为 $1$。相对于基 $(2)$，它为 $1/2$。因此，在 $T$ 固定时，整性可以在换基下改变。
+\end{example}
+
+\begin{definition}[Frobenius 范数]
+\label{item:8.4}
+设 $V$ 为具有有序局部基 $B$、坐标映射 $c_B$ 与指标集 $I$ 的复格式，如\atgref{定义}{8.2} 中所示。定义 Frobenius 范数为
+\[
+  \|\cdot\|_F : V^{\otimes} \longrightarrow [0, \infty),
+  \qquad
+  T \longmapsto
+  \left(\sum_{i \in I} |c_B(T)_i|^2\right)^{1/2}.
+\]
+对 $B, Y \in V^{\otimes}$ 且 $Y \neq 0$，$B$ 作为 $Y$ 的逼近的相对误差为 $\|Y - B\|_F/\|Y\|_F$。
+\end{definition}
+
+\begin{remark}
+\label{item:8.5}
+对 $S$ 上的复格式 $V, W$，选取局部基并令 $T \in V^{\otimes}$、$U \in W^{\otimes}$。在诱导基下展平只会置换条目，因此保持 Frobenius 范数。由\atgsecref{1} 的乘积法则，
+\[
+  \|TU\|_F^2
+  = \sum_{i,j} |T_i|^2 |U_j|^2
+  = \|T\|_F^2 \|U\|_F^2.
+\]
+若 $Y = \prod_{\nu=1}^m D_{I_\nu}(d_\nu)$ 在其定义基下，则 $\prod_\nu [d_\nu]$ 中的每个元组给出一个等于一的系数。不同的指派至少在一个因子上不同，故 $\|Y\|_F^2 = \prod_\nu d_\nu$。
+\end{remark}
+
+\begin{definition}[双误差分解]
+\label{item:8.6}
+固定 $S$ 上具有局部基 $B$ 的复格式 $V$。设 $Y \in V^{\otimes} \setminus \{0\}$ 相对于 $B$ 是整的。固定整数 $b \ge 0$、$q \ge 1$ 与实数 $\varepsilon \ge 0$。$Y$ 的带参数 $(b, q, \varepsilon)$ 的双误差分解是一个三元组 $(Z, G, L) \in (V^{\otimes})^3$，在这些坐标下满足
+\[
+  Y = Z + G + L,
+  \qquad
+  Z_i \in 2^{-b}\mathbf{Z},
+  \qquad
+  G_i \in 2^q\mathbf{Z},
+  \qquad
+  \|L\|_F \le \varepsilon \|Y\|_F.
+\]
+称 $Z$ 为逼近元，$G$ 为可整除误差，$L$ 为范数误差。这里对任意整数 $a$，$2^a\mathbf{Z} = \{2^a z : z \in \mathbf{Z}\}$。
+\end{definition}
+
+\begin{remark}
+\label{item:8.7}
+对\atgref{定义}{8.6} 中的任意分解 $(Z, G, L)$，在群 $2^{-b}\mathbf{Z}$ 中作减法给出 $L_i \in 2^{-b}\mathbf{Z}$。这里不假设对 $\|G\|_F$ 有任何界。特别地，小的 $\varepsilon$ 保证 $Z + G$ 接近 $Y$，但它本身并不给出对 $\|Y - Z\|_F$ 的界。
+
+对目标 $Y = I_r$（$r \ge 1$），先假设 $G = 0$。那么按此范数对 $I_r$ 的逼近控制 $Z$ 的核。若 $L = 0$ 且 $b = 0$，模二约化直接给出秩界。在一般情形，核论证适用于 $Z + G$，而所需结论涉及 $Z$。为从前者过渡到后者，考虑 $Z + G$ 的一个最大阶非零子式。$Z$ 的低秩迫使在每个存活的子式项中，它的许多行必定来自 $G$。于是我们想要界住的亏缺本身就蕴含某个非零数的可整除性，而我们可以估计该数的绝对值。
+\end{remark}
+
+\begin{theorem}
+\label{item:8.8}
+设 $Y$ 为 $S$ 上在其定义基下的网络。固定 $Y$ 的一个带参数 $(b, q, \varepsilon)$ 的双误差分解 $(Z, G, L)$，且 $\varepsilon < 1$。对任意割 $A \mid (S \setminus A)$，置 $r = r_A(Y)$。则
+\[
+  r_A(Z)
+  \ge (1 - \varepsilon^2) r\,
+  \frac{q - \log(1 + \varepsilon/\sqrt{1 - \varepsilon^2})}{q + b}.
+\]
+\end{theorem}
+
+\begin{proof}
+沿给定割展平每个张量。由\atgref{注记}{2.9}，$Y$ 的非零元素位于 $k$ 个大小为 $r$ 的单位块中，这些块的单元格集合两两不交。特别地 $\|Y\|_F^2 = kr$。若 $L_j$ 是 $L$ 到第 $j$ 个块的限制，则
+\[
+  \sum_{j=1}^k \|L_j\|_F^2
+  \le \|L\|_F^2
+  \le k\varepsilon^2 r.
+\]
+选取 $j$ 使 $\|L_j\|_F \le \varepsilon\sqrt r$。把四个矩阵都限制到相应的行与列保持其元素条件，并且不会增大 $Z$ 的秩。只需对这个块证明该界。我们仍用字母 $Z, G, L$ 表示这些子矩阵，于是 $I_r = Z + G + L$。
+
+置 $B = I_r - L$、$s = \operatorname{rank} B$、$R = \operatorname{rank} Z$。映射 $L$ 在 $\ker B$ 上是恒等映射。把这个核的一组标准正交基扩充为整个空间的一组标准正交基。由 $L^*L$ 的迹在正交变换下的不变性，像向量长度平方之和为 $\|L\|_F^2$。$r - s$ 个核向量各贡献一。因此 $r - s \le \|L\|_F^2 \le \varepsilon^2 r$，即
+\[
+  s \ge (1 - \varepsilon^2)r > 0.
+\]
+选取 $B$ 的一个非奇异 $s \times s$ 子矩阵 $C$。由于 $B = Z + G$，按行的多线性把 $\det C$ 展开为若干行列式之和，其中每一行取自 $Z$ 或 $G$ 的相应子矩阵。若有 $j > R$ 行来自 $Z$，这些行线性相关，该行列式为零。在任何其他项中，从 $Z$ 的 $j$ 行各提出因子 $2^{-b}$，从 $G$ 的 $s - j$ 行各提出因子 $2^q$。剩余矩阵是整的，因此该项属于 $2^{qs - (q+b)j}\mathbf{Z}$。由于 $j \le R$ 且 $b + q > 0$，每个存活的项都属于 $2^{qs - (q+b)R}\mathbf{Z}$。该行列式非零。因此即使指数为负，其绝对值也至少是该群的正生成元。我们得到
+\[
+  2^{qs - (q+b)R}
+  \le |\det C|
+  \le \bigl(\|C\|_F/\sqrt{s}\bigr)^s
+  \le \bigl(1 + \varepsilon\sqrt{r/s}\bigr)^s.
+\]
+中间的界通过用行长的乘积界住体积，并对行长的平方应用算术--几何平均不等式得到。限制后的恒等矩阵范数至多为 $\sqrt{s}$，由此得到最后一步。取对数得到
+\[
+  (q + b)R \ge s\bigl(q - \log(1 + \varepsilon\sqrt{r/s})\bigr).
+\]
+由于 $r/s \le (1 - \varepsilon^2)^{-1}$，括号内至少为命题中的分子。若该分子为正，代入 $s$ 的下界。否则 $R \ge 0$ 就足够。
+\end{proof}
+
+\begin{remark}[对分母的依赖]
+\label{item:8.9}
+该秩估计也可以反方向阅读。若逼近元的秩很小，必须允许多细的二进网格？为使问题不依赖于核的任何基选择，我们始终保留恒等目标与标准坐标基。
+\end{remark}
+
+\begin{example}
+\label{item:8.10}
+固定整数 $r \ge 2$ 与 $q \ge 1$。对 $M = 2^q$，置 $Z_{ij} = M^{i-j}$，$1 \le i, j \le r$。这个外积的秩为一。定义 $G_{ij} = -Z_{ij}\mathbf{1}_{i>j}$ 与 $L_{ij} = -Z_{ij}\mathbf{1}_{i<j}$。于是 $I_r = Z + G + L$ 且 $G_{ij} \in 2^q\mathbf{Z}$。则
+\[
+  \|L\|_F^2
+  = \sum_{j=1}^{r-1} (r - j) M^{-2j}
+  \le r/(M^2 - 1).
+\]
+元素 $Z_{1r} = 2^{-(r-1)q}$ 表明对这个 $Z$ 可行的最小 $b$ 为 $(r - 1)q$。取 $\varepsilon = (M^2 - 1)^{-1/2}$ 给出 $q/(q + b) = 1/r$。因此由\atgref{定理}{8.8}，下界当 $q \to \infty$ 时对固定的 $r$ 趋于一。
+\end{example}
+
+\begin{corollary}
+\label{item:8.11}
+固定 $r \ge 2$ 与 $1 \le R < r$。假设对每个整数 $n \ge 1$，$I_r$ 都有一个带参数 $(b_n, q_n, \varepsilon_n)$ 的双误差分解 $(Z_n, G_n, L_n)$，且 $\operatorname{rank} Z_n \le R$。若 $\varepsilon_n \to 0$，则
+\[
+  \liminf_{n \to \infty} \frac{b_n}{q_n} \ge \frac{r}{R} - 1.
+\]
+当 $R = 1$ 时等号可以达到。
+\end{corollary}
+
+\begin{proof}
+对充分大的 $n$，置 $c_n = \log(1 + \varepsilon_n/\sqrt{1 - \varepsilon_n^2})$。重排\atgref{定理}{8.8} 得到
+\[
+  1 + \frac{b_n}{q_n}
+  \ge \frac{r}{R}(1 - \varepsilon_n^2)(1 - c_n/q_n).
+\]
+由于 $q_n \ge 1$ 且 $c_n \to 0$，右端趋于 $r/R$。在\atgref{例}{8.10} 中取 $q_n = n$ 即证明关于等号的断言。
+\end{proof}
+
+\begin{remark}
+\label{item:8.12}
+该例子只涉及两个因子。对于三个或更多因子，每个割仍给出必要条件，但\atgref{例}{2.10} 表明这些秩合在一起仍可能无法区分两个张量。因此，即使在每个割上对分母做了尖锐的分析，对于具有不同大割的张量之和会发生什么，仍未得到解答。
+\end{remark}

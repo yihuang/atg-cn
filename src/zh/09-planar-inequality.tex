@@ -1,0 +1,141 @@
+% ---------------------------------------------------------------------------
+%  §9 平面不等式（The planar inequality）
+% ---------------------------------------------------------------------------
+\section{平面不等式}\label{sec:9}
+
+\begin{remark}
+\label{item:9.1}
+本节始终假定外部\atgref{假设}{6.3}。固定由互不相同的点构成的非空有限集 $S \subset \mathbf{R}^2$。每个张量都放置在这些点上，必要时插入未使用位点。\atgref{定理}{8.8} 不需要关于谱点的任何假设。这里为什么要引入它们？从割导出的对 $J(Z)$ 的估计仍会遇到\atgsecref{4} 中的直和障碍。为对限制之和给出上界，我们需要一个能一致地应用\atgref{命题}{5.4} 的量。
+\end{remark}
+
+\begin{definition}[平面上确界]
+\label{item:9.2}
+对 $S$ 上的每个复格式 $V$，定义平面上确界 $P : V^{\otimes} \to \mathbf{R} \cup \{-\infty\}$ 为
+\[
+  P(T) = \sup_H H(T),
+\]
+其中 $H$ 取遍\atgsecref{6} 中的所有相容平面族。置 $P(0) = -\infty$。记 $D = \operatorname{diam} S = \max_{s,t \in S}|s-t|$，以及 $N = \prod_s \dim V_s$ 为给定格式的条目数。
+\end{definition}
+
+\begin{proposition}
+\label{item:9.3}
+设 $V$ 为 $S$ 上的复格式，$0 \neq T \in V^{\otimes}$。取 $N = \prod_s \dim V_s$，有 $0 \le P(T) \le D\log N$。对 $S$ 上的任意非零张量 $U, W$ 与正整数 $n$，
+\[
+  P(UW) \le P(U) + P(W),
+  \qquad
+  P(T^{\otimes n}) = nP(T).
+\]
+对网络 $Y$，$P(Y) = w(Y)$。对 $m \ge 1$ 与 $Z_1, \dots, Z_m \in V^{\otimes}$，置 $Z = \sum_{i=1}^m Z_i$。若对权重至多为 $c$ 的网络 $Y_i$ 有 $Z_i \preceq Y_i$，则
+\[
+  P(Z) \le c + \Delta(S)\log m.
+\]
+\end{proposition}
+
+\begin{proof}
+每个谱点在非零张量上至少取一。由\atgref{命题}{6.5}，把所有因子移到 $S$ 的单个点处给出零值，并使 $H$ 的变化至多为 $D\sum_s\log\dim V_s$。这个界与 $H$ 无关。对乘积，取 $H(U)+H(W)$ 的上确界，并分别界住两项。对幂，表达式为 $nH(T)$，故上确界恰为 $nP(T)$。所有族在 $Y$ 上给出相同的值。最后每个 $H(Z_i) \le H(Y_i) \le c$。在取上确界之前应用\atgref{命题}{5.4}。若 $S$ 为单点集，断言由单点规则得到。
+\end{proof}
+
+\begin{remark}[算术输入]
+\label{item:9.4}
+取如\atgref{定义}{8.6} 中的分解 $Y = Z + G + L$，其目标为在其定义基下的网络。我们想要 $P(Z)$ 的下界。把和不等式应用于该分解只能界住三个值的最大值。特别地，由相互限制，$Y$ 的一个小的非零标量倍数仍然具有值 $w(Y)$。因此必须使用某种算术假设。
+\end{remark}
+
+\begin{definition}[误差参数]
+\label{item:9.5}
+设 $V$ 为 $S$ 上的复格式。给定网络 $Y \in V^{\otimes}$ 在其定义基下带参数 $(b, q, \varepsilon)$ 的双误差分解 $(Z, G, L)$，置
+\[
+  \alpha = \log(1 + 3\varepsilon),
+  \qquad
+  \beta = \frac{b}{b + q},
+  \qquad
+  \theta = 1 - \alpha - \beta,
+  \qquad
+  w = w(Y).
+\]
+对 $U \in V^{\otimes}$，置 $K_U = \max(0, P(U) - w)$，特别地 $K_0 = 0$。
+\end{definition}
+
+\begin{remark}
+\label{item:9.6}
+当 $\theta > 0$ 时，三元组 $(\theta, \alpha, \beta)$ 是概率向量。下面的熵是\atgsecref{6} 中定义的函数。范数衰减的阈值 $\alpha$ 与整除性增长的阈值 $\beta$ 将在\atgsecref{10} 中由初等估计推出。那些估计不足以保证下面的输入。
+\end{remark}
+
+\begin{hypothesis}[精细比较，AT，定理 8.1]
+\label{item:9.7}
+对 $S$ 上的每个网络 $Y$ 以及\atgref{定义}{9.5} 中满足 $\theta > 0$ 的双误差分解 $(Z, G, L)$，假设
+\[
+  \theta\bigl(w - P(Z)\bigr)
+  \le \alpha K_L + \beta K_G + \Delta(S)h(\theta, \alpha, \beta).
+\]
+\end{hypothesis}
+
+\begin{theorem}[平面双误差界]
+\label{item:9.8}
+假定外部\atgref{假设}{9.7} 成立。设 $Y$ 为在其定义基下具有 $N$ 个坐标的网络。对\atgref{定义}{9.5} 中满足 $\theta > 0$ 的每个双误差分解 $(Z, G, L)$，有 $Z \neq 0$ 且
+\[
+  P(Z) \ge \theta w - (\alpha + \beta)D\log N - \Delta(S)\log 3.
+\]
+\end{theorem}
+
+\begin{proof}
+由于 $\theta > 0$，有 $\log(1 + 3\varepsilon) < 1$，故 $\varepsilon < 1/3$。若 $Z = 0$，则 $Y$ 的每个单位元素与 $G$ 的对应偶数元素之差至少为一。对平方求和给出 $\|L\|_F^2 \ge \|Y\|_F^2$，矛盾。
+
+由\atgref{命题}{9.3}，$P(Z) \ge 0$ 且 $K_L, K_G \le D\log N$。如\atgsecref{6} 中那样与均匀分布比较，得到 $h(\theta, \alpha, \beta) \le \log 3$。重排外部\atgref{假设}{9.7} 即得
+\[
+  P(Z) \ge \theta P(Z) \ge \theta w - \alpha K_L - \beta K_G - \Delta(S)\log 3.
+\]
+代入即证断言。
+\end{proof}
+
+\begin{corollary}
+\label{item:9.9}
+假定外部\atgref{假设}{9.7} 成立。固定 $S$ 上的网络 $Y$。对每个 $n \ge 1$，假设 $Y^{\otimes n} = Z_n + G_n + L_n$ 是如\atgref{定义}{8.6} 中的分解，且 $\varepsilon_n \to 0$、$b_n/q_n \to 0$。则
+\[
+  \liminf_{n \to \infty} n^{-1}P(Z_n) \ge w(Y).
+\]
+若 $Z_n$ 是 $2^{o(n)}$ 个权重至多为 $c_n$ 的网络限制之和，则
+\[
+  \liminf_{n \to \infty} \frac{c_n}{n} \ge w(Y).
+\]
+\end{corollary}
+
+\begin{proof}
+这些假设蕴含 $\alpha_n, \beta_n \to 0$，故最终 $\theta_n > 0$。该幂的权重为 $nw(Y)$，条目数为 $N^n$。把\atgref{定理}{9.8} 除以 $n$ 得到
+\[
+  \frac{P(Z_n)}{n}
+  \ge \theta_n w(Y)
+  - (\alpha_n + \beta_n)D\log N
+  - \frac{\Delta(S)\log 3}{n}.
+\]
+右端趋于 $w(Y)$。
+
+对 $m_n$ 个直和项，\atgref{命题}{9.3} 给出 $P(Z_n) \le c_n + \Delta(S)\log m_n$。最后一项为 $o(n)$。
+\end{proof}
+
+\begin{remark}
+\label{item:9.10}
+假定外部\atgref{假设}{9.7} 成立。设 $Y$ 为在其定义基下的网络，$Z$ 为同一空间中的整张量，且逐元素有 $Z \equiv Y \pmod 2$。幂的每个系数都是系数之积，所以 $Y^{\otimes n} - Z^{\otimes n}$ 的元素为偶数。把这个差取作 $G_n$，并令 $L_n = 0$、$b_n = 0$、$q_n = 1$。由\atgref{推论}{9.9} 与 $P(Z^{\otimes n}) = nP(Z)$，我们得到 $P(Z) \ge w(Y)$。固定的相对范数误差不必在取幂下保持。对 $Z = (1 + \eta)Y$（$\eta > 0$），它变为 $(1 + \eta)^n - 1$。
+\end{remark}
+
+\begin{remark}[有限重数]
+\label{item:9.11}
+保留关于 $S, Y$ 以及\atgref{推论}{9.9} 中分解的假设，但去掉两个极限假设。假设 $Z_n$ 是 $m_n \ge 1$ 个网络限制之和，每个限制的权重至多为 $c_n$。误差与直和项个数如何影响给定 $n$ 处的界？对 $t_n = \alpha_n + \beta_n < 1$，证明给出
+\[
+  \frac{c_n}{n}
+  \ge w(Y) - t_n\bigl(w(Y) + D\log N\bigr)
+  - \frac{\Delta(S)\log(3m_n)}{n}.
+\]
+因此若 $\limsup t_n \le t < 1$ 且 $\limsup n^{-1}\log m_n \le \rho$，下极限至少为 $w(Y) - t(w(Y) + D\log N) - \rho\Delta(S)$。对单位等边三角形上的单个二值对角张量，该表达式变为
+\[
+  \frac{3}{2} - \frac{9}{2}t - \frac{3}{2}\rho.
+\]
+$t$ 的系数涉及整个环境张量空间的对数维数，而 $\rho$ 的系数只涉及宽度。特别地，两种损失不能互换。
+\end{remark}
+
+\begin{example}
+\label{item:9.12}
+在\atgref{注记}{9.11} 中固定位点 $S$ 与网络 $Y$，并取 $m_n = n^3$、$b_n = n$、$q_n = n^2$、$\varepsilon_n = 1/n$。则 $t_n = O(1/n)$，故把有限估计乘以 $n$ 就把总损失界在 $3\Delta(S)\log n + O(1)$。若改为 $Z_n$ 为整的且模二同余于 $Y^{\otimes n}$，则对每个固定的 $n$ 应用同余论证。它给出 $P(Z_n) \ge nw(Y)$，故由\atgref{命题}{9.3} 有
+\[
+  nw(Y) - c_n \le 3\Delta(S)\log n.
+\]
+\end{example}

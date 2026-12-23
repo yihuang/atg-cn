@@ -1,0 +1,110 @@
+% ---------------------------------------------------------------------------
+%  §10 模比较（Modular comparison）
+% ---------------------------------------------------------------------------
+\section{模比较}\label{sec:10}
+
+\begin{remark}
+\label{item:10.1}
+考虑带参数 $(b, q, \varepsilon)$ 的双误差分解 $Y = Z + G + L$。常数 $\alpha = \log(1 + 3\varepsilon)$ 与 $\beta = b/(q + b)$ 来自两种不同的展开。为看出为何二者都需要，注意 $\|Z + G\|_F$ 被 $\|Y\|_F$ 控制，而 $\|Z\|_F + \|G\|_F$ 可能任意大。我们必须首先分离出含有许多 $L$ 因子的项，同时又不把 $Z$ 与 $G$ 分开。
+\end{remark}
+
+\begin{proposition}[两个尾部估计]
+\label{item:10.2}
+设 $Y = Z + G + L$ 满足\atgref{定义}{8.6}，参数为 $(b, q, \varepsilon)$，并置 $\alpha = \log(1 + 3\varepsilon)$。固定整数 $n \ge 1$ 与实数 $0 \le \ell, u \le 1$。记 $B = Z + G$。在 $(B + L)^{\otimes n}$ 中，含有超过 $\ell n$ 个 $L$ 因子的项之和的范数至多为
+\[
+  2^{-n(\ell - \alpha)}\|Y\|_F^n.
+\]
+把每个剩余的 $B$ 展开后，含有超过 $un$ 个 $G$ 因子的项之和的元素属于 $2^{\lceil n((q+b)u - b)\rceil}\mathbf{Z}$。
+\end{proposition}
+
+\begin{proof}
+有 $\binom{n}{j}$ 个含 $j$ 个 $L$ 副本的项，每项的范数为 $\|B\|_F^{n-j}\|L\|_F^j$。对 $j > \ell n$，因子 $2^{j - \ell n}$ 至少为一。插入它便可以对整个二项式展开求和：
+\[
+  \sum_{j > \ell n} \binom{n}{j}
+    \|B\|_F^{n-j}\|L\|_F^j
+  \le 2^{-\ell n}\bigl(\|B\|_F + 2\|L\|_F\bigr)^n
+  \le 2^{-\ell n}(1 + 3\varepsilon)^n\|Y\|_F^n.
+\]
+最后一个不等式由 $B = Y - L$ 得到。对第二个断言，$j$ 个 $G$ 因子给出指数至少为 $qj - b(n - j)$，因为所有其他元素都属于 $2^{-b}\mathbf{Z}$。加法保持所得公共整除性。
+\end{proof}
+
+\begin{remark}
+\label{item:10.3}
+在\atgref{命题}{10.2} 中，当 $\ell > \alpha$ 时第一个界相对于 $\|Y\|_F^n$ 衰减。当 $u > \beta = b/(q + b)$ 时第二个指数线性增长。恰好当 $\theta = 1 - \alpha - \beta > 0$ 时，可以同时选取二者并使 $\ell + u < 1$。作这样的选择并丢弃两个尾部。每个存活的项至少有 $(1 - \ell - u)n$ 个 $Z$ 因子。对三个字母的给定相对频率 $p$，至多有 $2^{nh(p)}$ 个词，因为在以概率 $p$ 独立抽取时，每个这样的词的概率为 $2^{-nh(p)}$。
+\end{remark}
+
+\begin{remark}[具指定精度的阶]
+\label{item:10.4}
+在复合之下，固定的衰减指数是不够的。如果下一个线性映射把某个元素乘以 $2^{an}$，它就能抹去大小为 $an$ 的误差指数。类似地，分母 $2^{an}$ 能抹去同样多的整除性。因此内部逼近必须允许在外层映射固定之后再选择其速率。
+\end{remark}
+
+\begin{definition}[模比较]
+\label{item:10.5}
+二进有理数是 $\mathbf{Z}[1/2] = \{m/2^j : m \in \mathbf{Z},\ j \ge 0\}$ 的元素。如果一个张量或线性映射在指定基下的坐标或矩阵元素都是二进有理数，就称它为二进的。
+
+设 $V, W$ 为 $S$ 上的复格式。对二进张量 $X \in V^{\otimes}$ 与 $Y \in W^{\otimes}$，若对每个实数 $\delta > 0$ 与整数 $c > 0$，都存在 $C \ge 0$ 与整数 $n_0 \ge 1$，具有如下性质，则记 $X \preceq_M Y$。对每个整数 $n \ge n_0$，存在整数 $1 \le m \le 2^{\delta n}$、一族二进映射
+\[
+  A_s : \bigoplus_{j=1}^m W_s^{\otimes n} \longrightarrow V_s^{\otimes n}
+  \qquad (s \in S)
+\]
+以及张量 $G_n, L_n \in (V^{\otimes n})^{\otimes}$，满足
+\[
+  X^{\otimes n}
+  = A^{\otimes}\left(\bigoplus_{j=1}^m Y^{\otimes n}\right)
+  + G_n + L_n.
+\]
+每个 $A_s$ 的每个矩阵元素的绝对值与既约分母都至多为 $2^{Cn}$。对每个坐标 $i$，有 $(G_n)_i \in 2^{cn}\mathbf{Z}$ 且 $|(L_n)_i| \le 2^{-cn}$。
+\end{definition}
+
+\begin{proposition}
+\label{item:10.6}
+设 $U, V, W$ 为 $S$ 上具有固定基的复格式。对二进张量 $X \in U^{\otimes}$、$Y \in V^{\otimes}$、$Z \in W^{\otimes}$，关系 $X \preceq_M Y$ 与 $Y \preceq_M Z$ 蕴含 $X \preceq_M Z$。
+\end{proposition}
+
+\begin{proof}
+固定 $\delta > 0$ 与正整数 $c$。给定 $X \preceq_M Y \preceq_M Z$，在 $(\delta/2, c + 1)$ 处选取外层比较。固定其界 $C$，并用 $k$ 记位点数。有 $m$ 个外层副本时，由\atgref{定义}{1.24} 的包含映射，在 $m$ 个内层误差副本的直和中，至多有 $m\prod_{s\in S}(\dim V_s)^n$ 个可能非零的输入坐标。因此每个输出元素至多对 $2^{An}$ 个乘积求和，其中 $A = \delta/2 + \sum_s\log\max(1, \dim V_s)$。每个乘积包含 $k$ 个映射元素。
+
+整除指数的损失至多为 $kCn$，因为分母都是二的幂。绝对值的放大至多为 $2^{(A+kC)n}$。选择内层参数 $\delta/2$ 以及一个大于 $c + 1 + A + kC$ 的整数。此时两个范数误差逐元素之和至多为 $2^{-cn}$。两个可整除误差都落在 $2^{cn}\mathbf{Z}$ 中。
+
+令 $A_s$ 为具有 $m$ 个副本的外层映射，$B_s$ 为具有 $m'$ 个副本的内层映射。在每个位点 $s$ 应用 $A_s \circ (\bigoplus_{j=1}^m B_s)$。其定义域有 $mm' \le 2^{\delta n}$ 个副本。每个元素是至多指数多个两个元素乘积之和，因此其绝对值至多为 $n$ 的指数级。所有分母都整除某个指数为 $O(n)$ 的公共二的幂。和的分母也整除这个相同的二的幂。当 $n$ 超过两个阈值后，两个比较都成立。
+\end{proof}
+
+\begin{remark}[为何出现边界]
+\label{item:10.7}
+固定阈值处的两个尾部估计给出固定的速率。一个涉及许多内部指标的构造能否给出模比较中的任意高速率？再取一次普通的幂会把自由指标数与可用指数乘以同一个因子。固定整数 $d \ge 2$ 与 $m \ge 1$。改为假设我们只指定一个 $m \times m$ 方阵的入射边界。在每个从西与南接收留数 $u, v$ 的单元格处，在两条出边上都置 $-u - v \bmod d$。按坐标和递增的顺序排列单元格，由归纳法给出唯一的补全。对 $m^2$ 个单元格，有 $d^{2m}$ 个可能的入射边界。因此一个关于面积呈指数级的估计将具有对每个边界坐标任意大的速率。
+
+更一般地，设 $\emptyset \neq I \subset \mathbf{Z}^k$ 有限，$C \subset \mathbf{Z}^k$ 有限，并指定 $a : \mathbf{Z}^k \to \mathbf{Z}/d\mathbf{Z}$ 在 $C$ 之外的值。在点 $y$ 处考虑 $\mathbf{Z}/d\mathbf{Z}$ 中的方程
+\[
+  \sum_{x \in I} a(y - x) = 0.
+\]
+选取 $g \in \mathbf{R}^k$，使其位于所有由不同 $x, x' \in I$ 给出的超平面 $g \cdot (x - x') = 0$ 之外，于是数 $g \cdot x$ 互不相同；并令 $x^*$ 最大化这个标量积。只施加 $y = c + x^*$（$c \in C$）处的方程。每个方程以系数一包含 $a(c)$。其他每个自变量 $c + x^* - x$ 都有更大的与 $g$ 的标量积。按降序即得到存在性与唯一性。
+\end{remark}
+
+\begin{remark}
+\label{item:10.8}
+为估计阵列的缩并，把入射指标看作列指标，把出射指标看作行指标。连接两组相应的指标并对公共值求和，就是矩阵乘法。
+
+具有相同列长的两个矩阵可以非常不同地作用在一个固定向量上。行 $(1, 1)$ 与 $(1, -1)$ 具有相同的列长，但它们在 $(1, 1)$ 处的值分别为二与零。下面的平均化消去它们的交叉项。
+\end{remark}
+
+\begin{definition}
+\label{item:10.9}
+对正整数 $d$，$\mathbf{C}^d$ 的一个均匀带符号置换是矩阵 $U$，满足 $Ue_i = \epsilon_i e_{\pi(i)}$，其中 $\pi$ 在 $[d]$ 的置换上均匀分布，各符号相互独立且与 $\pi$ 独立，各以相等概率取 $1$ 与 $-1$。
+\end{definition}
+
+\begin{lemma}
+\label{item:10.10}
+设 $d, e \ge 1$ 且 $x \in \mathbf{C}^d$。对线性映射 $V : \mathbf{C}^d \to \mathbf{C}^e$ 与均匀随机的带符号置换矩阵 $U$，
+\[
+  \mathbf{E}\|VUx\|_2^2 = d^{-1}\|V\|_F^2\|x\|_2^2.
+\]
+\end{lemma}
+
+\begin{proof}
+首先对独立符号求 $U^*V^*VU$ 的平均。对 $i \neq j$，$(i, j)$ 元素含有均值为零的因子 $\epsilon_i\epsilon_j$。对角元素含有 $\epsilon_i^2 = 1$。置换把对角线平均为它的均值 $\|V\|_F^2/d$。再计算该二次型即得。
+\end{proof}
+
+\begin{remark}
+\label{item:10.11}
+对于把每个基向量送到一个基向量的映射，这个因子为一，即使若干像重合时也是如此。当复合许多这样的映射时，该恒等式解释了符号的相关性。仅凭边界计数与这个恒等式，得不到平面谱值的比较。特别地，这些计算并不证明外部\atgref{假设}{9.7}。下面的应用会显式引用该不等式。
+\end{remark}

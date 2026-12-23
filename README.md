@@ -20,9 +20,9 @@
 | §5 渐近谱（The asymptotic spectrum） | ✅ | ✅ |
 | §6 传输、复制与熵（Transport, copying and entropy） | ✅ | ✅ |
 | §7 三角形的选择（The choice of a triangle） | ✅ | ✅ |
-| §8 具双界的行列式（A determinant with two bounds） | ⬜ | ⬜ |
-| §9 平面不等式（The planar inequality） | ⬜ | ⬜ |
-| §10 模比较（Modular comparison） | ⬜ | ⬜ |
+| §8 具双界的行列式（A determinant with two bounds） | ✅ | ✅ |
+| §9 平面不等式（The planar inequality） | ✅ | ✅ |
+| §10 模比较（Modular comparison） | ✅ | ✅ |
 | §11 迹与多项式参数化（Trace and polynomial parametrization） | ⬜ | ⬜ |
 | §12 切片秩（Slice rank） | ⬜ | ⬜ |
 | §13 高度与同时比较（Heights and simultaneous comparison） | ⬜ | ⬜ |

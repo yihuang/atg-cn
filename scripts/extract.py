@@ -22,6 +22,9 @@ SECTIONS = {
     "05-asymptotic-spectrum": (33, 36),
     "06-transport-copying-entropy": (37, 42),
     "07-choice-of-triangle": (43, 47),
+    "08-determinant-two-bounds": (49, 52),
+    "09-planar-inequality": (53, 56),
+    "10-modular-comparison": (57, 60),
 }
 
 

@@ -86,6 +86,26 @@
 | additional reader | 附加读取者 | |
 | arithmetic progression | 等差数列 | |
 | singleton cut | 单点割 | |
+| integral | 整的 | 相对于基 $B$ |
+| Frobenius norm | Frobenius 范数 | $\|\cdot\|_F$ |
+| relative error | 相对误差 | |
+| two-error decomposition | 双误差分解 | $(Z,G,L)$ |
+| approximant | 逼近元 | $Z$ |
+| divisible error | 可整除误差 | $G$ |
+| norm error | 范数误差 | $L$ |
+| minor | 子式 | |
+| dyadic grid | 二进网格 | |
+| arithmetic–geometric mean inequality | 算术--几何平均不等式 | |
+| planar supremum | 平面上确界 | $P(T)$ |
+| error parameters | 误差参数 | 定义 9.5 |
+| refined comparison | 精细比较 | 假设 9.7 |
+| binary diagonal | 二值对角张量 | |
+| modular comparison | 模比较 | $X \preceq_M Y$ |
+| dyadic rational | 二进有理数 | |
+| dyadic | 二进的 | |
+| tail estimate | 尾部估计 | 命题 10.2 |
+| signed permutation | 带符号置换 | |
+| reduced denominator | 既约分母 | |
 | diagonal factorisation | 对角分解 | |
 | diagonal inclusion | 对角嵌入 | $\Delta_n$ |
 | diagonal extraction | 对角提取 | $\nabla_n$ |
