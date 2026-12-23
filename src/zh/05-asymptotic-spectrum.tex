@@ -4,10 +4,12 @@
 \section{渐近谱}\label{sec:5}
 
 \begin{remark}
-对于同一张量空间中的张量，命题 1.30 通过在每个位点应用映射 $(u, v) \mapsto u + v$，把它们的和实现为它们直和的限制。因此，一个具有精确直和律的单调不变量将会界住通常和的取值。§4 中的例子提示我们，应先施加该定律，再尝试纳入距离。矩阵秩提供了模型。
+\label{item:5.1}
+对于同一张量空间中的张量，\atgref{命题}{1.30} 通过在每个位点应用映射 $(u, v) \mapsto u + v$，把它们的和实现为它们直和的限制。因此，一个具有精确直和律的单调不变量将会界住通常和的取值。\atgsecref{4} 中的例子提示我们，应先施加该定律，再尝试纳入距离。矩阵秩提供了模型。
 \end{remark}
 
 \begin{definition}[谱点]
+\label{item:5.2}
 固定域 $k$ 与满足 $|S| \ge 2$ 的有限集 $S$。$S$ 上 $k$ 上的一个谱点是一族函数
 \[
   \phi_V : V^{\otimes} \longrightarrow [0, \infty),
@@ -28,14 +30,16 @@
   \ \Longrightarrow\
   \phi(X) \le \phi(Y).
 \]
-这里 $0$ 表示任意格式中的零张量，$1$ 是 §1 中的单位张量。所有谱点的集合称为渐近谱。可以只考虑坐标空间 $k^{d_s}$，因为相互限制迫使取值相等。
+这里 $0$ 表示任意格式中的零张量，$1$ 是 \atgsecref{1} 中的单位张量。所有谱点的集合称为渐近谱。可以只考虑坐标空间 $k^{d_s}$，因为相互限制迫使取值相等。
 \end{definition}
 
 \begin{remark}
-对任一固定割，命题 2.7 以及零张量与单位张量的秩给出一个谱点。对任意谱点 $\phi$，由于对 $T \neq 0$ 有 $1 \preceq T$，故 $\phi(T) \ge 1$。另外，对 $d \ge 1$ 有 $\phi(D_S(d)) = d$，因为在坐标基下 $d$ 个单位张量的直和就是 $D_S(d)$。在两个位点上，这些条件确定 $\phi$，因为行、列约化把秩为 $r$ 的矩阵在相互限制下等同于 $I_r$。
+\label{item:5.3}
+对任一固定割，\atgref{命题}{2.7} 以及零张量与单位张量的秩给出一个谱点。对任意谱点 $\phi$，由于对 $T \neq 0$ 有 $1 \preceq T$，故 $\phi(T) \ge 1$。另外，对 $d \ge 1$ 有 $\phi(D_S(d)) = d$，因为在坐标基下 $d$ 个单位张量的直和就是 $D_S(d)$。在两个位点上，这些条件确定 $\phi$，因为行、列约化把秩为 $r$ 的矩阵在相互限制下等同于 $I_r$。
 \end{remark}
 
 \begin{proposition}
+\label{item:5.4}
 固定 $S$ 上 $k$ 上的谱点 $\phi$、正实数 $a$ 与 $S$ 上的 $k$-格式 $V$。对任意 $S$ 上 $k$-格式的张量 $T$，置 $H(T) = a \log \phi(T)$，并约定 $H(0) = -\infty$ 与 $2^{-\infty} = 0$。对 $m \ge 1$ 与 $T_1, \dots, T_m \in V^{\otimes}$，有
 \[
   H\left(\sum_{i=1}^m T_i\right)
@@ -46,18 +50,20 @@
 \end{proposition}
 
 \begin{proof}
-对每个 $s$，使用由 $(v_1, \dots, v_m) \mapsto \sum_i v_i$ 给出的线性映射 $F_s : \bigoplus_{i=1}^m V_s \to V_s$。则由命题 1.30 的论证，$F^{\otimes}(\bigoplus_i T_i) = \sum_i T_i$。单调性给出第一个不等式。等式来自加法公理，最后一个界通过把每一项替换为最大值得到。
+对每个 $s$，使用由 $(v_1, \dots, v_m) \mapsto \sum_i v_i$ 给出的线性映射 $F_s : \bigoplus_{i=1}^m V_s \to V_s$。则由\atgref{命题}{1.30} 的论证，$F^{\otimes}(\bigoplus_i T_i) = \sum_i T_i$。单调性给出第一个不等式。等式来自加法公理，最后一个界通过把每一项替换为最大值得到。
 \end{proof}
 
 \begin{remark}
-对如命题 5.4 中的 $\phi, a, H$，取 $S$ 上 $k$ 上的非零张量 $X, Y$。假设 $X^{\otimes n}$ 是 $m_n$ 个 $Y^{\otimes n}$ 的限制之和。应用上一个命题并除以 $n$，得到
+\label{item:5.5}
+对如\atgref{命题}{5.4} 中的 $\phi, a, H$，取 $S$ 上 $k$ 上的非零张量 $X, Y$。假设 $X^{\otimes n}$ 是 $m_n$ 个 $Y^{\otimes n}$ 的限制之和。应用上一个命题并除以 $n$，得到
 \[
   H(X) \le H(Y) + \frac{a \log m_n}{n}.
 \]
-因此只要 $\log m_n = o(n)$，即使直和项个数增长也不影响极限不等式。由命题 1.30，我们可以把整个构造表达为单个限制。
+因此只要 $\log m_n = o(n)$，即使直和项个数增长也不影响极限不等式。由\atgref{命题}{1.30}，我们可以把整个构造表达为单个限制。
 \end{remark}
 
 \begin{definition}[渐近限制]
+\label{item:5.6}
 对 $S$ 上 $k$ 上的格式 $V, W$ 与 $X \in V^{\otimes}$、$Y \in W^{\otimes}$，若存在正整数序列 $m_n$ 使得
 \[
   X^{\otimes n} \preceq \bigoplus_{i=1}^{m_n} Y^{\otimes n}
@@ -69,10 +75,12 @@
 \end{definition}
 
 \begin{remark}
+\label{item:5.7}
 设 $X \lesssim Y$，以 $(m_n)_{n \ge 1}$ 为见证。应用任一谱点 $\phi$ 得到 $\phi(X)^n \le m_n \phi(Y)^n$。取 $n$ 次根即得 $\phi(X) \le \phi(Y)$，因为 $m_n^{1/n} \to 1$。为证反向蕴含，我们使用下面的输入。
 \end{remark}
 
 \begin{hypothesis}[严格比较，AT，命题 3.1]
+\label{item:5.8}
 设 $S$ 有限且 $|S| \ge 2$。假设 $X, Y$ 是 $S$ 上的非零复张量，并且对 $\mathbf{C}$ 上的每个谱点都有 $\phi(X) < \phi(Y)$。假设在这种情况下存在整数 $C \ge 1$，使得对每个 $n \ge 1$ 都有
 \[
   X^{\otimes n} \preceq \bigoplus_{i=1}^{C} Y^{\otimes n}.
@@ -80,7 +88,8 @@
 \end{hypothesis}
 
 \begin{corollary}
-假定外部假设 5.8 成立。设 $X, Y$ 为有限集 $S$（$|S| \ge 2$）上的复张量。若对 $S$ 上 $\mathbf{C}$ 上的每个谱点都有 $\phi(X) \le \phi(Y)$，则 $X \lesssim Y$。
+\label{item:5.9}
+假定外部\atgref{假设}{5.8} 成立。设 $X, Y$ 为有限集 $S$（$|S| \ge 2$）上的复张量。若对 $S$ 上 $\mathbf{C}$ 上的每个谱点都有 $\phi(X) \le \phi(Y)$，则 $X \lesssim Y$。
 \end{corollary}
 
 \begin{proof}
@@ -93,7 +102,7 @@
   < 2\phi(Y)^k
   = \phi(Y^{\otimes k} \oplus Y^{\otimes k}).
 \]
-对这一对张量应用严格比较，给出与幂 $q$ 无关的常数 $C_k$。在每个位点，映射 $(u_1, u_2) \otimes v \mapsto (u_1 \otimes v, u_2 \otimes v)$ 由定理 1.9 是同构。它把每个直和项送入相应的块。在所有 $q$ 个因子上如此分配，得到对 $q \ge 1$ 有 $m_{qk} \le C_k 2^q$。把两个见证限制相乘并再次分配，得到 $m_{i+j} \le m_i m_j$。因此对 $n = qk + r$ 且 $q \ge 1$、$0 \le r < k$，
+对这一对张量应用严格比较，给出与幂 $q$ 无关的常数 $C_k$。在每个位点，映射 $(u_1, u_2) \otimes v \mapsto (u_1 \otimes v, u_2 \otimes v)$ 由\atgref{定理}{1.9} 是同构。它把每个直和项送入相应的块。在所有 $q$ 个因子上如此分配，得到对 $q \ge 1$ 有 $m_{qk} \le C_k 2^q$。把两个见证限制相乘并再次分配，得到 $m_{i+j} \le m_i m_j$。因此对 $n = qk + r$ 且 $q \ge 1$、$0 \le r < k$，
 \[
   1 \le m_n \le C_k 2^q (\operatorname{rank} X)^r.
 \]
@@ -101,19 +110,21 @@
 \end{proof}
 
 \begin{lemma}[退化]
+\label{item:5.10}
 设 $V, W$ 为无限域上 $S$ 上的格式，$U \in W^{\otimes}$，且 $F(t) = \sum_{j=b}^D t^j X_j$，其中 $X_j \in V^{\otimes}$、$0 \le b \le D$。令 $X = X_b$。若对每个非零 $t$ 都有 $F(t) \preceq U$，则 $X \lesssim U$。
 \end{lemma}
 
 \begin{proof}
-$(t^{-b} F(t))^{\otimes n}$ 的常数项是 $X^{\otimes n}$。引理 3.3 把它表达为至多 $n(D - b) + 1$ 个在非零点处求值之和。每个求值都是 $U^{\otimes n}$ 的限制，因为标量系数和因子 $t^{-bn}$ 可以在一个位点并入。对该和应用命题 1.30。求值的个数足够，因为 $\log(n(D - b) + 1)/n \to 0$。
+$(t^{-b} F(t))^{\otimes n}$ 的常数项是 $X^{\otimes n}$。\atgref{引理}{3.3} 把它表达为至多 $n(D - b) + 1$ 个在非零点处求值之和。每个求值都是 $U^{\otimes n}$ 的限制，因为标量系数和因子 $t^{-bn}$ 可以在一个位点并入。对该和应用\atgref{命题}{1.30}。求值的个数足够，因为 $\log(n(D - b) + 1)/n \to 0$。
 \end{proof}
 
 \begin{example}
-在无限域 $k$ 上取 $S = \{1, 2, 3\}$，并在每个位点取 $V_s = k^2$。采用例 2.10 的基词记号，令 $W = 100 + 010 + 001$。多项式
+\label{item:5.11}
+在无限域 $k$ 上取 $S = \{1, 2, 3\}$，并在每个位点取 $V_s = k^2$。采用\atgref{例}{2.10} 的基词记号，令 $W = 100 + 010 + 001$。多项式
 \[
   F(t) = (e_0 + t e_1)^{\otimes 3} - e_0^{\otimes 3}
 \]
-在任意 $t$ 处的秩至多为二。它的常数项为零，而 $t$ 的系数为 $W$。因此由引理 5.10 得 $W \lesssim D_S(2)$。
+在任意 $t$ 处的秩至多为二。它的常数项为零，而 $t$ 的系数为 $W$。因此由\atgref{引理}{5.10} 得 $W \lesssim D_S(2)$。
 
 第一个展平的像，看作矩阵空间，是
 \[
@@ -129,13 +140,15 @@ $(t^{-b} F(t))^{\otimes n}$ 的常数项是 $X^{\otimes n}$。引理 3.3 把它�
 \end{example}
 
 \begin{remark}[用局部权重选择]
-引理 5.10 还允许我们删去基展开中的某些项。我们可能需要施加一个涉及多个位点指标的方程，尽管每个局部映射只作用于单个因子。如果该方程可以表达为一个局部权重之和等于零，且该和在支撑上非负，那么我们可以把所需的项选为常数项。
+\label{item:5.12}
+\atgref{引理}{5.10} 还允许我们删去基展开中的某些项。我们可能需要施加一个涉及多个位点指标的方程，尽管每个局部映射只作用于单个因子。如果该方程可以表达为一个局部权重之和等于零，且该和在支撑上非负，那么我们可以把所需的项选为常数项。
 \end{remark}
 
 \begin{corollary}
-设 $V$ 为无限域上 $S$ 上的格式。按定理 1.9 选取局部基，并取 $U \in V^{\otimes}$，其系数为 $U_i$。在每个位点，对每个局部基指标 $i_s$ 指派一个整数 $a_s(i_s)$。假设只要 $U_i \neq 0$ 就有 $a(i) = \sum_s a_s(i_s) \ge 0$。具有条目 $X_i = U_i \, \mathbf{1}_{a(i)=0}$ 的张量 $X \in V^{\otimes}$ 满足 $X \lesssim U$。
+\label{item:5.13}
+设 $V$ 为无限域上 $S$ 上的格式。按\atgref{定理}{1.9} 选取局部基，并取 $U \in V^{\otimes}$，其系数为 $U_i$。在每个位点，对每个局部基指标 $i_s$ 指派一个整数 $a_s(i_s)$。假设只要 $U_i \neq 0$ 就有 $a(i) = \sum_s a_s(i_s) \ge 0$。具有条目 $X_i = U_i \, \mathbf{1}_{a(i)=0}$ 的张量 $X \in V^{\otimes}$ 满足 $X \lesssim U$。
 \end{corollary}
 
 \begin{proof}
-对 $t \neq 0$，把指标 $i_s$ 对应的基向量乘以 $t^{a_s(i_s)}$。所得阵列具有多项式条目，因为每个非零系数都被 $t^{a(i)}$ 乘以，而 $a(i) \ge 0$。其常数项是 $X$。若它为零，断言立即成立。否则以 $b = 0$ 使用引理 5.10。
+对 $t \neq 0$，把指标 $i_s$ 对应的基向量乘以 $t^{a_s(i_s)}$。所得阵列具有多项式条目，因为每个非零系数都被 $t^{a(i)}$ 乘以，而 $a(i) \ge 0$。其常数项是 $X$。若它为零，断言立即成立。否则以 $b = 0$ 使用\atgref{引理}{5.10}。
 \end{proof}
